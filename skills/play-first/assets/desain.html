@@ -391,7 +391,11 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     lupa: function () { return [el('div', 'isian', 'Email'), el('div', 'isian', 'Password'), contohTombol('Masuk ke akun'), el('span', 'tautan', 'Lupa password?')]; },
     ulasan: function () { return [el('b', '', 'Kata pembeli'), el('div', '', '"Sesuai fotonya dan cepat sampai." Dina')]; },
     favorit: function () { return [garis('♡ ' + T('Favorit'), '2')]; },
-    atur: function () { return [garis(M.barang[0].nama, M.barang[0].harga), el('div', 'isian', 'Harga baru'), el('div', 'isian', 'Jumlah stok'), contohTombol('Simpan'), contohTombol('Tambah barang', 'kedua')]; },
+    atur: function () { return [garis(M.barang[0].nama, M.barang[0].harga), el('div', 'isian', 'Harga baru'), !M.tanpaStok && el('div', 'isian', 'Jumlah stok'), contohTombol('Simpan'), contohTombol('Tambah barang', 'kedua')]; },
+    tanggal: function () { return [el('b', '', 'Untuk hari apa?'), el('div', 'kategori', el('span', '', 'Sabtu'), el('span', '', 'Minggu'), el('span', '', 'Jumat, penuh'))]; },
+    khusus: function () { return [el('div', 'isian', 'Permintaan khusus (boleh kosong)')]; },
+    jatah: function () { return [garis('Sabtu', '20'), garis('Minggu', 'Libur'), el('div', 'isian', 'Paling banyak per hari'), contohTombol('Simpan')]; },
+    buat: function () { return [el('b', '', 'Untuk hari Sabtu'), garis(M.barang[0].nama, '12'), garis(M.barang[1].nama, '5')]; },
     kirim: function () { return [garis('Pesanan 101', 'Lunas'), el('div', '', 'Ani, Jalan Contoh 1, Bandung'), contohTombol('Tandai dikirim')]; },
     nota: function () { return [el('div', 'harga', 'Pesanan Anda sudah lunas'), garis(M.barang[0].nama, M.barang[0].harga), contohTombol('Lihat pesanan')]; },
   };

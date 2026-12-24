@@ -13,6 +13,8 @@ Untuk menambah kejadian yang tersedia, jalankan lagi perintah yang sama dengan d
 
 Untuk kejadian buatan sendiri, tulis di akhir daftar `kejadian` ([menulis-model.md](menulis-model.md)). Jangan mengubah ID kejadian dan pilihan yang lama, dan jangan memindahkan folder play, karena keputusan pengguna tersimpan di browser menurut lokasi dan ID itu.
 
+Toko yang membuat barang setelah dipesan mendapat `jatah-terakhir` dan `tanggal-mepet` sebagai pengganti `stok-terakhir`. Lihat [pesan-dulu.md](pesan-dulu.md).
+
 **Bagian 2, merancang catatan** (`rancang.html`). Pengguna membongkar satu nota menjadi empat catatan, menentukan hubungannya, lalu memutuskan lima hal: nomor unik, stok per jenis, alamat kirim, riwayat stok, dan penghapusan akun. Peta catatannya dibuat dari kartu "Wajib sekarang" di tahap 1, jadi siapkan juga tahap `kebutuhan`. Istilah tabel, kunci, dan relasi baru dijelaskan sesudahnya.
 
 - Salinannya berisi baris `Catatan di peta: ...`. Itu daftar minimal catatan yang harus ada di rancanganmu. Tambahkan yang diperlukan aturan lain, misalnya sesi masuk, dan jelaskan alasannya dalam satu kalimat.

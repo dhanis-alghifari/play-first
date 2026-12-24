@@ -444,7 +444,9 @@ function utama(argumen) {
   }
   const bahan = { folder, spec: baca(folder, 'SPEC.md'), plan: baca(folder, 'PLAN.md'), sql: baca(folder, 'schema.sql') };
   const tercatat = keputusan(bahan.spec).get('jalur') ?? '';
-  if (jalur === 'cepat' || (!jalur && /^\.?\s*(?:Cepat jadi|Quick start)\b/i.test(tercatat))) return jalurCepat(bahan);
+  // Sebelum keputusannya ditempel, jalurnya terlihat dari halaman yang disiapkan.
+  const baruCepat = !tercatat && existsSync(join(folder, 'play/cepat/model.js')) && !TAHAP.some((t) => existsSync(join(folder, folderTahap(t.id), 'model.js')));
+  if (jalur === 'cepat' || (!jalur && (baruCepat || /^\.?\s*(?:Cepat jadi|Quick start)\b/i.test(tercatat)))) return jalurCepat(bahan);
   const cobaDulu = jalur === 'coba-dulu';
   const daftar = TAHAP.filter((t) => !cobaDulu || COBA_DULU.includes(t.id));
   const laporan = [];

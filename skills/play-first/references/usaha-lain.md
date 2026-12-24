@@ -1,5 +1,7 @@
 # Usaha selain toko berstok
 
+Toko yang membuat barangnya setelah dipesan, misalnya kue atau katering, tidak memakai halaman ini. Ikuti [pesan-dulu.md](pesan-dulu.md).
+
 Baca ini kalau ceritanya bukan toko barang: restoran, servis, sewa, pabrik, venue, atau aplikasi kerja lain.
 
 Katakan terus terang di awal: permainan yang siap pakai bercerita tentang toko. Untuk usaha lain, sebagian tahap bisa dipakai langsung, dan sisanya kamu tulis dari cerita pengguna. Hasilnya diperiksa dengan pengecek yang sama. Tanyakan apakah mereka mau lanjut dengan cara itu. Jalur "Cepat jadi" belum tersedia untuk usaha lain, karena sarannya ditulis untuk toko barang.

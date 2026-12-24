@@ -1,0 +1,32 @@
+{
+  "izin": [
+    ["Harga, stok, dan barang hanya bisa diubah penjual", "Harga, jatah per hari, dan barang hanya bisa diubah penjual"],
+    ["dan stoknya sedang ditahan untuk Ani", "dan jatah tanggalnya sedang ditahan untuk Ani"],
+    ["supaya barangnya jatuh ke tangannya", "supaya jatah tanggalnya kosong untuknya"],
+    ["Stoknya sudah kembali ke rak dan mungkin sudah dibeli orang lain", "Jatahnya sudah dibuka lagi dan mungkin sudah diambil orang lain"],
+    ["menandai lunas, lalu mengurangi stok", "menandai lunas, lalu mengurangi jatah hari Sabtu"],
+    ["Lunas, tetapi stoknya masih 1", "Lunas, tetapi jatahnya masih 1"],
+    ["Barang yang sudah dibeli Ani masih bisa dibeli orang lain", "Jatah yang sudah dibayar Ani masih bisa diambil orang lain"],
+    ["tabel('Barang', ['Nama', 'Sisa'], [[NAMA, '1']])", "tabel('Jadwal', ['Tanggal', 'Sisa jatah'], [['Sabtu', '1']])"],
+    ["tabel('Barang', ['Nama', 'Sisa'], [[NAMA, awas('1')]])", "tabel('Jadwal', ['Tanggal', 'Sisa jatah'], [['Sabtu', awas('1')]])"],
+    ["Mengubah Pesanan dan stok", "Mengubah Pesanan, membuka Jadwal"]
+  ],
+  "frontend": [
+    ["Harga dan stoknya tetap ditanyakan lagi", "Harga dan tanggalnya tetap ditanyakan lagi"],
+    ["Untuk uang, stok, dan pesanan", "Untuk uang, jatah per hari, dan pesanan"]
+  ],
+  "keadaan": [
+    ["sisa stoknya bisa sudah berubah", "tanggal yang masih bisa mungkin sudah berubah"]
+  ],
+  "sistem": [
+    ["sisa stok di daftar bisa terlambat sampai 1 menit, jadi stok tetap dicek lagi saat membayar", "sisa jatah yang terlihat bisa terlambat sampai 1 menit, jadi jatahnya tetap dicek lagi saat membayar"],
+    ["(stok saat bayar, isi pesanan)", "(jatah saat bayar, isi pesanan)"],
+    ["dengan jelas dan stok tidak tertahan selamanya", "dengan jelas dan jatah harinya tidak tertahan selamanya"],
+    ["lalu barangnya kembali ke rak", "lalu jatahnya dibuka lagi"],
+    ["['Stok di rak', kondisi.stok], ['Barang yang tertahan'", "['Sisa jatah hari Sabtu', kondisi.stok], ['Jatah yang tertahan'"],
+    ["Pesannya harus jelas dan stok kembali", "Pesannya harus jelas dan jatahnya dibuka lagi"]
+  ],
+  "backend": [
+    ["Backend mengecek stok, lalu", "Backend mengecek jatah hari itu, lalu"]
+  ]
+}

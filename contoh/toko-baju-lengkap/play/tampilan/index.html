@@ -345,8 +345,8 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     if (keadaan.layar === 'barang') {
       badan.append(gambar(barang.gambar), el('div', '', barang.nama, el('div', 'harga', barang.harga)));
       var beli = aksi('Masukkan keranjang', 'keranjang');
-      badan.append(el('div', 'garis', 'Stok', el('span', '', 'Masih ada')),
-        el('div', '', el('b', '', 'Tentang barang ini'), el('div', '', 'Dibuat dalam jumlah sedikit. Dikirim paling lambat besok, dan boleh ditukar sesuai aturan toko.')),
+      badan.append(el('div', 'garis', M.tanpaStok ? 'Untuk hari' : 'Stok', el('span', '', M.tanpaStok ? 'Sabtu' : 'Masih ada')),
+        el('div', '', el('b', '', 'Tentang barang ini'), el('div', '', M.tanpaStok ? 'Dibuat setelah Anda memesan, untuk hari yang Anda pilih.' : 'Dibuat dalam jumlah sedikit. Dikirim paling lambat besok, dan boleh ditukar sesuai aturan toko.')),
         el('div', '', el('b', '', 'Kata pembeli'), el('div', '', '"Sesuai fotonya dan cepat sampai." Dina'), el('div', '', '"Beli lagi untuk adik saya." Raka')));
       // Tombol di dalam halaman baru terlihat setelah digulir. Itu memang bedanya.
       if (gaya['tombol-beli'] === 'di-dalam-halaman') badan.append(beli);

@@ -224,7 +224,7 @@ Figma is optional. If you use it, the skill does these tasks:
 | `BELAJAR.md` | The terms that you learned, in your words |
 | `play/` | Games that you can play again |
 
-See a [complete example](contoh/toko-baju-lengkap).
+See two examples: a [clothes shop](contoh/toko-baju-lengkap) with all the stages, and a [cake shop](contoh/toko-kue) from **Quick start**. The cake shop makes 20 orders a day at most, and each order must arrive one day before.
 
 ## Safety
 
@@ -236,7 +236,7 @@ See a [complete example](contoh/toko-baju-lengkap).
 
 ## Limits
 
-- The ready-made games are about shops that sell products with stock. For a different business, Claude writes new incidents from your story. This function is less mature.
+- The ready-made games are about shops. The shop can have stock, or it can make each product after the order. For a different business, Claude writes new incidents from your story. This function is less mature.
 - The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 - The design test uses an example shop on one screen. It shows where people are confused. It does not measure the speed or the errors of the real app.

@@ -53,7 +53,7 @@ Versi pertama hanya memainkan database dan backend. Versi 2 memakai prinsip yang
 6. check-rancangan.mjs memeriksa hubungan antar dokumen, enam belas pengaman, kontras warna, dan kunci rahasia yang tercecer.
 7. Aturan AI untuk proyek pengguna: ukuran ubahan, izin, dan bukti sebelum selesai.
 8. Dua tahap tambahan ditawarkan hanya kalau perlu: kasir, gudang, dan tim, lalu asisten AI. Pengecek melewatinya kalau tidak dipakai. Yang dirancang di tahap asisten adalah batasnya, bukan kepintarannya: apa yang dikerjakan sendiri, apa yang disetujui orang, dan siapa yang tahu kalau gagal.
-9. Untuk usaha selain toko berstok ada references/usaha-lain.md. Kejadiannya ditulis dari cerita pengguna dan diperiksa pengecek yang sama.
+9. Toko yang membuat barangnya setelah dipesan memakai mesin yang sama dengan `pesanDulu` di toko.json. Yang diperebutkan adalah jatah per hari, bukan stok. Penyesuaiannya hanya di assets/kejadian/pesan-dulu, supaya toko berstok tidak ikut berubah. Untuk usaha selain toko ada references/usaha-lain.md. Kejadiannya ditulis dari cerita pengguna dan diperiksa pengecek yang sama.
 10. Setiap FR dan NFR punya kasus positif, negatif, dan batas di rancangan/uji.md. Semuanya dimainkan di play/uji sebelum membangun, dan pengecek menolak yang kurang.
 11. Tampilan dan design system punya bagian 2 di desain.html. Halamannya berasal dari kartu kebutuhan yang wajib, bukan dari contoh umum, dan setiap komponen dilihat juga saat memuat, habis, salah, atau kosong.
 12. Figma tidak wajib. tokens.json tetap sumber utamanya, figma.mjs hanya mengirim dan membandingkan, dan pengguna yang memutuskan perubahan mana yang dibawa pulang.

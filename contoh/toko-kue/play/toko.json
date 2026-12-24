@@ -1,0 +1,26 @@
+{
+ "nama": "Dapur Manis",
+ "warna": "#8a2f2b",
+ "produk": {
+  "nama": "Kue Ulang Tahun Cokelat",
+  "varian": "diameter 20 cm",
+  "harga": 250000,
+  "gambar": "🎂"
+ },
+ "produkLain": [
+  {
+   "nama": "Nastar 1 toples",
+   "harga": 85000,
+   "gambar": "🍪"
+  },
+  {
+   "nama": "Brownies Panggang",
+   "harga": 95000,
+   "gambar": "🍫"
+  }
+ ],
+ "pesanDulu": {
+  "maksimalSehari": 20,
+  "palingLambat": 1
+ }
+}

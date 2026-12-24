@@ -144,6 +144,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
 .mini .barang > span > div:last-child { padding: 7px 10px; }
 .mini .badan > .gambar { flex: none; aspect-ratio: 2 / 1; border-radius: var(--r); }
 .mini .kategori button { border: 1px solid var(--garis); border-radius: 999px; min-height: 36px; padding: 3px 10px; font-size: 13px; background: transparent; }
+.mini .kategori button:disabled { color: #5b6472; background: #eceff4; text-decoration: line-through; }
 .mini .kategori button[aria-pressed="true"] { background: var(--u); color: #fff; border-color: var(--u); }
 .mini .ukuran button { min-width: 44px; min-height: 44px; padding: 0 8px; border: 2px solid var(--garis); border-radius: var(--r); background: transparent; font-weight: 600; }
 .mini .isian { width: 100%; text-align: left; background: #fff; min-height: 44px; }
@@ -327,7 +328,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   // Halaman yang memang dilewati untuk setiap tugas. Di luar itu dicatat sebagai salah tekan.
   var JALAN = { beli: ['rak', 'detail', 'keranjang', 'lunas'], status: ['rak', 'pesanan'], batal: ['rak', 'pesanan'], lupa: ['rak', 'akun', 'lupa'] };
 
-  function tokoBaru() { return { hal: 'rak', barang: 0, ukuran: '', isi: null, alamat: false, salah: false, pesan: '', batal: '', email: false, kategori: 0 }; }
+  function tokoBaru() { return { hal: 'rak', barang: 0, ukuran: '', isi: null, tanggal: '', alamat: false, salah: false, pesan: '', batal: '', email: false, kategori: 0 }; }
   function perbaikanAktif() {
     return Object.keys(catatan.perbaikan).reduce(function (hasil, bagian) { hasil[catatan.perbaikan[bagian].id] = true; return hasil; }, {});
   }
@@ -410,7 +411,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
         UKURAN.length ? [el('b', '', 'Pilih ukuran'), pilihanUkuran(p, s.ukuran, function (u) { return function () { ubahToko({ ukuran: u, pesan: '' }); }; })] : [],
         kabari ? tombol('Kabari kalau ' + HABIS + ' ada lagi', 'kedua', function () { ubahToko({ pesan: 'Kami kabari kalau sudah ada.' }); }) : null,
         !menempel && pesan,
-        el('div', 'kecil', 'Barangnya dicek dan dikemas dulu sebelum dikirim. Bisa ditukar dalam 7 hari.'), !menempel && beli),
+        el('div', 'kecil', M.janji || 'Barangnya dicek dan dikemas dulu sebelum dikirim. Bisa ditukar dalam 7 hari.'), !menempel && beli),
       kaki: menempel && el('div', 'potong', pesan, beli),
     };
   }
@@ -419,15 +420,23 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     var b = M.barang[s.isi.barang];
     var kolom = GAYA['keadaan-salah'] === 'di-kolom';
     var alamat = tombol(s.alamat ? 'Jalan Contoh 1, Bandung' : 'Alamat lengkap', 'isian' + (s.alamat ? ' terisi' : s.salah && kolom ? ' salah' : ''), function () { ubahToko({ alamat: true, salah: false }); });
+    var tanggal = M.tanggal && el('div', '', el('b', '', 'Untuk hari apa?'), elemenDari('div', 'kategori', M.tanggal.pilihan.map(function (h) {
+      var penuh = h === M.tanggal.penuh;
+      var b = tombol(penuh ? T(h) + ', ' + T('penuh') : h, '', function () { ubahToko({ tanggal: h, pesan: '' }); });
+      b.setAttribute('aria-pressed', String(h === s.tanggal));
+      b.disabled = penuh;
+      return b;
+    })), s.pesan && el('div', 'catatan-atas', s.pesan));
     return {
       isi: [
-        s.salah && !kolom && el('div', 'catatan-atas', el('b', '', 'Ada 1 yang perlu diisi: '), 'alamat'),
+        tanggal, s.salah && !kolom && el('div', 'catatan-atas', el('b', '', 'Ada 1 yang perlu diisi: '), 'alamat'),
         garis(s.isi.ukuran ? T(b.nama) + ', ' + s.isi.ukuran : b.nama, b.harga), garis('Ongkir', 'Rp15.000'), alamat,
         s.salah && kolom && el('div', 'teks-salah', 'Isi alamat dulu supaya barangnya bisa dikirim'),
         el('div', 'kecil', 'Ini hanya contoh. Tekan kolomnya, dan alamat contoh akan terisi.'),
         tombol('Bayar', 'beli', function () {
+          if (M.tanggal && !s.tanggal) { ubahToko({ pesan: 'Pilih harinya dulu.' }); return; }
           if (!s.alamat) { ubahToko({ salah: true }); return; }
-          var sesuai = s.isi.barang === 0 && (!M.ukuran || s.isi.ukuran === M.ukuran);
+          var sesuai = s.isi.barang === 0 && (!M.ukuran || s.isi.ukuran === M.ukuran) && (!M.tanggal || s.tanggal === M.tanggal.benar);
           toko.hal = 'lunas';
           if (layar === 'tugas' && TUGAS[urutan].id === 'beli') selesaiTugas(sesuai ? 'berhasil' : 'keliru');
           else { salahTekan('Bayar'); gambarUlang(); }

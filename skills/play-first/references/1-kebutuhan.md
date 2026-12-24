@@ -5,7 +5,7 @@ Tujuan: pengguna menemukan apa yang harus bisa dilakukan toko dan seberapa baik,
 ## Tanya dulu (maksimal lima, satu per giliran)
 Lewati yang sudah terjawab. Setiap pertanyaan punya saran dan pilihan "belum tahu, sarankan saja".
 
-1. Jualan apa, dan satu contoh barang beserta harganya?
+1. Jualan apa, dan satu contoh barang beserta harganya? Kalau barangnya dibuat setelah dipesan, lanjutkan dengan dua pertanyaan di [pesan-dulu.md](pesan-dulu.md).
 2. Siapa yang mengurus toko: sendiri atau ada orang lain?
 3. Pembeli membayar lewat apa?
 4. Barang dikirim, diambil sendiri, atau keduanya?
@@ -29,7 +29,7 @@ Bagian 1 langsung menyambung ke `pilah.html`. Perintah siapkan.mjs di atas sudah
 5. **Latihan**: memperbaiki kalimat "tokonya harus cepat", lalu menebak mana fungsional dan mana nonfungsional.
 6. **Jembatan ke desain**: setiap kartu wajib ditunjukkan menjadi halaman apa.
 
-Sebelum pengguna membukanya, sesuaikan `play/kebutuhan/pilah.js` dengan ceritanya: tambahkan 1 sampai 4 kartu khas (misalnya "Memesan kue untuk tanggal tertentu"), lengkap dengan saran, alasan, dan halamannya. Jangan mengganti ID yang sudah ada.
+Sebelum pengguna membukanya, sesuaikan `play/kebutuhan/pilah.js` dengan ceritanya: tambahkan 1 sampai 4 kartu khas (misalnya "Memilih kertas kado"), lengkap dengan saran, alasan, dan halamannya. Jangan mengganti ID yang sudah ada.
 
 Kalau pengguna bertanya apa itu nonfungsional, pakai urutan yang sama: contoh yang terasa dulu, lalu perumpamaan warung, lalu istilahnya. Cara mengingatnya: "bisa apa?" itu fungsional, "seberapa baik?" itu nonfungsional.
 

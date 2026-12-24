@@ -158,7 +158,7 @@ Ketik `/play-first` lagi untuk melanjutkan, `/play-first backend` untuk langsung
 | `BELAJAR.md` | Istilah yang sudah kamu pahami, dengan kalimatmu sendiri |
 | `play/` | Permainan yang bisa dibuka lagi |
 
-Lihat hasil jadinya di [contoh/toko-baju-lengkap](contoh/toko-baju-lengkap).
+Ada dua contoh hasil jadinya: [toko baju](contoh/toko-baju-lengkap) dengan semua tahap, dan [toko kue](contoh/toko-kue) dari jalur Cepat jadi. Toko kuenya hanya sanggup 20 pesanan sehari, dan pesanan harus masuk paling lambat satu hari sebelumnya.
 
 ## Keamanan dan aturan AI
 
@@ -192,7 +192,7 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 
 ## Batasannya
 
-- Permainan yang siap pakai bercerita tentang toko barang berstok, termasuk kios dan gudangnya. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
+- Permainan yang siap pakai bercerita tentang toko, baik yang punya stok maupun yang membuat barangnya setelah dipesan. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
 - Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.

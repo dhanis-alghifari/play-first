@@ -9,6 +9,15 @@ import { NAMA_UTAMA } from './tahap.mjs';
 
 export const ASET = fileURLToPath(new URL('../assets/', import.meta.url));
 const aset = (nama) => readFileSync(join(ASET, 'kejadian', nama), 'utf8');
+// Isi satu permainan. Toko yang membuat barang setelah dipesan mendapat penyesuaian dari kejadian/pesan-dulu/:
+// kata.json mengganti kalimat tentang stok, lalu file dengan nama yang sama menambah kejadian atau kartunya.
+function isiPermainan(toko, nama) {
+  let isi = aset(`${nama}.js`);
+  if (!toko.pesanDulu) return isi;
+  for (const [lama, baru] of JSON.parse(aset('pesan-dulu/kata.json'))[nama] ?? []) isi = isi.replaceAll(lama, () => baru);
+  const tambahan = `pesan-dulu/${nama}.js`;
+  return existsSync(join(ASET, 'kejadian', tambahan)) ? isi + aset(tambahan) : isi;
+}
 
 const CONTOH_TOKO = {
   nama: 'Toko Benang',
@@ -51,6 +60,11 @@ export function bacaToko(folder) {
   if (!Array.isArray(toko?.produkLain) || toko.produkLain.length < 2) salah.push('produkLain harus berisi minimal dua barang');
   else toko.produkLain.forEach((b, i) => salah.push(...cekBarang(b, `produkLain[${i}]`)));
   if (toko?.bahasa !== undefined && !['id', 'en'].includes(toko.bahasa)) salah.push('bahasa harus "id" atau "en"');
+  if (toko?.pesanDulu !== undefined) {
+    const bulat = (nilai, paling) => Number.isInteger(nilai) && nilai >= 1 && nilai <= paling;
+    if (!bulat(toko.pesanDulu?.maksimalSehari, 1000)) salah.push('pesanDulu.maksimalSehari harus angka bulat 1 sampai 1000');
+    if (!bulat(toko.pesanDulu?.palingLambat, 60)) salah.push('pesanDulu.palingLambat harus jumlah hari, 1 sampai 60');
+  }
   if (salah.length) throw new Salah(`play/toko.json perlu diperbaiki:\n- ${salah.join('\n- ')}`);
   return { ...toko, warna: toko.warna.toLowerCase() };
 }
@@ -80,8 +94,8 @@ export function buatModel(toko, tahap, { hanya, isi = tahap.id, nama = NAMA_UTAM
   var TOKO = ${JSON.stringify(toko, null, 2).replaceAll('\n', '\n  ')};
 
 ${aset('alat.js')}
-${aset(`${isi}.js`)}${saring}
-  globalThis.${nama}.peta = '${peta}';
+${isiPermainan(toko, isi)}${saring}
+  globalThis.${nama}.peta = '${peta}';${toko.pesanDulu ? `\n  globalThis.${nama}.tanpaStok = true;` : ''}
 })();
 `;
 }
@@ -89,7 +103,7 @@ ${aset(`${isi}.js`)}${saring}
 // Jalur "Cepat jadi": lima kejadian dari dua tahap dalam satu halaman. Isi setiap tahap dijalankan
 // di ruangnya sendiri supaya nama fungsinya tidak bertabrakan, lalu cepat.js memilih kejadiannya.
 export function buatModelCepat(toko) {
-  const ruang = (nama) => `(function () {\n${aset(`${nama}.js`)}\n  return globalThis.PlayModel;\n  })()`;
+  const ruang = (nama) => `(function () {\n${isiPermainan(toko, nama)}\n  return globalThis.PlayModel;\n  })()`;
   return `// Jalur "Cepat jadi" untuk ${JSON.stringify(toko.nama)}. Dibuat oleh siapkan.mjs, boleh disesuaikan dengan cerita toko.
 // Jangan mengganti ID yang sudah pernah diputuskan pengguna.
 (function () {
@@ -99,7 +113,7 @@ export function buatModelCepat(toko) {
 ${aset('alat.js')}
   var DATABASE = ${ruang('database')};
   var BACKEND = ${ruang('backend')};
-${aset('cepat.js')}
+${isiPermainan(toko, 'cepat')}
 })();
 `;
 }

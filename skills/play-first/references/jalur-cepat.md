@@ -1,11 +1,13 @@
 # Jalur "Cepat jadi"
 
-Tujuan: rancangan yang siap dibangun dengan satu kali bermain dan satu kali menyalin. Yang dihemat adalah waktu pengguna, bukan keamanannya. Hanya untuk toko barang yang punya stok; usaha lain ikuti [usaha-lain.md](usaha-lain.md).
+Tujuan: rancangan yang siap dibangun dengan satu kali bermain dan satu kali menyalin. Yang dihemat adalah waktu pengguna, bukan keamanannya. Untuk toko barang, baik yang punya stok maupun yang membuat barangnya setelah dipesan; usaha lain ikuti [usaha-lain.md](usaha-lain.md).
 
 ## 1. Cerita, paling banyak dua pertanyaan
 Tanya hanya yang belum terjawab, satu per giliran, dan selalu boleh dijawab "sarankan saja":
 1. Apa yang dijual, dan nama tokonya?
 2. Suasananya mau seperti apa: tenang, hangat, atau ceria? Kamu yang menerjemahkannya menjadi satu warna di `play/toko.json`. Warnanya harus cukup gelap untuk tulisan putih.
+
+Kalau barangnya dibuat setelah dipesan, misalnya kue atau katering, isi juga `pesanDulu` sesuai [pesan-dulu.md](pesan-dulu.md). Dua angkanya boleh ditanyakan di luar batas dua pertanyaan tadi.
 
 ## 2. Main sekali
 ```sh
@@ -21,7 +23,7 @@ Kerjakan tanpa bertanya lagi:
    node <folder skill>/scripts/siapkan.mjs <folder proyek> saran
    ```
    Yang sudah ada di SPEC.md tidak ditulis lagi. Kalau cerita pengguna jelas berbeda dari sarannya, ikuti ceritanya dan tulis `dipilih pengguna`. Kalau pengguna tidak menyebutnya, jangan pernah menulis `dipilih pengguna`.
-3. Tulis FR dari kartu `pilah-...` yang "Wajib sekarang", dan NFR dari baris `nfr-...`, lengkap dengan ukurannya.
+3. Tulis `## Cerita toko`, FR dari kartu `pilah-...` yang "Wajib sekarang", dan NFR dari baris `nfr-...`, lengkap dengan ukurannya.
 4. Tulis PLAN.md (Desain database, Peta kebutuhan, Urutan membangun), `schema.sql`, `rancangan/backend.md`, dan `rancangan/keamanan.md` berisi enam belas pengaman. Ikuti [menyusun.md](menyusun.md), [4-database.md](4-database.md), [5-backend.md](5-backend.md), dan [keamanan.md](keamanan.md), tetapi lewati bagian bermainnya.
 5. Tulis tiga kasus untuk setiap FR dan NFR di `rancangan/uji.md` sesuai [uji.md](uji.md). Pengguna tidak harus memainkannya. Jangan mengisi `## Sudah dimainkan`.
 6. Salin aturan untuk AI: `siapkan.mjs <folder proyek> aturan-ai`.
@@ -29,7 +31,7 @@ Kerjakan tanpa bertanya lagi:
 
 ## 4. Tunjukkan satu layar
 - Apa yang akan dibuat dulu, dan apa yang ditunda.
-- **Paling banyak lima** keputusan "ikut saran" yang paling mungkin ingin diganti, masing-masing satu kalimat. Biasanya: batas tukar barang, apa yang terjadi kalau uang masuk setelah pesanan batal, paket teknologi, barang yang dihapus, dan warna.
+- **Paling banyak lima** keputusan "ikut saran" yang paling mungkin ingin diganti, masing-masing satu kalimat. Biasanya: batas tukar barang (untuk toko pesan dulu: hitungan jatah dan jam batasnya), apa yang terjadi kalau uang masuk setelah pesanan batal, paket teknologi, barang yang dihapus, dan warna.
 - Yang belum terbukti: kasus ujinya belum dimainkan, dan desainnya belum diuji orang.
 
 Lalu tanya: setuju mulai membangun, ganti salah satu, atau belajar pelan-pelan dulu?
