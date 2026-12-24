@@ -57,18 +57,19 @@ FR adalah daftar kemampuan aplikasi.
 NFR adalah ukuran mutunya, bukan kemampuannya.
 
 - NFR-1 Aman: hak akses dicek di backend setiap kali data dibuka atau diubah, bukan hanya dengan menyembunyikan tombol.
-- NFR-2 Benar: stok, pesanan, dan pembayaran tetap cocok walaupun banyak orang menekan tombol bersamaan.
+- NFR-2 Benar: stok tidak pernah minus dan satu pesanan hanya bisa lunas sekali, walaupun banyak orang menekan tombol bersamaan.
 - NFR-3 Tahan gangguan: kabar pembayaran yang terlambat atau terkirim berulang tidak merusak catatan.
 - NFR-4 Cepat: daftar baju tampil dalam 3 detik di HP dengan internet 4G.
-- NFR-5 Mudah dipakai: semua halaman nyaman di layar HP dan memakai bahasa Indonesia sehari-hari.
+- NFR-5 Mudah dipakai: semua halaman nyaman di layar HP dan memakai bahasa Indonesia sehari-hari. Minimal 4 dari 5 orang baru berhasil belanja tanpa bertanya.
 - NFR-6 Privasi: data kartu dan rekening diurus layanan pembayaran, tidak disimpan toko.
 - NFR-7 Bisa pulih: kalau servernya hilang, toko hidup lagi dalam 4 jam dan data yang hilang paling banyak satu hari.
 - NFR-8 Ketahuan: kalau toko mati, penjual dikabari dalam 5 menit.
 - NFR-9 Terlacak: setiap perubahan stok dan uang bisa ditelusuri ke orang atau tugasnya, jamnya, dan alasannya.
+- NFR-10 Kuat saat ramai: toko tetap lancar dan stok tetap benar saat 100 pembeli membukanya bersamaan.
 
 ## Belum dibuat dulu
 
-Ulasan pembeli, kode diskon, lebih dari satu penjual, dan aplikasi HP. Semuanya bisa ditambah nanti tanpa membongkar yang sudah ada.
+Ulasan pembeli, barang favorit, kode diskon, lebih dari satu penjual, dan aplikasi HP. Semuanya bisa ditambah nanti tanpa membongkar yang sudah ada.
 
 ## Keputusan
 
@@ -79,6 +80,27 @@ Keputusan database diambil saat bermain. Untuk tahap lain, contoh ini memakai sa
 - pesanan-tidak-ketahuan: ikut saran. Email.
 - lambat-di-hp: ikut saran. Foto otomatis dikecilkan saat diunggah.
 - barang-tidak-cocok: ikut saran. Boleh ditukar dalam 7 hari.
+
+Memilah kebutuhan:
+
+- pilah-lihat-barang: aturan wajib. Wajib sekarang. Pembeli: Melihat daftar barang, harga, dan sisa stok.
+- pilah-pesan-bayar: aturan wajib. Wajib sekarang. Pembeli: Mengisi alamat, memesan, dan membayar.
+- pilah-status-pesanan: ikut saran. Wajib sekarang. Pembeli: Melihat status pesanan sendiri.
+- pilah-batalkan: ikut saran. Wajib sekarang. Pembeli: Membatalkan pesanan yang belum dibayar.
+- pilah-lupa-password: ikut saran. Wajib sekarang. Pembeli: Mengganti password yang lupa.
+- pilah-ulasan: ikut saran. Nanti. Pembeli: Menulis ulasan barang.
+- pilah-favorit: ikut saran. Nanti. Pembeli: Menyimpan barang favorit.
+- pilah-aplikasi-hp: ikut saran. Tidak perlu. Pembeli: Memasang aplikasi khusus di HP.
+- pilah-atur-barang: aturan wajib. Wajib sekarang. Penjual: Menambah barang, mengubah harga, dan mengisi stok.
+- pilah-kirim-pesanan: ikut saran. Wajib sekarang. Penjual: Melihat semua pesanan dan menandai yang sudah dikirim.
+- pilah-kode-diskon: ikut saran. Nanti. Penjual: Membuat kode diskon.
+- pilah-banyak-penjual: ikut saran. Tidak perlu. Penjual: Menerima penjual lain di toko ini.
+- pilah-kabar-otomatis: ikut saran. Wajib sekarang. Otomatis: Mengubah pesanan menjadi lunas, lalu mengabari pembeli dan penjual.
+- nfr-cepat: ikut saran. Daftar barang tampil dalam 3 detik di HP dengan internet 4G.
+- nfr-aman: aturan wajib. Pesanan hanya bisa dibuka oleh pembelinya dan penjual, dan akun lain selalu ditolak.
+- nfr-ramai: ikut saran. Toko tetap lancar dan stok tetap benar saat 100 pembeli membukanya bersamaan.
+- nfr-pulih: ikut saran. Kalau toko mati, toko hidup lagi dalam 4 jam.
+- nfr-mudah: ikut saran. Minimal 4 dari 5 orang baru berhasil belanja di HP tanpa bertanya.
 
 **Tampilan**
 - susunan-depan: dipilih pengguna. Banyak barang sekaligus.

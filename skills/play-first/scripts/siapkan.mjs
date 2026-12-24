@@ -3,6 +3,7 @@
 //
 // Isi toko dibaca dari <folder proyek>/play/toko.json. Untuk setiap tahap ditulis
 // index.html (mesin, selalu diperbarui) dan model.js (isi toko, tidak pernah ditimpa).
+// Tahap yang punya bagian kedua (kebutuhan) juga mendapat pilah.html dan pilah.js.
 // --hanya memilih sebagian kejadian. Menjalankannya lagi hanya bisa menambah kejadian.
 // play/peta.html (daftar semua tahap) dan play/bahasa.js (Indonesia dan Inggris) ditulis ulang setiap kali.
 // Kode keluar 0 = siap, 1 = ada yang harus diperbaiki.
@@ -65,19 +66,18 @@ function bacaToko(folder) {
 function bacaModel(lokasi) {
   const konteks = vm.createContext({});
   vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi });
-  return konteks.PlayModel ?? konteks.PlayPilihan;
+  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayPilah;
 }
 function daftarId(model) {
-  return (model.kejadian ?? model.pertanyaan).map((x) => x.id);
+  return (model.kejadian ?? model.pertanyaan ?? [...model.kartu, ...model.ukuran]).map((x) => x.id);
 }
 
-function buatModel(toko, tahap, hanya) {
+function buatModel(toko, tahap, { hanya, isi = tahap.id, nama = tahap.mesin === 'index.html' ? 'PlayModel' : 'PlayPilihan' } = {}) {
   const aset = (nama) => readFileSync(join(ASET, 'kejadian', nama), 'utf8');
   const peta = tahap.id === 'database' ? 'peta.html' : '../peta.html';
   const saring = hanya
     ? `\n  var HANYA = ${JSON.stringify(hanya)};\n  PlayModel.kejadian = PlayModel.kejadian.filter(function (k) { return HANYA.indexOf(k.id) >= 0; });\n`
     : '';
-  const nama = tahap.mesin === 'index.html' ? 'PlayModel' : 'PlayPilihan';
   return `// Tahap ${tahap.nama} untuk ${JSON.stringify(toko.nama)}. Dibuat oleh siapkan.mjs, boleh disesuaikan dengan cerita toko.
 // Jangan mengganti ID yang sudah pernah diputuskan pengguna.
 (function () {
@@ -85,7 +85,7 @@ function buatModel(toko, tahap, hanya) {
   var TOKO = ${JSON.stringify(toko, null, 2).replaceAll('\n', '\n  ')};
 
 ${aset('alat.js')}
-${aset(`${tahap.id}.js`)}${saring}
+${aset(`${isi}.js`)}${saring}
   globalThis.${nama}.peta = '${peta}';
 })();
 `;
@@ -116,6 +116,11 @@ function siapkanTahap(folder, toko, tahap, hanya) {
   const model = join(tujuan, 'model.js');
   mkdirSync(tujuan, { recursive: true });
   copyFileSync(join(ASET, tahap.mesin), join(tujuan, 'index.html'));
+  if (tahap.lanjutan) {
+    copyFileSync(join(ASET, `${tahap.lanjutan}.html`), join(tujuan, `${tahap.lanjutan}.html`));
+    const isi = join(tujuan, `${tahap.lanjutan}.js`);
+    if (!existsSync(isi)) writeFileSync(isi, buatModel(toko, tahap, { isi: tahap.lanjutan, nama: 'PlayPilah' }));
+  }
   if (hanya && tahap.mesin !== 'index.html') throw new Salah(`--hanya tidak berlaku untuk tahap ${tahap.id}`);
   if (existsSync(model)) return tambahKejadian(model, tahap, hanya);
   if (hanya) {
@@ -125,7 +130,7 @@ function siapkanTahap(folder, toko, tahap, hanya) {
     const asing = hanya.filter((id) => !ada.includes(id));
     if (asing.length) throw new Salah(`ID tidak dikenal: ${asing.join(', ')}. Yang ada: ${ada.join(', ')}`);
   }
-  writeFileSync(model, buatModel(toko, tahap, hanya));
+  writeFileSync(model, buatModel(toko, tahap, { hanya }));
   return `${folderTahap(tahap.id)}/index.html siap dimainkan (${daftarId(bacaModel(model)).length} ${tahap.mesin === 'index.html' ? 'kejadian' : 'pilihan'})`;
 }
 
@@ -133,11 +138,13 @@ function tulisPeta(folder, toko) {
   const daftar = TAHAP.map((t) => {
     const model = join(folder, folderTahap(t.id), 'model.js');
     const ada = existsSync(model);
+    const lanjutan = t.lanjutan ? join(folder, folderTahap(t.id), `${t.lanjutan}.js`) : null;
     return {
       nama: t.nama, main: t.main, belajar: t.belajar, tambahan: t.tambahan === true,
       alamat: t.id === 'database' ? 'index.html' : `${t.id}/index.html`,
       kejadian: t.mesin === 'index.html',
       id: ada ? daftarId(bacaModel(model)) : null,
+      lanjutan: ada && lanjutan && existsSync(lanjutan) ? { alamat: `${t.id}/${t.lanjutan}.html`, id: daftarId(bacaModel(lanjutan)) } : null,
     };
   });
   const data = JSON.stringify({ toko: { nama: toko.nama, warna: toko.warna }, tahap: daftar }).replaceAll('<', '\\u003c');

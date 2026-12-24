@@ -74,13 +74,16 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
     if (!t.id) return 'nanti';
     var data = simpanan(t.alamat);
     var beres = t.id.filter(function (id) { return data[id] && data[id].cara && (!t.kejadian || data[id].paham); }).length;
-    return beres === t.id.length ? 'selesai' : Object.keys(data).length ? 'jalan' : 'belum';
+    if (beres !== t.id.length) return Object.keys(data).length ? 'jalan' : 'belum';
+    if (!t.lanjutan) return 'selesai';
+    var dua = simpanan(t.lanjutan.alamat);
+    return t.lanjutan.id.every(function (id) { return dua[id] && dua[id].cara; }) ? 'selesai' : 'bagian2';
   }
   var semua = DATA.tahap.map(keadaan);
   // Tahap tambahan baru dihitung kalau sudah disiapkan.
   var dihitung = semua.filter(function (k, i) { return !DATA.tahap[i].tambahan || k !== 'nanti'; });
   var selesai = dihitung.filter(function (k) { return k === 'selesai'; }).length;
-  var kini = semua.findIndex(function (k) { return k === 'jalan' || k === 'belum'; });
+  var kini = semua.findIndex(function (k) { return k === 'jalan' || k === 'bagian2' || k === 'belum'; });
   document.documentElement.style.setProperty('--aksen', DATA.toko.warna);
   var JUDUL = ambil('judul').textContent;
   var CERITA = ambil('cerita').textContent;
@@ -100,9 +103,9 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
       isi.append(judul, el('p', '', 'Main: ' + t.main + '.'), el('p', '', 'Belajar: ' + t.belajar + '.'));
       li.append(el('span', 'nomor', semua[i] === 'selesai' ? '✓' : String(i + 1)), isi);
       if (t.id) {
-        var kata = { selesai: 'Main lagi', jalan: 'Lanjutkan', belum: 'Mainkan' }[semua[i]];
+        var kata = { selesai: 'Main lagi', jalan: 'Lanjutkan', bagian2: 'Lanjut bagian 2', belum: 'Mainkan' }[semua[i]];
         var a = el('a', '', kata);
-        a.href = t.alamat;
+        a.href = semua[i] === 'bagian2' ? t.lanjutan.alamat : t.alamat;
         a.setAttribute('aria-label', T(kata) + ': ' + T(t.nama));
         li.append(a);
       } else li.append(el('span', 'nanti', t.tambahan ? 'Kalau perlu' : 'Belum disiapkan'));

@@ -84,6 +84,9 @@ test('jalur coba dulu hanya memeriksa tiga tahap', (t) => {
 });
 
 const KASUS = [
+  ['kebutuhan mutu tanpa ukuran', 'SPEC.md', (s) => s.replace(/^- NFR-4 .*$/m, '- NFR-4 Cepat: tokonya harus cepat.'), /NFR-4 belum punya ukuran yang bisa dicek/],
+  ['kartu kebutuhan yang belum dipilah', 'SPEC.md', tanpaBaris('- pilah-lupa-password'), /pilah\.html\) belum tercatat di SPEC\.md: pilah-lupa-password/],
+  ['ukuran mutu yang belum dipilih', 'SPEC.md', tanpaBaris('- nfr-pulih'), /belum tercatat di SPEC\.md: nfr-pulih/],
   ['pengaman yang hilang', 'rancangan/keamanan.md', tanpaBaris('| login-dibatasi'), /login-dibatasi belum ada/],
   ['pengaman pokok ditandai tidak berlaku', 'rancangan/keamanan.md', (s) => s.replace(/(\| password-di-hash .*\| )dirancang \|/, '$1tidak berlaku: malas |'), /password-di-hash wajib/],
   ['pengaman yang masih gagal', 'rancangan/keamanan.md', (s) => s.replace(/(\| harga-dari-server .*\| )dirancang \|/, '$1GAGAL |'), /harga-dari-server masih GAGAL/],

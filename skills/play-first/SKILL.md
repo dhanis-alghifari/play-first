@@ -47,7 +47,7 @@ Baca panduan tahapnya tepat sebelum memulai tahap itu, jangan semuanya sekaligus
 
 | Tahap | Yang dimainkan | Panduan |
 |---|---|---|
-| 1 `kebutuhan` | Satu hari di toko | [1-kebutuhan.md](references/1-kebutuhan.md) |
+| 1 `kebutuhan` | Satu hari di toko, lalu memilah kebutuhan dan memberi ukuran | [1-kebutuhan.md](references/1-kebutuhan.md) |
 | 2 `tampilan` | Belanja di dua toko, dibantu situs referensi | [2-tampilan.md](references/2-tampilan.md) |
 | 3 `design-system` | Ganti satu warna di empat layar, lalu Figma dan FigCraft kalau mau | [3-design-system.md](references/3-design-system.md) |
 | 4 `database` | Rebutan stok, bayar dua kali, harga berubah | [4-database.md](references/4-database.md) |
@@ -56,6 +56,8 @@ Baca panduan tahapnya tepat sebelum memulai tahap itu, jangan semuanya sekaligus
 | 7 `tech-stack` | Tiga paket melewati satu tahun yang sama | [7-tech-stack.md](references/7-tech-stack.md) |
 | 8 `kode` | Mengubah ongkir dan mengawasi AI | [8-kode.md](references/8-kode.md) |
 | 9 `infra` | Hari peluncuran yang tidak beruntung | [9-infra.md](references/9-infra.md) |
+
+Kebutuhan sengaja sebelum tampilan: halaman yang didesain berasal dari kebutuhan yang sudah dipilah dan punya ukuran.
 
 Tech stack sengaja setelah database dan sistem: pilih alat setelah tahu kebutuhannya.
 

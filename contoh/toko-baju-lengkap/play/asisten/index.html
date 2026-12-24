@@ -518,6 +518,16 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
         };
         kotak.value = catatanKeputusan(cerita.value);
       }
+      // Tahap kebutuhan punya bagian 2. Keputusan dari halaman ini dititipkan supaya tersalin sekalian di sana.
+      if (M.berikutnya) {
+        try { localStorage.setItem(KUNCI + ':salinan', kotak.value); } catch (e) { /* salin dari halaman ini */ }
+        petunjuk(['Keputusan ini ikut tersalin di akhir bagian 2. Tekan ', tebal(M.berikutnya.teks), '.']);
+        tombolLanjut(M.berikutnya.teks, function () { location.href = M.berikutnya.alamat; });
+        var bagian = el('div', 'sempit');
+        bagian.append.apply(bagian, kepala('Bagian 1 selesai', 'Ini keputusan untuk toko Anda', M.berikutnya.cerita));
+        bagian.append(kotak, tombol('Salin bagian ini saja', 'tombol polos sela', function () { salinTeks(kotak); }));
+        return [bagian];
+      }
       petunjuk([cerita ? 'Isi dulu dengan kata Anda sendiri, lalu tekan ' : 'Tekan ', tebal('Salin keputusan saya'), cerita ? ' dan tempel ke chat.' : ', lalu tempel ke chat.']);
       tombolLanjut('Salin keputusan saya', function () { salinTeks(kotak); });
       var akhir = el('div', 'sempit');

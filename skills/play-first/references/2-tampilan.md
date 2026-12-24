@@ -2,6 +2,8 @@
 
 Tujuan: pengguna memilih susunan toko setelah merasakannya, dibantu situs sungguhan yang mirip.
 
+Mulai dari daftar halaman di akhir tahap 1 ("Kebutuhan Anda menjadi layar"). Kalau kebutuhannya belum dipilah, sarankan menyelesaikannya dulu, karena desain tanpa daftar itu hanya tebakan.
+
 ## Cari referensi dulu
 1. Tanya satu hal: situs atau toko yang mereka suka, atau kesan yang diinginkan (tenang, ramai, mewah, akrab). Boleh "belum tahu".
 2. Cari di web saat itu juga. Beri 3 sampai 5 toko yang jenis barangnya mirip dan masih bisa dibuka, termasuk minimal satu toko Indonesia kalau ada. Jangan menyebut situs dari ingatan tanpa membukanya.

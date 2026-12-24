@@ -2,7 +2,7 @@
 // supaya urutannya selalu sama. Tahap tambahan boleh tidak dipakai, dan pengecek tidak menagihnya.
 
 export const TAHAP = [
-  { id: 'kebutuhan', nama: 'Kebutuhan', mesin: 'index.html', main: 'Satu hari di toko', belajar: 'Apa yang harus bisa dilakukan, dan seberapa baik' },
+  { id: 'kebutuhan', nama: 'Kebutuhan', mesin: 'index.html', lanjutan: 'pilah', main: 'Satu hari di toko, lalu memilah kebutuhan', belajar: 'Apa yang harus bisa dilakukan, dan seberapa baik' },
   { id: 'tampilan', nama: 'Tampilan', mesin: 'pilihan.html', main: 'Belanja di dua toko yang susunannya berbeda', belajar: 'Halaman, alur belanja, dan cara memilih referensi' },
   { id: 'design-system', nama: 'Design system', mesin: 'pilihan.html', main: 'Ganti satu warna di empat layar', belajar: 'Warna, huruf, dan komponen yang dipakai bersama' },
   { id: 'database', nama: 'Database', mesin: 'index.html', main: 'Rebutan stok, bayar dua kali, harga berubah', belajar: 'Apa yang dicatat dan bagaimana catatan tetap benar' },
@@ -15,6 +15,7 @@ export const TAHAP = [
   { id: 'asisten', nama: 'Asisten AI', mesin: 'index.html', tambahan: true, main: 'Asisten yang menjawab chat dan bekerja terjadwal', belajar: 'Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang' },
 ];
 
+// lanjutan: bagian kedua sebuah tahap, yaitu <nama>.html dan <nama>.js di folder yang sama.
 export const COBA_DULU = ['kebutuhan', 'tampilan', 'database'];
 
 // Tahap database tetap di play/ supaya permainan dari versi pertama masih bisa dilanjutkan.

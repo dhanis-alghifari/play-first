@@ -8,6 +8,8 @@ Katakan terus terang di awal: permainan yang siap pakai bercerita tentang toko. 
 `backend`, `kode`, `infra`, `operasional`, dan `asisten` membahas hal yang ada di hampir semua usaha. Isi `play/toko.json` dengan layanan utamanya sebagai `produk`, misalnya "Cuci AC, 1 unit". Kejadian yang tidak cocok dilewati dengan `--hanya`.
 
 ## Yang perlu ditulis sendiri
+Kartu di `play/kebutuhan/pilah.js` juga ditulis ulang supaya sesuai usahanya, dengan bentuk data yang sama.
+
 Tahap `kebutuhan` dan `database` harus memakai masalah khas usahanya. Tulis tiga kejadian dulu mengikuti [menulis-model.md](menulis-model.md). Tanyakan, "Kejadian apa yang paling Anda takutkan?" Itu bahan terbaik.
 
 | Usaha | Pertanyaan yang membuka kejadian | Contoh kejadian |

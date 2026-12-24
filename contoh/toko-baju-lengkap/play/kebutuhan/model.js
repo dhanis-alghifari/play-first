@@ -70,7 +70,7 @@
     papan: { kiri: 'Layar toko', kanan: 'Catatan kebutuhan' },
     pemanasan: { jejak: 'Hari biasa', lanjut: 'Hari ini lancar. Sekarang kita lihat hari yang tidak lancar.' },
     label: { dicatat: 'Yang ditulis di daftar kebutuhan', dicek: 'Cara mengeceknya nanti' },
-    ceritakan: 'Apa bedanya "yang harus bisa dilakukan" dengan "seberapa baik"? Tulis satu contoh dari toko Anda.',
+    berikutnya: { alamat: 'pilah.html', teks: 'Lanjut ke bagian 2', cerita: 'Masih ada satu bagian: memilih mana yang dibuat dulu, dan memberi ukuran supaya hasilnya bisa dicek.' },
 
     belanjaNormal: {
       judul: 'Satu hari di toko Anda',

@@ -113,11 +113,13 @@ The checker also compares the design files. For example, each requirement must h
 
 ## The stages
 
+Start with the requirements. Claude suggests which cards you need now, but you can also sort them yourself. Then you see why "fast" and "secure" need a measure. The design uses only the requirements that you accept.
+
 If you have little time, start with stages 1, 2, and 4. You can add the other stages later.
 
 | Stage | What you play | What you learn |
 | --- | --- | --- |
-| 1. Requirements | One day in the shop | What the app must do |
+| 1. Requirements | One day in the shop, then you sort the requirement cards | What the app must do, and how well |
 | 2. Screens | Shopping in two different shops | Pages and the shopping flow |
 | 3. Design system | One color change on four screens | Colors, type, and components |
 | 4. Database | Last item, double payment, price change | How to keep records correct |

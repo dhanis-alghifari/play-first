@@ -94,14 +94,34 @@ function cekPermainan(folder, tahap, spec) {
 }
 
 // ---------- Isi setiap tahap ----------
-function cekKebutuhan({ spec }) {
+// NFR harus bisa dicek: ada angkanya, atau ada batas yang tegas seperti "setiap", "hanya", dan "tidak".
+const TERUKUR = /\d|\b(?:setiap|semua|hanya|selalu|tidak|tanpa|every|each|all|only|always|never|not|no|without)\b/i;
+function cekPilah(folder, spec) {
+  const lokasi = join(folder, 'play', 'kebutuhan', 'pilah.js');
+  if (!existsSync(lokasi)) return [];
+  let isi;
+  try {
+    const konteks = vm.createContext({});
+    vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi, timeout: 5000 });
+    isi = [...konteks.PlayPilah.kartu, ...konteks.PlayPilah.ukuran];
+  } catch (error) {
+    return [`pilah.js tidak bisa dibaca: ${error?.message ?? error}`];
+  }
+  const tercatat = keputusan(spec);
+  const kurang = isi.filter((x) => !tercatat.has(x.id)).map((x) => x.id);
+  return kurang.length ? [`bagian 2 (pilah.html) belum tercatat di SPEC.md: ${kurang.join(', ')}`] : [];
+}
+function cekKebutuhan({ folder, spec }) {
   if (spec === null) return ['SPEC.md belum ada'];
   const id = kebutuhan(spec);
   const masalah = [];
   if (!id.some((x) => x.startsWith('FR'))) masalah.push('SPEC.md belum punya kebutuhan fungsional, contohnya "- FR-1: Pembeli bisa ..."');
   if (!id.some((x) => x.startsWith('NFR'))) masalah.push('SPEC.md belum punya kebutuhan mutu, contohnya "- NFR-1 Cepat: ..."');
   for (const x of new Set(id.filter((v, i) => id.indexOf(v) !== i))) masalah.push(`${x} dipakai lebih dari sekali di SPEC.md`);
-  return masalah;
+  for (const [, nama, kalimat] of spec.matchAll(/^\s*[-*]\s+\**(NFR-\d+)\b(.*)$/gm)) {
+    if (!TERUKUR.test(kalimat)) masalah.push(`${nama} belum punya ukuran yang bisa dicek, contohnya "tampil dalam 3 detik di HP"`);
+  }
+  return [...masalah, ...cekPilah(folder, spec)];
 }
 
 function cekTampilan({ folder }) {

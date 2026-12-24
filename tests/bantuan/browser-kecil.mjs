@@ -65,8 +65,9 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
     const bahasa = join(folder, alamat);
     if (existsSync(bahasa)) vm.runInContext(readFileSync(bahasa, 'utf8'), konteks);
   }
-  const model = join(folder, 'model.js');
-  if (berkas === 'index.html' && existsSync(model)) vm.runInContext(readFileSync(model, 'utf8'), konteks);
+  const isiHalaman = /src="(model|pilah)\.js"/.exec(html)?.[1];
+  const model = join(folder, `${isiHalaman}.js`);
+  if (isiHalaman && existsSync(model)) vm.runInContext(readFileSync(model, 'utf8'), konteks);
   for (const [, skrip] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(skrip, konteks);
 
   const terlihat = () => isi.semua();

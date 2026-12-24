@@ -139,11 +139,12 @@ Setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji. K
 | NFR-2 | Pesanan saya | `POST /pesanan/{id}/bayar` | `ukuran_produk`, `pembayaran` | 20 orang membayar 5 stok bersamaan, tepat 5 yang lunas |
 | NFR-3 | Pesanan saya | `POST /kabar-pembayaran` | `kabar_pembayaran` | Kabar terlambat, berulang, dan tertukar urutannya tidak merusak status |
 | NFR-4 | Rak Toko | `GET /produk` | `produk` | 5.000 produk di database latihan, halaman tampil paling lama 3 detik di 4G |
-| NFR-5 | Semua halaman | tidak perlu | tidak perlu | Lima orang belanja dari HP 390 piksel tanpa dibantu |
+| NFR-5 | Semua halaman | tidak perlu | tidak perlu | Lima orang baru belanja dari HP 390 piksel, minimal empat berhasil tanpa bertanya |
 | NFR-6 | Halaman bayar milik layanan pembayaran | `POST /pesanan/{id}/bayar` | `pembayaran` | Cari nomor kartu latihan di database dan log, tidak ditemukan |
 | NFR-7 | tidak perlu | tidak perlu | `pesanan`, `pembayaran` | Pulihkan cadangan ke tempat baru, catat lamanya, hitung pesanan yang hilang |
 | NFR-8 | Rak Toko | `GET /sehat` | tidak perlu | Matikan toko latihan, kabar sampai ke penjual paling lambat 5 menit |
 | NFR-9 | Catatan stok, Laporan harian | `GET /penjual/laporan` | `mutasi_stok`, `catatan_kejadian` | Pilih satu selisih, telusuri sampai ke orang, jam, dan alasannya |
+| NFR-10 | Rak Toko, Pesanan saya | `GET /produk`, `POST /pesanan/{id}/bayar` | `ukuran_produk`, `pembayaran` | 100 pembeli membuka rak dan membayar bersamaan di toko latihan; rak tetap tampil dalam 3 detik dan stok tidak minus |
 
 ## Cara semuanya terhubung
 

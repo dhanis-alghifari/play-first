@@ -26,9 +26,11 @@ Bajumu tinggal satu, tetapi dua orang sudah membayar. Masalah seperti ini bisa b
 
 ## Sembilan tahap
 
+Mulainya dari kebutuhan. Claude menyarankan kartu mana yang perlu sekarang, tetapi kamu juga bisa memilahnya sendiri. Setelah itu kamu merasakan kenapa "cepat" dan "aman" harus punya ukuran. Desainnya hanya memakai kebutuhan yang sudah kamu setujui.
+
 | Tahap | Yang kamu mainkan | Yang kamu pahami |
 | --- | --- | --- |
-| 1. Kebutuhan | Satu hari di toko | Apa yang harus bisa dilakukan, dan seberapa baik |
+| 1. Kebutuhan | Satu hari di toko, lalu memilah kartu kebutuhan | Apa yang harus bisa dilakukan, dan seberapa baik |
 | 2. Tampilan | Belanja di dua toko, dibantu situs referensi yang mirip | Halaman, alur belanja, dan keadaan yang sering lupa |
 | 3. Design system | Ganti satu warna di empat layar | Warna, huruf, komponen, lalu Figma dan FigCraft kalau mau |
 | 4. Database | Rebutan stok, bayar dua kali, harga berubah | Apa yang dicatat dan bagaimana catatannya tetap benar |
