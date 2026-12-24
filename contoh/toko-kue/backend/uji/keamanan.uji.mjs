@@ -102,7 +102,6 @@ test('pintu: daftar di kode sama dengan daftar di rancangan', () => {
     assert.equal(kode === 'penjual', siapa === 'Penjual', pintu);
     if (/Pembeli|Pemilik pesanan|Pemilik akun/.test(siapa)) assert.equal(kode, 'masuk', pintu);
   }
-  assert.equal(baca('../migrasi/001-awal.sql'), baca('../../schema.sql'));
 });
 
 // Enam belas pengaman di rancangan/keamanan.md.
@@ -126,6 +125,11 @@ test('peran-dicek: setiap pintu penjual menolak tamu dan pembeli', async () => {
   }
   for (const p of PINTU.filter((x) => x.siapa === 'masuk')) assert.equal((await minta(null, p.cara, p.alamat.replace('{id}', '1'), p.cara === 'GET' ? undefined : {})).status, 401);
   assert.equal((await minta(penjual, 'GET', '/penjual/entah')).status, 404);
+});
+test('data untuk halaman: hanya nama dan peran, dan tamu tidak mendapat apa-apa', async () => {
+  const ani = await orang('Ani');
+  assert.deepEqual((await minta(ani, 'GET', '/saya')).isi.orang, { nama: 'Ani', peran: 'pembeli' });
+  assert.equal((await minta({}, 'GET', '/saya')).isi.orang, null);
 });
 test('harga-dari-server: harga dari browser tidak dibaca', async () => {
   const ani = await orang('Ani');

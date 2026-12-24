@@ -21,7 +21,8 @@ CREATE TABLE produk (
   foto_url      text,
   harga         bigint NOT NULL CHECK (harga > 0),
   dihapus_pada  timestamptz,  -- disembunyikan; jangan DELETE produk
-  dibuat_pada   timestamptz NOT NULL DEFAULT now()
+  dibuat_pada   timestamptz NOT NULL DEFAULT now(),
+  kategori      text  -- boleh kosong; kuenya tetap tampil di "Semua"
 );
 CREATE INDEX produk_dijual ON produk (id DESC) WHERE dihapus_pada IS NULL;
 

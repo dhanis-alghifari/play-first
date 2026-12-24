@@ -25,7 +25,7 @@ export async function bayar(app, orang, id) {
   // Layanan luar dihubungi setelah catatannya aman, supaya database tidak menunggu internet.
   try {
     const tagihan = await app.pembayaran.buat({
-      kunci: hasil.pembayaran.kunci_idempoten, jumlah: hasil.pembayaran.jumlah, berlaku_sampai: hasil.p.bayar_sebelum, pesanan: id, untuk_tanggal: hasil.p.untuk_tanggal,
+      kunci: hasil.pembayaran.kunci_idempoten, jumlah: hasil.pembayaran.jumlah, berlaku_sampai: hasil.p.bayar_sebelum, pesanan: id, untuk_tanggal: hasil.p.untuk_tanggal, kembali_ke: `${app.alamatToko}/pesanan-saya/${id}`,
     });
     await app.pool.query('UPDATE pembayaran SET id_layanan = $2 WHERE id = $1 AND id_layanan IS NULL', [hasil.pembayaran.id, tagihan.id]);
     return { status: 'pembayaran_diproses', bayar_di: tagihan.alamat, jumlah: hasil.pembayaran.jumlah };

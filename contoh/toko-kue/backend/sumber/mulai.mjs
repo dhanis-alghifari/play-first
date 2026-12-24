@@ -17,12 +17,12 @@ if (NODE_ENV === 'production') { console.error('Layanan pembayaran dan email asl
 const pool = bukaData(DATABASE_URL);
 await migrasi(pool);
 const { server, kerjakan } = buatToko({
-  pool, rahasia: SESSION_SECRET, alamatToko: ALAMAT_TOKO, kontak: KONTAK_PENJUAL, lewatProxy: LEWAT_PROXY === 'ya',
+  pool, tanpaHttps: ALAMAT_TOKO.startsWith('http://localhost'), rahasia: SESSION_SECRET, alamatToko: ALAMAT_TOKO, kontak: KONTAK_PENJUAL, lewatProxy: LEWAT_PROXY === 'ya',
   pembayaran: layananPembayaran({ alamat: PEMBAYARAN_ALAMAT, kunciServer: PEMBAYARAN_KUNCI_SERVER }),
   email: emailLatihan(fileURLToPath(new URL('../.latihan/email/', import.meta.url))),
   folderFoto: fileURLToPath(new URL('../.latihan/foto/', import.meta.url)),
 });
-server.listen(Number(PORT), () => console.log(`Backend toko menyala di http://localhost:${PORT}`));
+server.listen(Number(PORT), () => console.log(`Toko menyala di http://localhost:${PORT}`));
 
 let berhenti = false;
 let putaran;

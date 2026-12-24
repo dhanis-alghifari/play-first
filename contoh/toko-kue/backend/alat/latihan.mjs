@@ -1,6 +1,8 @@
 // Menyalakan toko latihan lengkap: npm run latihan
+// Dari HP di Wi-Fi yang sama: npm run latihan -- hp
 // Database, layanan pembayaran, dan email semuanya pura-pura dan hanya ada di laptop ini.
 import { randomBytes } from 'node:crypto';
+import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { emailLatihan } from '../latihan/email.mjs';
 import { buatLayananLatihan } from '../latihan/layanan-pembayaran.mjs';
@@ -15,18 +17,24 @@ const [PORT, PORT_BAYAR] = [Number(process.env.PORT ?? 4000), Number(process.env
 const postgres = nyalakanPostgres({ data: folder('database') });
 const pool = bukaData(postgres.alamat('postgres'));
 await migrasi(pool);
-await isiContoh(pool);
+await isiContoh(pool, folder('foto/'));
+
+// Pilihan "hp" membuka toko latihan ke perangkat lain di Wi-Fi ini. Tanpa itu, hanya laptop ini yang bisa membukanya.
+const hp = process.argv.includes('hp');
+const wifi = Object.values(networkInterfaces()).flat().find((n) => n.family === 'IPv4' && !n.internal)?.address;
+if (hp && !wifi) console.log('Laptop ini belum tersambung ke Wi-Fi, jadi toko hanya bisa dibuka di sini.');
+const nama = hp && wifi ? wifi : 'localhost';
+const dengar = hp && wifi ? '0.0.0.0' : '127.0.0.1';
 
 const kunciServer = randomBytes(24).toString('hex');
-const alamatToko = `http://localhost:${PORT}`;
-const bayar = buatLayananLatihan({ kunciServer, kabarKe: () => `${alamatToko}/kabar-pembayaran`, alamat: () => `http://localhost:${PORT_BAYAR}` });
+const alamatToko = `http://${nama}:${PORT}`;
+const bayar = buatLayananLatihan({ kunciServer, kabarKe: () => `http://127.0.0.1:${PORT}/kabar-pembayaran`, alamat: () => `http://${nama}:${PORT_BAYAR}` });
 const { server, kerjakan } = buatToko({
-  pool, alamatToko, rahasia: randomBytes(32).toString('hex'), kontak: 'WhatsApp 0800-000-000', folderFoto: folder('foto/'), email: emailLatihan(folder('email/')),
-  pembayaran: layananPembayaran({ alamat: `http://localhost:${PORT_BAYAR}`, kunciServer }),
+  pool, alamatToko, tanpaHttps: true, rahasia: randomBytes(32).toString('hex'), kontak: 'WhatsApp 0800-000-000', folderFoto: folder('foto/'), email: emailLatihan(folder('email/')),
+  pembayaran: layananPembayaran({ alamat: `http://127.0.0.1:${PORT_BAYAR}`, kunciServer }),
 });
-bayar.server.listen(PORT_BAYAR, '127.0.0.1');
-server.listen(PORT, '127.0.0.1', () => console.log(`Toko latihan menyala di ${alamatToko}
-Coba buka ${alamatToko}/produk dan ${alamatToko}/tanggal
+bayar.server.listen(PORT_BAYAR, dengar);
+server.listen(PORT, dengar, () => console.log(`Buka toko latihannya di ${alamatToko}${hp && wifi ? ' (dari HP di Wi-Fi yang sama)' : ''}
 Akun: penjual@contoh.test, ani@contoh.test, budi@contoh.test. Password: ${PASSWORD_LATIHAN}
 Email yang "terkirim" ada di folder .latihan/email
 Tekan Ctrl+C untuk berhenti.`));

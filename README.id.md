@@ -190,15 +190,19 @@ Contoh toko baju punya 36 kebutuhan dan 108 kasus, semuanya bisa dimainkan. Ranc
 
 Rancangan bukan akhirnya. Setelah kamu setuju membangun, setiap kasus menjadi tes di aplikasi asli dengan nomor yang sama. Sebuah skrip lalu mencocokkan hasil tesnya dengan rancanganmu: mana yang lulus, mana yang baru sebagian, dan mana yang belum ada tesnya.
 
-Contoh toko kue sekarang punya [backend sungguhan](contoh/toko-kue/backend) dengan database PostgreSQL. Di salah satu tesnya, 100 pembeli membayar bersamaan untuk hari yang hanya punya 20 jatah. Yang ditagih tepat 20 orang.
+Contoh toko kue sekarang menjadi [aplikasi sungguhan](contoh/toko-kue/backend), lengkap dengan halaman, backend, dan database PostgreSQL.
+
+![Tiga halaman toko kue di HP: rak dengan tanggal kirim, keranjang, dan pesanan yang sudah lunas](docs/toko-kue.png)
+
+Tesnya membuka halaman itu di browser dan menekan tombolnya. Di salah satu tesnya, 100 pembeli membayar bersamaan untuk hari yang hanya punya 20 jatah. Yang ditagih tepat 20 orang.
 
 | Hasil toko kue | Lulus | Baru sebagian | Belum diuji |
 | --- | --- | --- | --- |
-| 69 kasus | 57 | 7 | 5 |
+| 69 kasus | 63 | 4 | 2 |
 | 5 kejadian | 5 | 0 | 0 |
-| 16 pengaman | 12 | 4 | 0 |
+| 16 pengaman | 13 | 3 | 0 |
 
-[Hasil lengkapnya](contoh/toko-kue/rancangan/hasil-uji.md) bisa dibaca per kasus. Halaman tokonya belum ada, dan pembayaran serta emailnya masih latihan.
+[Hasil lengkapnya](contoh/toko-kue/rancangan/hasil-uji.md) bisa dibaca per kasus. Dua kasus yang belum diuji membutuhkan orang sungguhan. Pembayaran dan emailnya masih latihan.
 
 ## Apa bedanya
 
@@ -221,6 +225,6 @@ node --test
 node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap
 ```
 
-Kalau mengubah backend toko kue, pasang PostgreSQL, lalu jalankan `npm ci` dan `npm run tes` di `contoh/toko-kue/backend`.
+Kalau mengubah aplikasi toko kue, pasang PostgreSQL, lalu jalankan `npm ci` dan `npm run tes` di `contoh/toko-kue/backend`.
 
 Dibuat oleh Dhanis Al Ghifari bersama Claude Code. Lisensi [MIT](LICENSE).

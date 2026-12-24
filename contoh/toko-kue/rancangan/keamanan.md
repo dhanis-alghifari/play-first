@@ -1,6 +1,6 @@
 # Keamanan
 
-Status LULUS berarti tesnya sudah dijalankan di backend asli, di folder `backend/`. Yang masih "BELUM DIUJI" baru lulus sebagian, dan kekurangannya tertulis di bawah tabel. Rinciannya ada di [hasil-uji.md](hasil-uji.md).
+Status LULUS berarti tesnya sudah dijalankan di toko contoh yang asli, di folder `backend/` dan `layar/`. Yang masih "BELUM DIUJI" baru lulus sebagian, dan kekurangannya tertulis di bawah tabel. Rinciannya ada di [hasil-uji.md](hasil-uji.md).
 
 ## Enam belas pengaman
 
@@ -12,7 +12,7 @@ Status LULUS berarti tesnya sudah dijalankan di backend asli, di folder `backend
 | login-dibatasi | 5 kali salah ditahan 15 menit per akun, 20 kali per jaringan; juga untuk daftar dan lupa password | Kirim enam password salah lalu yang benar; tetap ditahan | LULUS |
 | password-di-hash | Argon2id, memori 19 MiB, 2 putaran, paralel 1; minimal 12 huruf | Dua password sama menghasilkan hash berbeda, dan isinya diawali `$argon2id$` | LULUS |
 | sesi-aman | Cookie HttpOnly, Secure, SameSite=Lax, berakhir 14 hari; sesi baru setelah masuk | Salin cookie, keluar, pakai lagi; ditolak | LULUS |
-| isian-dicek | Setiap pintu punya daftar isian yang sah; query berparameter; tulisan ditampilkan sebagai teks | Tulis potongan kode di permintaan khusus; di halaman penjual muncul sebagai tulisan biasa | BELUM DIUJI |
+| isian-dicek | Setiap pintu punya daftar isian yang sah; query berparameter; tulisan ditampilkan sebagai teks | Tulis potongan kode di permintaan khusus; di halaman penjual muncul sebagai tulisan biasa | LULUS |
 | unggahan-dibatasi | Hanya penjual; JPG, PNG, WebP sampai 10 MB; jenis dibaca dari isi file; diberi nama baru | Unggah file teks bernama kue.jpg; ditolak | LULUS |
 | kabar-pembayaran-asli | Tanda tangan, nomor pembayaran, dan jumlah dicocokkan. Yang tidak cocok ditolak, lalu statusnya ditanyakan ke layanan | Kirim kabar tanpa tanda tangan, jumlah berbeda, dan yang sama dua kali | LULUS |
 | rahasia-di-luar-kode | Kunci di `.env` di laptop dan di penyimpanan rahasia di server; berbeda untuk latihan dan asli | Jalankan pengecek rancangan sebelum mengunggah kode; tidak ada kunci ditemukan | LULUS |
@@ -25,7 +25,6 @@ Status LULUS berarti tesnya sudah dijalankan di backend asli, di folder `backend
 
 Yang belum terbukti:
 
-- `isian-dicek`: backend sudah lulus. Halaman penjual yang menampilkan tulisannya belum ada.
 - `cadangan-diuji`: membuat, mengunci, memeriksa, dan memulihkan sudah lulus. Jadwal setiap malam dan tempat penyimpanan lain belum ada.
 - `paket-dicek`: versinya terkunci dan `npm audit` bersih pada 24 Desember 2026. Pemeriksaan otomatis di setiap perubahan belum ada.
 - `https-dan-header`: header dan asal permintaan sudah lulus. HTTPS baru ada setelah toko dipasang di server.

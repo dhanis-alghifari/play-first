@@ -145,15 +145,19 @@ The clothes shop example has 36 requirements and 108 cases. You can play all of 
 
 The design is not the end. When you agree to build, each case becomes a test for the real app. The test has the same number as the case. A script then compares the test results with your design. It shows what passed, what is only partly tested, and what has no test.
 
-The cake shop has a [real backend](contoh/toko-kue/backend) with a PostgreSQL database. In one test, 100 customers pay at the same time for a day with 20 places. The backend asks exactly 20 of them for money.
+The cake shop is now a [real app](contoh/toko-kue/backend) with pages, a backend, and a PostgreSQL database.
+
+![Three pages of the cake shop on a phone: the cakes with the delivery dates, the cart, and a paid order](docs/toko-kue.png)
+
+The tests open the pages in a browser and click the buttons. In one test, 100 customers pay at the same time for a day with 20 places. The backend asks exactly 20 of them for money.
 
 | Result for the cake shop | Passed | Partly tested | Not tested |
 | --- | --- | --- | --- |
-| 69 cases | 57 | 7 | 5 |
+| 69 cases | 63 | 4 | 2 |
 | 5 incidents | 5 | 0 | 0 |
-| 16 safeguards | 12 | 4 | 0 |
+| 16 safeguards | 13 | 3 | 0 |
 
-The [full result](contoh/toko-kue/rancangan/hasil-uji.md) is in Indonesian. The cake shop does not have its pages yet. Its payments and its email are for practice only.
+The two cases that are not tested need real people. The [full result](contoh/toko-kue/rancangan/hasil-uji.md) and the pages are in Indonesian. The payments and the email are for practice only.
 
 ## The stages
 
@@ -269,7 +273,7 @@ node --test
 node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap
 ```
 
-If you change the backend of the cake shop, install PostgreSQL. Then run `npm ci` and `npm run tes` in `contoh/toko-kue/backend`.
+If you change the cake shop app, install PostgreSQL. Then run `npm ci` and `npm run tes` in `contoh/toko-kue/backend`.
 
 ## Credits
 

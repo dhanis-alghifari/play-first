@@ -19,5 +19,8 @@
     "@node-rs/argon2": "2.2.2",
     "pg": "8.23.1",
     "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0"
   }
 }

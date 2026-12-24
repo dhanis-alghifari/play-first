@@ -2,7 +2,7 @@
 
 Baca ini setelah rancangannya DITERIMA **dan** pengguna setuju mulai membangun. Tujuannya: setiap kasus yang sudah ditulis menjadi tes sungguhan, dan pengguna tahu persis apa yang sudah terbukti.
 
-Contoh yang sudah jadi ada di folder `contoh/toko-kue/backend` di GitHub play-first. Pakai sebagai contoh cara berpikir. Jangan disalin mentah kalau aturan tokonya berbeda.
+Contoh yang sudah jadi ada di folder `contoh/toko-kue/backend` dan `contoh/toko-kue/layar` di GitHub play-first. Pakai sebagai contoh cara berpikir. Jangan disalin mentah kalau aturan tokonya berbeda.
 
 ## Sebelum menulis kode
 1. Baca SPEC.md, PLAN.md, CLAUDE.md proyek, `rancangan/backend.md`, dan `rancangan/keamanan.md`.
@@ -26,10 +26,22 @@ Nama tes diawali nomor dan jenisnya. Tanpa itu, hasilnya tidak bisa dicocokkan.
 | Pengaman | `akses-milik-sendiri: Budi tidak bisa apa-apa dengan pesanan Ani` |
 | Baru sebagian terbukti | `sebagian NFR-1 batas: backend mengirim 24 kue lebih dulu` |
 
-- Pakai awalan `sebagian` kalau ada yang belum terbukti, misalnya layarnya belum ada. Jangan memakai nama penuh supaya hasilnya terlihat bagus.
+- Pakai awalan `sebagian` kalau ada yang belum terbukti, misalnya layarnya belum ada. Kasusnya menjadi LULUS setelah ada satu tes tanpa awalan itu. Jangan memakai nama penuh supaya hasilnya terlihat bagus.
 - Kasus yang perlu orang atau HP sungguhan tidak dibuatkan tes pura-pura. Biarkan "BELUM DIUJI" sampai benar-benar dilakukan.
 - Untuk kejadian rebutan, kirim permintaannya bersamaan, bukan bergantian.
 - Kalau tes gagal, perbaiki kodenya. Tes hanya boleh diubah kalau tesnya sendiri yang salah, dan alasannya disebutkan ke pengguna.
+
+## Halaman di atas backend
+Kerjakan setelah pintu backend-nya lulus. Isi halamannya dari `rancangan/tampilan.md` dan `rancangan/frontend.md`. Kalau keduanya belum ada, misalnya di jalur Cepat jadi, tulis dulu dari keputusan `layar-*`, `galeri-*`, dan `keadaan-*` di SPEC.md.
+
+- **Tidak ada jalan pintas.** Halaman hanya memakai pintu yang ada di daftar. Pintu baru ditulis dulu di `rancangan/backend.md`, dengan siapa yang boleh.
+- **Tulisan orang dipasang sebagai teks**, dan aturan keamanan halaman melarang kode dari luar.
+- **Layar menunggu jawaban** sebelum menulis Lunas, Batal, atau Tersimpan. Tombolnya mati selama menunggu.
+- **Dites seperti orang memakainya.** Buka halaman aslinya di browser, tekan tombolnya, lalu baca yang tampil. Pakai ukuran HP dulu.
+- Kasus yang tadinya `sebagian` karena belum ada halaman sekarang dibuatkan tes penuhnya. Tes backend yang lama tetap ada.
+- Kecepatan di HP tiruan tetap `sebagian`. HP dan internet sungguhan harus dicoba orang.
+
+Coba juga yang tidak enak: internet putus setelah menekan Pesan, harga berubah saat keranjang terbuka, tanggal penuh saat membayar, waktu masuk habis, HP selebar 320 piksel, dan nama yang sangat panjang.
 
 ## Pastikan tesnya peka
 Tes yang selalu lulus tidak membuktikan apa-apa. Setelah semuanya lulus, matikan satu aturan penting di salinan kode, misalnya pengecekan jatah, lalu jalankan tesnya. Harus ada yang gagal. Ulangi untuk aturan uang, hak akses, dan stok atau jatah. Kalau tidak ada yang gagal, perkuat tesnya.
@@ -52,6 +64,7 @@ Skrip ini tidak menjalankan tes. Ia mencocokkan nama tes dengan setiap kasus, ke
 - Kabar pembayaran yang tidak pernah sampai. Toko harus bertanya sendiri.
 - Pesanan yang hilang setelah cadangan dipulihkan, padahal uangnya sudah masuk.
 - Tombol Ctrl+C di tengah tes: database sementaranya harus ikut mati.
+- Browser yang menyimpan harga lama. Harga di keranjang harus ditanyakan lagi tanpa memakai simpanan.
 - Pintu yang ternyata dibutuhkan tetapi belum ada di rancangan. Tambahkan ke `rancangan/backend.md` dan beri tahu pengguna, jangan diam-diam.
 
 ## Sebelum dibuka untuk pembeli

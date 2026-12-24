@@ -24,7 +24,7 @@ export async function databaseBaru() {
 }
 const dengarkan = (server) => new Promise((siap) => { server.listen(0, '127.0.0.1', () => siap(`http://127.0.0.1:${server.address().port}`)); });
 
-export async function siapkanToko({ database, mulai = '2026-12-24T03:00:00Z', layananLama } = {}) {
+export async function siapkanToko({ database, mulai = '2026-12-24T03:00:00Z', layananLama, layar = false } = {}) {
   const nama = database ?? await databaseBaru();
   const pool = bukaData(alamatDatabase(nama));
   await migrasi(pool);
@@ -35,16 +35,17 @@ export async function siapkanToko({ database, mulai = '2026-12-24T03:00:00Z', la
   const surat = { mati: false };
   const kunciServer = layananLama?.kunciServer ?? randomBytes(24).toString('hex');
   let alamatToko;
-  const layanan = layananLama ?? Object.assign(buatLayananLatihan({ kunciServer, kabarKe: () => `${alamatToko}/kabar-pembayaran`, jam }), { kunciServer });
+  const layanan = layananLama ?? Object.assign(buatLayananLatihan({ kunciServer, kabarKe: () => `${alamatToko}/kabar-pembayaran`, alamat: () => layanan.alamat, jam }), { kunciServer });
   layanan.alamat ??= await dengarkan(layanan.server);
   const log = [];
   const { app, server, kerjakan } = buatToko({
-    pool, jam, rahasia: RAHASIA, folderFoto: folder, kontak: 'WhatsApp 0800-000-000', lewatProxy: true, alamatToko: 'https://toko.contoh.test',
+    pool, jam, rahasia: RAHASIA, folderFoto: folder, kontak: 'WhatsApp 0800-000-000', lewatProxy: !layar, tanpaHttps: layar, alamatToko: 'https://toko.contoh.test',
     pembayaran: layananPembayaran({ alamat: layanan.alamat, kunciServer, batasWaktu: 3000 }),
     email: { async kirim(s) { if (surat.mati) throw new Error('layanan email mati'); kotakSurat.push(s); } },
     log: (nomor, galat) => log.push({ nomor, galat }),
   });
   alamatToko = await dengarkan(server);
+  if (layar) app.alamatToko = alamatToko;
   const sandi = await hashPassword(PASSWORD);
   let nomorOrang = 0;
 
@@ -83,7 +84,7 @@ export async function siapkanToko({ database, mulai = '2026-12-24T03:00:00Z', la
   }
 
   const toko = {
-    app, pool, nama, layanan, kotakSurat, surat, log, penjual, kue, minta, orangBaru, kerjakan,
+    app, pool, nama, alamat: alamatToko, layanan, kotakSurat, surat, log, penjual, kue, minta, orangBaru, kerjakan,
     putarJam(waktu) { kini = new Date(waktu); },
     majukan(menit) { kini = new Date(kini.getTime() + menit * 60_000); },
     isiPesanan: (tanggal, ubahan = {}) => ({ kunci_permintaan: randomUUID(), tanggal, kota: 'Bandung', nama_penerima: 'Ani', telepon: '0800-000-000', alamat: 'Jalan Contoh 1', isi: [{ produk_id: kue.cokelat, jumlah: 1 }], ...ubahan }),

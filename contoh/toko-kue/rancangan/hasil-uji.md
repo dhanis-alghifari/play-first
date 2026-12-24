@@ -1,12 +1,12 @@
 # Hasil uji aplikasi asli
 
-Ditulis oleh play-first dari `hasil-tes.tap`, hasil tes 2026-12-24 pukul 15.34 WIB. Jangan diubah dengan tangan. Jalankan tesnya lagi, lalu buat ulang file ini.
+Ditulis oleh play-first dari `hasil.tap`, hasil tes 2026-12-24 pukul 23.41 WIB. Jangan diubah dengan tangan. Jalankan tesnya lagi, lalu buat ulang file ini.
 
 | | LULUS | BARU SEBAGIAN | BELUM DIUJI | GAGAL |
 |---|---|---|---|---|
-| Kasus kebutuhan | 57 | 7 | 5 | 0 |
+| Kasus kebutuhan | 63 | 4 | 2 | 0 |
 | Kejadian yang dimainkan | 5 | 0 | 0 | 0 |
-| Pengaman | 12 | 4 | 0 | 0 |
+| Pengaman | 13 | 3 | 0 | 0 |
 
 - **BARU SEBAGIAN:** ada bagian yang sudah dites, tetapi belum semuanya.
 - **BELUM DIUJI:** belum ada tesnya, atau tesnya dilewati.
@@ -25,10 +25,10 @@ Ditulis oleh play-first dari `hasil-tes.tap`, hasil tes 2026-12-24 pukul 15.34 W
 | FR-3 negatif | Ditolak dengan penjelasan paling lambat 1 hari sebelumnya | LULUS |
 | FR-3 batas | Masih diterima karena harinya belum berganti | LULUS |
 | FR-4 positif | Tulisannya terlihat di pesanan dan di daftar penjual | LULUS |
-| FR-4 negatif | Ditolak, kolomnya ditandai, dan tulisannya masih ada | BARU SEBAGIAN |
+| FR-4 negatif | Ditolak, kolomnya ditandai, dan tulisannya masih ada | LULUS |
 | FR-4 batas | Diterima dan tampil lengkap | LULUS |
 | FR-5 positif | Ongkir terlihat sebelum membayar, dan totalnya sama di pesanan | LULUS |
-| FR-5 negatif | Ditolak, dan kolom alamat ditandai | BARU SEBAGIAN |
+| FR-5 negatif | Ditolak, dan kolom alamat ditandai | LULUS |
 | FR-5 batas | Tetap ada satu pesanan | LULUS |
 | FR-6 positif | Pesanan lunas dan jatah Sabtu berkurang satu | LULUS |
 | FR-6 negatif | Uang tidak ditarik, dan tanggal terdekat ditampilkan | LULUS |
@@ -41,10 +41,10 @@ Ditulis oleh play-first dari `hasil-tes.tap`, hasil tes 2026-12-24 pukul 15.34 W
 | FR-8 batas | Jatah dibuka tepat satu kali | LULUS |
 | FR-9 positif | Dua pesanan tampil dengan tanggal dan statusnya | LULUS |
 | FR-9 negatif | Muncul "Pesanan tidak ditemukan" | LULUS |
-| FR-9 batas | Muncul "Belum ada pesanan" dan tombol Lihat barang | BARU SEBAGIAN |
+| FR-9 batas | Muncul "Belum ada pesanan" dan tombol Lihat barang | LULUS |
 | FR-10 positif | Ani masuk dengan password baru | LULUS |
 | FR-10 negatif | Pesannya sama dengan email yang terdaftar | LULUS |
-| FR-10 batas | Ditolak, dan ada tombol Kirim lagi | BARU SEBAGIAN |
+| FR-10 batas | Ditolak, dan ada tombol Kirim lagi | LULUS |
 | FR-11 positif | Rak menampilkan Rp99.000 | LULUS |
 | FR-11 negatif | Ditolak dan harga lama tetap dipakai | LULUS |
 | FR-11 batas | Ani membayar harga saat memesan | LULUS |
@@ -66,8 +66,8 @@ Ditulis oleh play-first dari `hasil-tes.tap`, hasil tes 2026-12-24 pukul 15.34 W
 | FR-17 positif | Pesanan menjadi batal sendiri | LULUS |
 | FR-17 negatif | Pesanan tetap lunas | LULUS |
 | FR-17 batas | Pesanan batal saat batas memesannya lewat, tidak menunggu 24 jam | LULUS |
-| NFR-1 positif | Daftar kue tampil dalam 3 detik | BELUM DIUJI |
-| NFR-1 negatif | Kue lain tetap tampil, dan yang gagal memakai kotak polos | BELUM DIUJI |
+| NFR-1 positif | Daftar kue tampil dalam 3 detik | BARU SEBAGIAN |
+| NFR-1 negatif | Kue lain tetap tampil, dan yang gagal memakai kotak polos | LULUS |
 | NFR-1 batas | 24 kue pertama tetap tampil dalam 3 detik | BARU SEBAGIAN |
 | NFR-2 positif | Isi pesanan dan alamat kirim terlihat | LULUS |
 | NFR-2 negatif | Ditolak backend, dan jatahnya tidak berubah | LULUS |
@@ -79,7 +79,7 @@ Ditulis oleh play-first dari `hasil-tes.tap`, hasil tes 2026-12-24 pukul 15.34 W
 | NFR-4 negatif | Penjual dikabari bahwa cadangannya rusak | LULUS |
 | NFR-4 batas | Yang hilang paling banyak satu hari, dan pembayarannya dicocokkan lagi | LULUS |
 | NFR-5 positif | Minimal 4 orang berhasil tanpa bertanya | BELUM DIUJI |
-| NFR-5 negatif | Tanggalnya tidak bisa ditekan dan tertulis penuh | BELUM DIUJI |
+| NFR-5 negatif | Tanggalnya tidak bisa ditekan dan tertulis penuh | LULUS |
 | NFR-5 batas | Belum tercapai, dan satu perbaikan dipilih sebelum mencoba lagi | BELUM DIUJI |
 | NFR-6 positif | Batasnya tertulis dan dihitung dalam WIB | LULUS |
 | NFR-6 negatif | Ditolak karena backend memakai jam toko | LULUS |
@@ -105,7 +105,7 @@ Ditulis oleh play-first dari `hasil-tes.tap`, hasil tes 2026-12-24 pukul 15.34 W
 | login-dibatasi | Kirim enam password salah lalu yang benar; tetap ditahan | LULUS |
 | password-di-hash | Dua password sama menghasilkan hash berbeda, dan isinya diawali `$argon2id$` | LULUS |
 | sesi-aman | Salin cookie, keluar, pakai lagi; ditolak | LULUS |
-| isian-dicek | Tulis potongan kode di permintaan khusus; di halaman penjual muncul sebagai tulisan biasa | BARU SEBAGIAN |
+| isian-dicek | Tulis potongan kode di permintaan khusus; di halaman penjual muncul sebagai tulisan biasa | LULUS |
 | unggahan-dibatasi | Unggah file teks bernama kue.jpg; ditolak | LULUS |
 | kabar-pembayaran-asli | Kirim kabar tanpa tanda tangan, jumlah berbeda, dan yang sama dua kali | LULUS |
 | rahasia-di-luar-kode | Jalankan pengecek rancangan sebelum mengunggah kode; tidak ada kunci ditemukan | LULUS |

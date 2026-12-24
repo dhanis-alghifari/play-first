@@ -7,7 +7,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writ
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bacaHasil, cocokkan, kunciTes } from '../skills/play-first/scripts/hasil-uji.mjs';
+import { bacaHasil, cocokkan, kunciTes, statusUntuk } from '../skills/play-first/scripts/hasil-uji.mjs';
 import { bacaKasus, tabel } from '../skills/play-first/scripts/uji.mjs';
 
 const jalur = (relatif) => fileURLToPath(new URL(`../${relatif}`, import.meta.url));
@@ -52,6 +52,13 @@ test('awalan sebagian menahan kata LULUS', (t) => {
   const h = jalankan(t, tap((n) => `ok 1 - ${n === 'NFR-1 batas' ? 'sebagian ' : ''}${n}: berjalan`));
   assert.match(h.tertulis, /\| NFR-1 batas \|.*\| BARU SEBAGIAN \|/);
 });
+test('bagian yang diuji terpisah: lulus kalau ada satu tes yang membuktikan semuanya', () => {
+  const status = (...tes) => statusUntuk('FR-1 batas', tes.map(([hasil, sebagian]) => ({ kunci: 'FR-1 batas', hasil, sebagian })));
+  assert.equal(status(['lulus', true], ['lulus', true]), 'BARU SEBAGIAN');
+  assert.equal(status(['lulus', true], ['lulus', false]), 'LULUS');
+  assert.equal(status(['lulus', true], ['dilewati', false]), 'BARU SEBAGIAN');
+  assert.equal(status(['gagal', true], ['lulus', false]), 'GAGAL');
+});
 test('pengaman yang mengaku LULUS tanpa bukti ditolak', (t) => {
   const h = jalankan(t, tap((n) => (n === 'akses-milik-sendiri' ? '' : `ok 1 - ${n}: berjalan`)));
   assert.equal(h.kode, 1);
@@ -78,7 +85,7 @@ test('membaca TAP bertingkat dan JUnit XML', () => {
 });
 
 test('contoh toko kue: nama tes, hasil yang tertulis, dan angka di README sama', () => {
-  const nama = readdirSync(join(TOKO, 'backend/uji')).filter((f) => f.endsWith('.uji.mjs')).flatMap((f) => [...isi(`backend/uji/${f}`).matchAll(/^test\('([^']+)'/gm)].map((m) => ({ nama: m[1], hasil: 'lulus' })));
+  const nama = readdirSync(join(TOKO, 'backend/uji')).filter((f) => f.endsWith('.uji.mjs')).flatMap((f) => [...isi(`backend/uji/${f}`).matchAll(/^(?:test|uji)\('([^']+)'/gm)].map((m) => ({ nama: m[1], hasil: 'lulus' })));
   const h = cocokkan({ spec: isi('SPEC.md'), uji: isi('rancangan/uji.md'), keamanan: isi('rancangan/keamanan.md'), hasil: nama });
   assert.deepEqual([h.salahNama, h.mengaku], [[], []]);
   const tertulis = isi('rancangan/hasil-uji.md');

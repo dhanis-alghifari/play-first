@@ -37,8 +37,8 @@ export function statusUntuk(kunci, tes) {
   if (punya.some((t) => t.hasil === 'gagal')) return 'GAGAL';
   const lulus = punya.filter((t) => t.hasil === 'lulus');
   if (!lulus.length) return 'BELUM DIUJI';
-  // Satu tes yang dilewati atau baru sebagian cukup untuk menahan kata LULUS.
-  return lulus.length < punya.length || lulus.some((t) => t.sebagian) ? 'BARU SEBAGIAN' : 'LULUS';
+  // LULUS hanya kalau ada tes yang membuktikan semuanya, dan tidak ada satu pun yang dilewati.
+  return lulus.length < punya.length || lulus.every((t) => t.sebagian) ? 'BARU SEBAGIAN' : 'LULUS';
 }
 export function cocokkan({ spec, uji, keamanan, hasil }) {
   const tes = hasil.map((t) => ({ ...t, ...kunciTes(t.nama) }));

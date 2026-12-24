@@ -6,10 +6,11 @@ Layar hanya meminta. Backend yang memutuskan. Pintu yang tidak ada di daftar ini
 
 | Pintu | Siapa yang boleh | Yang dicek | Kalau ditolak |
 |---|---|---|---|
-| `GET /produk` | Semua orang | Hanya yang masih dijual, 24 per halaman | Daftar kosong |
+| `GET /produk` | Semua orang | Hanya yang masih dijual, 24 per halaman; bisa dicari, dipilih kategorinya, atau disebut nomornya | Daftar kosong |
 | `GET /foto/{nama}` | Semua orang | Nama foto yang dibuat toko sendiri | "Foto tidak ditemukan" |
 | `GET /tanggal` | Semua orang | Dari batas memesan sampai 60 hari ke depan; hanya "masih bisa", "penuh", atau "libur" | Daftar kosong |
 | `GET /ongkir` | Semua orang | Hanya kota yang dilayani | Daftar kosong |
+| `GET /saya` | Semua orang | Hanya nama dan peran orang yang sedang masuk, dan kontak penjual | Tamu mendapat jawaban kosong |
 | `POST /akun` | Tamu | Bentuk email, password minimal 12 huruf, dibatasi per jaringan | Pesan yang sama, baik email sudah terdaftar atau belum |
 | `DELETE /akun` | Pemilik akun | Password dicek lagi, dan tidak ada pesanan yang masih berjalan | Akun tetap ada, dan alasannya dijelaskan |
 | `POST /masuk` | Tamu | 5 kali salah ditahan 15 menit, per akun dan per jaringan | "Email atau password salah" |
@@ -23,6 +24,7 @@ Layar hanya meminta. Backend yang memutuskan. Pintu yang tidak ada di daftar ini
 | `POST /pesanan/{id}/tanggal` | Pemilik pesanan | Belum dibayar, tanggal baru masih bisa | Tanggal lama tetap |
 | `POST /pesanan/{id}/batal` | Pemilik pesanan | Belum lunas | "Pesanan sudah lunas, hubungi penjual" |
 | `POST /kabar-pembayaran` | Layanan pembayaran | Tanda tangan, nomor pesanan, jumlah uang, belum pernah diproses | Ditolak dan dicatat, lalu statusnya ditanyakan langsung ke layanan |
+| `GET /penjual/produk` | Penjual | Termasuk kue yang disembunyikan, 50 per halaman | Daftar kosong |
 | `POST /penjual/produk` | Penjual | Nama, harga di atas 0, foto benar-benar gambar | Isian yang salah dijelaskan |
 | `PATCH /penjual/produk/{id}` | Penjual | Harga di atas 0; menyembunyikan tidak membuang; perubahan dicatat | Isi lama tetap |
 | `GET /penjual/jadwal` | Penjual | Satu bulan per permintaan | Daftar kosong |

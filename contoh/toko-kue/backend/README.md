@@ -1,11 +1,12 @@
-# Backend Dapur Manis
+# Toko Dapur Manis
 
-Backend sungguhan untuk contoh toko kue, dibangun dari rancangan di folder [atasnya](../SPEC.md). Pembayaran dan emailnya masih latihan, dan layarnya belum ada.
+Toko kue sungguhan, dibangun dari rancangan di folder [atasnya](../SPEC.md). Backend-nya ada di sini, dan halamannya di folder [layar](../layar). Pembayaran dan emailnya masih latihan.
 
 ## Yang dibutuhkan
 
 - Node.js 22.20 atau lebih baru.
 - PostgreSQL 16. Di Mac: `brew install postgresql@16`, atau pasang [Postgres.app](https://postgresapp.com). Anda tidak perlu menyalakannya. Perintah di bawah menyalakan salinan sementara sendiri.
+- Google Chrome, hanya untuk tes halaman. Tanpa Chrome, tes itu dilewati.
 
 ## Coba tokonya
 
@@ -15,7 +16,15 @@ npm ci
 npm run latihan
 ```
 
-Lalu buka `http://localhost:4000/produk` dan `http://localhost:4000/tanggal`. Yang tampil adalah data untuk layar, bukan halaman toko. Tekan Ctrl+C untuk berhenti.
+Lalu buka `http://localhost:4000`. Pilih tanggal, pesan kue, dan bayar di halaman latihan. Akun pembeli dan penjual untuk dicoba tertulis di terminal. Tekan Ctrl+C untuk berhenti.
+
+Untuk mencoba dari HP di Wi-Fi yang sama:
+
+```sh
+npm run latihan -- hp
+```
+
+Buka alamat yang muncul di terminal. Selama perintah itu berjalan, semua orang di Wi-Fi yang sama bisa membuka toko latihan ini, jadi pakai Wi-Fi rumah dan data karangan.
 
 Isi toko latihan tersimpan di folder `.latihan`. Hapus folder itu untuk mulai dari awal. Email yang "terkirim" ada di `.latihan/email`.
 
@@ -24,9 +33,10 @@ Isi toko latihan tersimpan di folder `.latihan`. Hapus folder itu untuk mulai da
 ```sh
 npm run tes
 npm run tes -- pembayaran
+npm run tes -- layar
 ```
 
-Baris pertama menjalankan semua tes, baris kedua hanya bagian pembayaran. Setiap kasus di [rancangan/uji.md](../rancangan/uji.md) punya tes dengan nama yang sama. Hasilnya dicocokkan dengan:
+Baris pertama menjalankan semua tes. Baris kedua hanya bagian pembayaran, dan baris ketiga hanya halamannya, lewat browser. Setiap kasus di [rancangan/uji.md](../rancangan/uji.md) punya tes dengan nama yang sama. Hasilnya dicocokkan dengan:
 
 ```sh
 node ../../../skills/play-first/scripts/hasil-uji.mjs .. .latihan/hasil-tes.tap
@@ -38,6 +48,8 @@ Baca hasil terakhirnya di [rancangan/hasil-uji.md](../rancangan/hasil-uji.md).
 
 | Bagian | Tugasnya |
 |---|---|
+| `../layar/` | Halaman yang dilihat pembeli dan penjual. Warna dan jaraknya di `gaya.css` |
+| `sumber/halaman.mjs` | Alamat halaman, dan aturan bahwa hanya kode toko ini yang boleh berjalan |
 | `sumber/pintu.mjs` | Daftar semua pintu dan siapa yang boleh |
 | `sumber/server.mjs` | Memeriksa siapa yang meminta, lalu meneruskan ke pintunya |
 | `sumber/jadwal.mjs` | Aturan tanggal, hari libur, dan jatah per hari |
@@ -69,7 +81,8 @@ Toko ini menolak menyala dengan `NODE_ENV=production`, karena hal-hal ini belum 
 
 - [ ] Layanan pembayaran asli, pengganti `sumber/pembayaran.mjs`.
 - [ ] Layanan email asli, pengganti `latihan/email.mjs`.
-- [ ] Halaman untuk pembeli dan penjual.
+- [ ] Lima orang baru mencoba memesan dari HP mereka sendiri.
+- [ ] Halaman untuk mengubah ongkir. Sekarang ongkirnya diubah langsung di database.
 - [ ] Server dengan HTTPS, cadangan otomatis setiap malam, dan pemantauan `GET /sehat`.
 - [ ] Data yang sudah lewat masa simpannya dihapus otomatis.
 - [ ] Pemeriksaan oleh orang yang ahli keamanan.

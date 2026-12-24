@@ -3,14 +3,16 @@ import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { LAMA_SESI, siapa } from './akun.mjs';
 import { Tolak } from './galat.mjs';
+import { cariHalaman } from './halaman.mjs';
 import { PINTU } from './pintu.mjs';
 
-const KUKI = '__Host-sesi';
 const KEPALA = {
   'content-security-policy': "default-src 'none'; frame-ancestors 'none'", 'strict-transport-security': 'max-age=31536000; includeSubDomains',
   'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer',
 };
-const kuki = (token, detik) => `${KUKI}=${token}; Path=/; Max-Age=${detik}; HttpOnly; Secure; SameSite=Lax`;
+// Browser hanya mau menyimpan cookie bertanda Secure lewat HTTPS. Toko latihan di laptop belum punya HTTPS.
+const namaKuki = (app) => (app.tanpaHttps ? 'sesi-latihan' : '__Host-sesi');
+const kuki = (app, token, detik) => `${namaKuki(app)}=${token}; Path=/; Max-Age=${detik}; HttpOnly; ${app.tanpaHttps ? '' : 'Secure; '}SameSite=Lax`;
 
 async function bacaBadan(permintaan, batas) {
   const potongan = [];
@@ -35,14 +37,15 @@ const alamatJaringan = (app, permintaan) => (app.lewatProxy && permintaan.header
 
 async function layani(app, permintaan) {
   const { method, headers } = permintaan;
-  const url = new URL(permintaan.url, 'http://toko');
+  const url = URL.parse(permintaan.url, 'http://toko');
+  if (!url) throw new Tolak(404, 'tidak_ditemukan', 'Halaman tidak ditemukan');
   const cocok = PINTU.filter((p) => p.pola.test(url.pathname));
   const pintu = cocok.find((p) => p.cara === method);
   if (!pintu) throw new Tolak(cocok.length ? 405 : 404, 'tidak_ditemukan', 'Halaman tidak ditemukan');
   // Situs lain tidak boleh menekan tombol di toko ini atas nama pembeli.
   if (method !== 'GET' && pintu.siapa !== 'layanan' && headers.origin && headers.origin !== app.alamatToko) throw new Tolak(403, 'asal_salah', 'Permintaan ditolak');
 
-  const sesi = headers.cookie?.split(';').map((k) => k.trim()).find((k) => k.startsWith(`${KUKI}=`))?.slice(KUKI.length + 1);
+  const sesi = headers.cookie?.split(';').map((k) => k.trim()).find((k) => k.startsWith(`${namaKuki(app)}=`))?.slice(namaKuki(app).length + 1);
   const orang = ['masuk', 'penjual'].includes(pintu.siapa) ? await siapa(app, sesi) : null;
   if (['masuk', 'penjual'].includes(pintu.siapa) && !orang) throw new Tolak(401, 'belum_masuk', 'Masuk dulu ke akun Anda');
   if (pintu.siapa === 'penjual' && orang.peran !== 'penjual') throw new Tolak(403, 'bukan_penjual', 'Bagian ini hanya untuk penjual');
@@ -53,7 +56,7 @@ async function layani(app, permintaan) {
     app, orang, sesi, kueri, kepala: headers, jaringan: alamatJaringan(app, permintaan), param: { ...pintu.pola.exec(pathname).groups },
     ...(pintu.mentah ? { mentah: badan } : { isi: bacaJson(badan, headers) }),
   });
-  return { hasil, simpan: pintu.simpan };
+  return { hasil, simpan: hasil.simpan ?? pintu.simpan };
 }
 
 export function buatServer(app) {
@@ -63,10 +66,12 @@ export function buatServer(app) {
       jawaban.writeHead(status, { ...KEPALA, 'content-type': 'application/json; charset=utf-8', 'content-length': badan.length, ...kepala }).end(badan);
     };
     try {
+      const halaman = cariHalaman(permintaan);
+      if (halaman) { jawaban.writeHead(halaman.status, { ...KEPALA, ...halaman.kepala }).end(halaman.isi); return; }
       const { hasil, simpan } = await layani(app, permintaan);
       if (hasil.berkas) { kirim(200, hasil.berkas, { 'content-type': hasil.jenis, 'cache-control': simpan }); return; }
-      const { sesiBaru, hapusSesi, status_jawaban: status = 200, ...isi } = hasil;
-      kirim(status, isi, { 'cache-control': simpan, ...(sesiBaru && { 'set-cookie': kuki(sesiBaru, LAMA_SESI / 1000) }), ...(hapusSesi && { 'set-cookie': kuki('', 0) }) });
+      const { simpan: _, sesiBaru, hapusSesi, status_jawaban: status = 200, ...isi } = hasil;
+      kirim(status, isi, { 'cache-control': simpan, ...(sesiBaru && { 'set-cookie': kuki(app, sesiBaru, LAMA_SESI / 1000) }), ...(hapusSesi && { 'set-cookie': kuki(app, '', 0) }) });
     } catch (galat) {
       // Pembeli hanya melihat nomornya. Rinciannya dicari di log dengan nomor itu.
       const nomor = randomUUID().slice(0, 8);

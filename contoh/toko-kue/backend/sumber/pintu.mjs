@@ -29,17 +29,26 @@ function bacaPesanan(isi) {
     })),
   };
 }
+const kategori = (isi) => isian.teks(isi, 'kategori', { nama: 'Kategori', maks: 50, wajib: false });
 const harga = (isi) => isian.angka(isi, 'harga', { nama: 'Harga', min: 1 });
 
 export const PINTU = [
-  ['GET', '/produk', 'semua', ({ app, kueri }) => {
+  ['GET', '/produk', 'semua', async ({ app, kueri }) => {
     const cari = isian.teks({ cari: kueri.get('cari') }, 'cari', { nama: 'Kata pencarian', maks: 80, wajib: false });
-    return barang.rak(app.pool, { sebelum: sebelum(kueri), cari });
+    const kategori = isian.teks({ kategori: kueri.get('kategori') }, 'kategori', { nama: 'Kategori', maks: 50, wajib: false });
+    // nomor=1,2,3 dipakai keranjang untuk menanyakan harga terbaru, jadi jawabannya tidak boleh disimpan browser.
+    const nomor = kueri.has('nomor') ? kueri.get('nomor').split(',').slice(0, 20).map((n) => isian.nomor(n, 'Kue')) : null;
+    return { ...await barang.rak(app.pool, { sebelum: sebelum(kueri), cari, kategori, nomor }), kategori: await barang.daftarKategori(app.pool), ...(nomor && { simpan: PRIBADI }) };
   }, { simpan: 'public, max-age=60' }],
   ['GET', '/foto/{nama}', 'semua', async ({ app, param }) => ({ berkas: await barang.bacaFoto(app, param.nama), jenis: 'image/webp' }), { simpan: 'public, max-age=31536000, immutable' }],
   ['GET', '/tanggal', 'semua', async ({ app }) => ({ tanggal: await jadwal.daftarTanggal(app.pool, app.jam()) })],
   ['GET', '/ongkir', 'semua', async ({ app }) => ({ kota: await semua(app.pool, 'SELECT kota, ongkir FROM tarif_ongkir ORDER BY kota') })],
 
+  // Nama untuk menu. Tamu mendapat orang: null, bukan penolakan.
+  ['GET', '/saya', 'semua', async ({ app, sesi }) => {
+    const orang = await akun.siapa(app, sesi);
+    return { orang: orang ? { nama: orang.nama, peran: orang.peran } : null, kontak: app.kontak };
+  }],
   ['POST', '/akun', 'semua', async ({ app, isi, jaringan }) => {
     await akun.daftar(app, { nama: isian.teks(isi, 'nama', { nama: 'Nama', maks: 100 }), email: isian.email(isi), password: isian.password(isi, { baru: true }), jaringan });
     return { pesan: 'Akun Anda siap. Silakan masuk. Kalau email ini sudah pernah dipakai, kami mengirim penjelasannya lewat email' };
@@ -79,14 +88,16 @@ export const PINTU = [
   ['POST', '/pesanan/{id}/batal', 'masuk', ({ app, orang, param }) => pesanan.batalkan(app, orang, isian.nomor(param.id, 'Pesanan'))],
   ['POST', '/kabar-pembayaran', 'layanan', async ({ app, mentah, kepala }) => ({ hasil: await terimaKabar(app, mentah, kepala['x-tanda-tangan']) }), { mentah: true }],
 
+  ['GET', '/penjual/produk', 'penjual', async ({ app, kueri }) => ({ barang: await barang.daftarPenjual(app.pool, sebelum(kueri)) })],
   ['POST', '/penjual/produk', 'penjual', async ({ app, orang, isi }) => ({
-    ...await barang.tambah(app, { nama: isian.teks(isi, 'nama', { nama: 'Nama', maks: 100 }), keterangan: isian.teks(isi, 'keterangan', { nama: 'Keterangan', maks: 1000, wajib: false }), harga: harga(isi), foto: isi.foto, pelaku: orang.id }),
+    ...await barang.tambah(app, { nama: isian.teks(isi, 'nama', { nama: 'Nama', maks: 100 }), keterangan: isian.teks(isi, 'keterangan', { nama: 'Keterangan', maks: 1000, wajib: false }), kategori: kategori(isi), harga: harga(isi), foto: isi.foto, pelaku: orang.id }),
     status_jawaban: 201,
   }), { besar: true }],
   ['PATCH', '/penjual/produk/{id}', 'penjual', ({ app, orang, param, isi }) => {
     const ubahan = { foto: isi.foto };
     if (isi.nama !== undefined) ubahan.nama = isian.teks(isi, 'nama', { nama: 'Nama', maks: 100 });
     if (isi.keterangan !== undefined) ubahan.keterangan = isian.teks(isi, 'keterangan', { nama: 'Keterangan', maks: 1000, wajib: false }) ?? '';
+    if (isi.kategori !== undefined) ubahan.kategori = kategori(isi);
     if (isi.harga !== undefined) ubahan.harga = harga(isi);
     if (isi.disembunyikan !== undefined) ubahan.disembunyikan = isian.yaTidak(isi, 'disembunyikan');
     return barang.ubah(app, isian.nomor(param.id, 'Barang'), ubahan, orang.id);

@@ -51,12 +51,17 @@ export function buatLayananLatihan({ kunciServer, kabarKe, alamat = () => '', ja
     const url = new URL(permintaan.url, 'http://layanan');
     let badan = '';
     for await (const p of permintaan) badan += p;
-    const halaman = (teks) => jawaban.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(`<!doctype html><meta name="viewport" content="width=device-width"><title>Bayar latihan</title><body style="font:18px system-ui;max-width:24rem;margin:3rem auto;padding:0 1rem">${teks}`);
+    const halaman = (teks) => jawaban.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(`<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pembayaran latihan</title><style>body{font:18px/1.5 system-ui;max-width:24rem;margin:3rem auto;padding:0 1rem}button{font:inherit;min-height:48px;padding:0 20px;margin:0 8px 8px 0}a{display:inline-block;padding:12px 0}</style>${teks}`);
     const [, kunci] = /^\/bayar\/([0-9a-f-]{36})$/.exec(url.pathname) ?? [];
     if (kunci) {
       const t = tagihan.get(kunci);
-      if (permintaan.method === 'POST') { await selesaikan(kunci, badan === 'hasil=berhasil' ? 'berhasil' : 'gagal'); halaman(`<h1>Selesai</h1><p>Hasilnya: ${t?.status}. Buka lagi halaman pesanan Anda.</p>`); return; }
-      halaman(t?.status === 'menunggu' ? `<h1>Bayar Rp${t.jumlah}</h1><p>Ini latihan. Tidak ada uang yang ditarik.</p><form method="post"><button name="hasil" value="berhasil">Bayar</button> <button name="hasil" value="gagal">Buat gagal</button></form>` : '<h1>Tagihan ini sudah tidak aktif</h1>');
+      const kembali = t?.kembali_ke ? `<p><a href="${t.kembali_ke}">Kembali ke toko</a></p>` : '';
+      if (permintaan.method === 'POST') {
+        await selesaikan(kunci, badan === 'hasil=berhasil' ? 'berhasil' : 'gagal');
+        if (t?.kembali_ke) jawaban.writeHead(303, { location: t.kembali_ke }).end(); else halaman('<h1>Selesai</h1>');
+        return;
+      }
+      halaman(t?.status === 'menunggu' ? `<h1>Bayar Rp${t.jumlah.toLocaleString('id-ID')}</h1><p>Ini latihan. Tidak ada uang yang ditarik.</p><form method="post"><button name="hasil" value="berhasil">Bayar</button><button name="hasil" value="gagal">Buat gagal</button></form>${kembali}` : `<h1>Tagihan ini sudah tidak aktif</h1>${kembali}`);
       return;
     }
     const hasil = permintaan.headers.authorization === `Bearer ${kunciServer}` ? jawab(permintaan.method, url.pathname, badan && JSON.parse(badan), url.searchParams) : undefined;

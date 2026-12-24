@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { after } from 'node:test';
 import { buat, periksa, pulihkan } from '../alat/cadangan.mjs';
+import { bukaData, semua } from '../sumber/data.mjs';
 import { cocokkan } from '../sumber/pekerja.mjs';
 import { RAHASIA, SABTU, MINGGU, SENIN, alamatDatabase, databaseBaru, hitung, siapkanToko, tokoUntukTes } from './bantuan.mjs';
 
@@ -132,6 +133,15 @@ test('NFR-6 negatif: jam HP yang dimundurkan tidak dipakai', async () => {
 test('NFR-6 batas: di toko sudah hari berikutnya walaupun di server belum', async () => {
   toko.putarJam('2027-01-01T17:01:00Z'); // Jumat di UTC, Sabtu pukul 00.01 di toko.
   assert.equal((await minta(await toko.orangBaru(), 'POST', '/pesanan', toko.isiPesanan('2027-01-02'))).isi.kode, 'terlambat');
+});
+test('migrasi menghasilkan bentuk database yang sama dengan schema.sql', async () => {
+  const pool = bukaData(alamatDatabase(await databaseBaru()), { maks: 1 });
+  after(() => pool.end());
+  await pool.query(readFileSync(new URL('../../schema.sql', import.meta.url), 'utf8'));
+  const bentuk = async (db) => (await semua(db, `SELECT table_name || '.' || column_name || ' ' || data_type || ' ' || is_nullable || ' ' || coalesce(column_default, '') AS isi FROM information_schema.columns WHERE table_schema = 'public' AND table_name <> 'migrasi'
+    UNION ALL SELECT indexdef FROM pg_indexes WHERE schemaname = 'public' AND tablename <> 'migrasi'
+    UNION ALL SELECT conrelid::regclass || ' ' || pg_get_constraintdef(oid) FROM pg_constraint WHERE connamespace = 'public'::regnamespace AND conrelid::regclass::text <> 'migrasi' ORDER BY 1`)).map((b) => b.isi);
+  assert.deepEqual(await bentuk(toko.pool), await bentuk(pool));
 });
 test('tamu tetap mendapat jawaban sehat atau tidak sehat, tanpa rincian', async () => {
   assert.deepEqual((await minta(null, 'GET', '/sehat')).isi, { keadaan: 'sehat' });

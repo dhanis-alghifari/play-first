@@ -1,6 +1,6 @@
 # Rancangan Dapur Manis
 
-Aplikasi belum dibangun. Rancangan ini menunggu persetujuan pengguna.
+Contoh aplikasinya sudah dibangun dari rancangan ini. Pembayaran dan emailnya masih latihan.
 
 ## Gambaran besar
 
@@ -9,14 +9,14 @@ Aplikasi belum dibangun. Rancangan ini menunggu persetujuan pengguna.
 - **Database:** buku catatan toko. Saran: PostgreSQL yang diurus penyedia layanan.
 - **Layanan pembayaran:** pihak luar yang menarik dan mengembalikan uang.
 
-Tampilan tidak pernah mengubah database langsung. Rinciannya ada di [backend](rancangan/backend.md), [keamanan](rancangan/keamanan.md), dan [uji kebutuhan](rancangan/uji.md).
+Tampilan tidak pernah mengubah database langsung. Rinciannya ada di [tampilan](rancangan/tampilan.md), [frontend](rancangan/frontend.md), [backend](rancangan/backend.md), [keamanan](rancangan/keamanan.md), dan [uji kebutuhan](rancangan/uji.md).
 
 ## Desain database
 
 | Catatan | Isinya | Terhubung ke |
 |---|---|---|
 | Pengguna | Nama, email, dan peran: pembeli atau penjual | tidak ada |
-| Produk | Nama kue, keterangan, foto, harga sekarang, dan tanda kalau disembunyikan | tidak ada |
+| Produk | Nama kue, keterangan, kategori, foto, harga sekarang, dan tanda kalau disembunyikan | tidak ada |
 | Jadwal | Satu baris untuk satu tanggal: batas pesanan, yang sudah terisi, dan libur atau tidak | tidak ada |
 | Pesanan | Pemilik, untuk tanggal berapa, alamat, status, total, dan batas waktu bayar | Pengguna, Jadwal |
 | Isi pesanan | Salinan nama dan harga kue saat dipesan, jumlahnya, dan permintaan khususnya | Pesanan, Produk |
@@ -67,7 +67,7 @@ Pesanan bisa menjadi `Batal` hanya sebelum lunas, dan tidak pernah hidup lagi.
 | FR-8 | Pesanan saya | `POST /pesanan/{id}/batal` | `pesanan`, `jadwal` | Batalkan dua kali, jatah dibuka tepat sekali |
 | FR-9 | Pesanan saya | `GET /pesanan`, `GET /pesanan/{id}` | `pesanan`, `isi_pesanan` | Budi membuka pesanan Ani, jawabannya "Pesanan tidak ditemukan" |
 | FR-10 | Daftar dan masuk | `POST /lupa-password`, `POST /password-baru` | `tautan_sekali_pakai`, `sesi` | Tautan dipakai dua kali, yang kedua ditolak |
-| FR-11 | Atur barang | `POST /penjual/produk`, `PATCH /penjual/produk/{id}` | `produk`, `catatan_kejadian` | Ubah harga, pesanan lama tetap memakai harga lama |
+| FR-11 | Atur kue | `GET /penjual/produk`, `POST /penjual/produk`, `PATCH /penjual/produk/{id}` | `produk`, `catatan_kejadian` | Ubah harga, pesanan lama tetap memakai harga lama |
 | FR-12 | Atur jadwal | `GET /penjual/jadwal`, `PUT /penjual/jadwal/{tanggal}` | `jadwal`, `pengaturan_toko`, `catatan_kejadian` | Turunkan batas di bawah yang sudah terisi, ditolak |
 | FR-13 | Yang harus dibuat | `GET /penjual/yang-dibuat` | `pesanan`, `isi_pesanan` | Jumlah di daftar sama dengan jumlah di semua pesanan lunas hari itu |
 | FR-14 | Semua pesanan | `GET /penjual/pesanan`, `POST /penjual/pesanan/{id}/kirim` | `pesanan` | Pesanan yang belum lunas tidak bisa ditandai dikirim |
@@ -85,11 +85,11 @@ Pesanan bisa menjadi `Batal` hanya sebelum lunas, dan tidak pernah hidup lagi.
 
 Setiap langkah berhenti sebentar supaya hasilnya bisa dicoba.
 
-Bagian backend dari langkah 2 sampai 7 sudah ada di [backend/](backend/README.md), dengan pembayaran dan email latihan. Halamannya, langkah 1 dan 8, belum dibuat. Hasil tesnya ada di [rancangan/hasil-uji.md](rancangan/hasil-uji.md).
+Langkah 1 sampai 7 sudah dibangun: [halamannya](layar) dan [backend-nya](backend/README.md), dengan pembayaran dan email latihan. Langkah 8 dan minggu mencocokkan dengan catatan kertas belum dilakukan. Hasil tesnya ada di [rancangan/hasil-uji.md](rancangan/hasil-uji.md).
 
 1. **Rak toko dengan data karangan.** Hasilnya halaman yang bisa dibuka di HP, lengkap dengan tanggal yang penuh dan libur.
 2. **Akun dan hak akses.** Tes: tebak-password, password-bocor, pembeli-jadi-penjual.
-3. **Halaman penjual.** Atur barang dan atur jadwal.
+3. **Halaman penjual.** Atur kue dan atur jadwal.
 4. **Pesanan dan tanggal.** Tes: pesanan-orang-lain, harga-dari-browser, harga-berubah, tanggal-mepet.
 5. **Pembayaran dalam mode latihan**, tanpa uang sungguhan. Tes: jatah-terakhir, bayar-dua-kali, bayar-setelah-batal, kabar-bayar-palsu.
 6. **Pekerjaan belakang.** Email, pesanan kedaluwarsa, dan pengembalian uang.
