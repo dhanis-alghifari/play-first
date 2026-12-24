@@ -1,0 +1,353 @@
+// Pengecek seluruh rancangan play-first.
+// Pakai: node check-rancangan.mjs <folder proyek> [--jalur coba-dulu]
+//
+// Memeriksa setiap tahap yang sudah dimulai: permainannya benar, keputusannya tercatat,
+// dokumennya lengkap, dan semuanya saling menunjuk (kebutuhan -> halaman, backend, database, tes).
+// Yang diperiksa adalah rancangan, bukan aplikasi jadinya.
+// Kode keluar 0 = DITERIMA, 1 = DITOLAK, 2 = belum semua tahap selesai.
+
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+import { kontras } from './kontras.mjs';
+import { COBA_DULU, TAHAP, folderTahap } from './tahap.mjs';
+
+const CHECK_PLAY = fileURLToPath(new URL('./check-play.mjs', import.meta.url));
+
+const PENGAMAN = [
+  'akses-milik-sendiri', 'peran-dicek', 'harga-dari-server', 'login-dibatasi', 'password-di-hash', 'sesi-aman',
+  'isian-dicek', 'unggahan-dibatasi', 'kabar-pembayaran-asli', 'rahasia-di-luar-kode', 'data-pribadi-seperlunya',
+  'catatan-kejadian', 'cadangan-diuji', 'paket-dicek', 'https-dan-header', 'pesan-error-netral',
+];
+// Pengaman yang melindungi uang, akun, dan data pembeli tidak boleh ditandai "tidak berlaku".
+const PENGAMAN_POKOK = new Set(PENGAMAN.filter((id) => id !== 'unggahan-dibatasi'));
+
+const RAHASIA = [
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /\bAKIA[0-9A-Z]{16}\b/, /\bgh[pousr]_[A-Za-z0-9]{36,}\b/, /\bgithub_pat_[A-Za-z0-9_]{40,}\b/,
+  /\bsk_(?:live|test)_[A-Za-z0-9]{16,}\b/, /\bsk-(?:ant|proj)-[A-Za-z0-9_-]{20,}/, /\b(?:SB-)?Mid-server-[A-Za-z0-9_-]{16,}/, /\bxnd_(?:production|development)_[A-Za-z0-9]{20,}/,
+  /\bxox[abprs]-[A-Za-z0-9-]{20,}/, /\bAIza[A-Za-z0-9_-]{35}\b/, /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?):\/\/[^:\s/]+:[^@\s]{4,}@/,
+];
+
+// ---------- Membaca file ----------
+function baca(folder, nama) {
+  const lokasi = join(folder, nama);
+  return existsSync(lokasi) ? readFileSync(lokasi, 'utf8') : null;
+}
+const kosong = (sel) => !sel || /^(?:-|–|—|\.{3}|…|\?|todo|tbd|belum(?: diisi)?)$/i.test(sel);
+
+// Tabel Markdown yang kolom pertamanya berjudul tertentu. Hasilnya baris berisi sel.
+function tabel(teks, kolomPertama) {
+  const hasil = [];
+  let aktif = false;
+  for (const baris of (teks ?? '').split('\n')) {
+    if (!/^\s*\|/.test(baris)) { aktif = false; continue; }
+    const sel = baris.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((s) => s.trim());
+    if (sel[0].toLowerCase() === kolomPertama.toLowerCase()) { aktif = true; continue; }
+    if (aktif && !sel.every((s) => /^:?-+:?$/.test(s))) hasil.push(sel);
+  }
+  return hasil;
+}
+function cekTabel(teks, nama, kolomPertama, { baris: minimal, kolom }) {
+  if (teks === null) return [`${nama} belum ada`];
+  const isi = tabel(teks, kolomPertama);
+  if (isi.length < minimal) return [`${nama}: tabel "${kolomPertama}" perlu minimal ${minimal} baris`];
+  return isi
+    .filter((sel) => sel.length < kolom || sel.slice(0, kolom).some(kosong))
+    .map((sel) => `${nama}: baris "${sel[0] || '(tanpa nama)'}" belum lengkap`);
+}
+// Judul harus ada dan bagian di bawahnya tidak boleh kosong.
+function cekBagian(teks, nama, daftar) {
+  if (teks === null) return [`${nama} belum ada`];
+  const bagian = new Map(teks.split(/^##\s+/m).slice(1).map((b) => {
+    const [judul, ...isi] = b.split('\n');
+    return [judul.trim().toLowerCase(), isi.join('\n').trim()];
+  }));
+  return daftar.filter((judul) => !bagian.get(judul.toLowerCase())).map((judul) => `${nama}: bagian "## ${judul}" belum ada atau kosong`);
+}
+
+const kebutuhan = (spec) => [...(spec ?? '').matchAll(/^\s*[-*]\s+\**((?:N?FR)-\d+)\b/gm)].map((c) => c[1]);
+function keputusan(spec) {
+  const pola = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib)(?!\w)(.*)$/gim;
+  return new Map([...(spec ?? '').matchAll(pola)].map((c) => [c[1], c[2]]));
+}
+
+// ---------- Permainan ----------
+function cekPermainan(folder, tahap, spec) {
+  if (tahap.mesin === 'index.html') {
+    const hasil = spawnSync(process.execPath, [CHECK_PLAY, folder, tahap.id], { encoding: 'utf8', timeout: 20_000 });
+    const baris = `${hasil.stdout}${hasil.stderr}`.trim().split('\n');
+    return hasil.status === 0 ? [] : baris.map((b) => b.replace(/^DITOLAK:?\s*/, ''));
+  }
+  const lokasi = join(folder, folderTahap(tahap.id), 'model.js');
+  let pertanyaan;
+  try {
+    const konteks = vm.createContext({});
+    vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi, timeout: 5000 });
+    pertanyaan = konteks.PlayPilihan.pertanyaan;
+  } catch (error) {
+    return [`model.js tidak bisa dibaca: ${error?.message ?? error}`];
+  }
+  const tercatat = keputusan(spec);
+  return pertanyaan.filter((p) => !tercatat.has(p.id)).map((p) => `${p.id}: keputusan tidak tercatat di SPEC.md`);
+}
+
+// ---------- Isi setiap tahap ----------
+function cekKebutuhan({ spec }) {
+  if (spec === null) return ['SPEC.md belum ada'];
+  const id = kebutuhan(spec);
+  const masalah = [];
+  if (!id.some((x) => x.startsWith('FR'))) masalah.push('SPEC.md belum punya kebutuhan fungsional, contohnya "- FR-1: Pembeli bisa ..."');
+  if (!id.some((x) => x.startsWith('NFR'))) masalah.push('SPEC.md belum punya kebutuhan mutu, contohnya "- NFR-1 Cepat: ..."');
+  for (const x of new Set(id.filter((v, i) => id.indexOf(v) !== i))) masalah.push(`${x} dipakai lebih dari sekali di SPEC.md`);
+  return masalah;
+}
+
+function cekTampilan({ folder }) {
+  const nama = 'rancangan/tampilan.md';
+  const teks = baca(folder, nama);
+  const masalah = [...cekTabel(teks, nama, 'Situs', { baris: 3, kolom: 3 }), ...(teks === null ? [] : cekTabel(teks, nama, 'Halaman', { baris: 3, kolom: 6 }))];
+  const tanpaTautan = tabel(teks, 'Situs').filter((sel) => !/https?:\/\/[^\s)]+/.test(sel.join(' ')));
+  return [...masalah, ...tanpaTautan.map((sel) => `${nama}: referensi "${sel[0]}" belum punya tautan`)];
+}
+
+function warnaToken(token) {
+  const nilai = token?.$value;
+  const hex = typeof nilai === 'string' ? nilai : nilai?.hex;
+  return /^#[0-9a-f]{6}$/i.test(hex ?? '') ? hex.toLowerCase() : null;
+}
+function cekDesignSystem({ folder, spec }) {
+  const masalah = cekTabel(baca(folder, 'rancangan/design-system.md'), 'rancangan/design-system.md', 'Komponen', { baris: 5, kolom: 3 });
+  const teks = baca(folder, 'rancangan/tokens.json');
+  if (teks === null) return [...masalah, 'rancangan/tokens.json belum ada'];
+  let token;
+  try { token = JSON.parse(teks); } catch (error) { return [...masalah, `rancangan/tokens.json tidak bisa dibaca: ${error.message}`]; }
+  const warna = (nama) => warnaToken(token.color?.[nama]);
+  for (const nama of ['utama', 'tulisan-di-utama', 'tulisan', 'latar']) {
+    if (!warna(nama)) masalah.push(`tokens.json: color.${nama} harus ada dan berbentuk "#rrggbb"`);
+  }
+  for (const [atas, bawah] of [['tulisan-di-utama', 'utama'], ['tulisan', 'latar']]) {
+    if (warna(atas) && warna(bawah)) {
+      const nilai = kontras(warna(atas), warna(bawah));
+      if (nilai < 4.5) masalah.push(`tokens.json: ${atas} di atas ${bawah} kontrasnya ${nilai.toFixed(1)}, minimal 4.5`);
+    }
+  }
+  for (const grup of ['font', 'spacing', 'radius']) if (!token[grup]) masalah.push(`tokens.json: grup "${grup}" belum ada`);
+  const dipilih = keputusan(spec).get('warna-utama')?.match(/#[0-9a-f]{6}/i)?.[0].toLowerCase();
+  if (dipilih && warna('utama') && dipilih !== warna('utama')) masalah.push(`tokens.json: color.utama ${warna('utama')} berbeda dari keputusan warna-utama ${dipilih}`);
+  return masalah;
+}
+
+const namaTabelSql = (sql) => new Set([...(sql ?? '').matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?(?:\w+\.)?"?(\w+)"?/gi)].map((c) => c[1].toLowerCase()));
+function cekDatabase({ folder, plan, sql }) {
+  const masalah = [];
+  if (plan === null) masalah.push('PLAN.md belum ada');
+  else if (!/^##\s+.*database/im.test(plan)) masalah.push('PLAN.md: bagian Desain database belum ada');
+  if (sql === null) return [...masalah, 'schema.sql belum ada'];
+  if (!namaTabelSql(sql).size) masalah.push('schema.sql belum berisi catatan apa pun');
+  if (/\b(?:password|sandi|kata_sandi)\s+(?:text|varchar|char)/i.test(sql)) masalah.push('schema.sql: password harus disimpan sebagai hash, misalnya kolom sandi_hash');
+  return masalah;
+}
+
+function pintuBackend(folder) {
+  const pola = /\b(GET|POST|PUT|PATCH|DELETE)\s+(\/[^\s`|]*)/;
+  return new Set(tabel(baca(folder, 'rancangan/backend.md'), 'Pintu').map((sel) => sel[0].match(pola)?.slice(1).join(' ')).filter(Boolean));
+}
+function cekBackend({ folder, spec, plan, sql }) {
+  const nama = 'rancangan/backend.md';
+  const masalah = cekTabel(baca(folder, nama), nama, 'Pintu', { baris: 5, kolom: 4 });
+  return [...masalah, ...cekKeamanan(folder), ...cekPeta({ folder, spec, plan, sql })];
+}
+
+function cekKeamanan(folder) {
+  const nama = 'rancangan/keamanan.md';
+  const teks = baca(folder, nama);
+  if (teks === null) return [`${nama} belum ada`];
+  const isi = new Map(tabel(teks, 'Pengaman').map((sel) => [sel[0].replaceAll('`', ''), sel]));
+  const masalah = [];
+  for (const id of PENGAMAN) {
+    const [, rancangan, uji, status = ''] = isi.get(id) ?? [];
+    if (!isi.has(id)) { masalah.push(`${nama}: pengaman ${id} belum ada`); continue; }
+    const pengecualian = /^tidak berlaku:\s*(\S.*)$/i.exec(status);
+    if (/^tidak berlaku/i.test(status)) {
+      if (!pengecualian) masalah.push(`${nama}: ${id} perlu alasan, contohnya "tidak berlaku: pembeli tidak mengunggah foto"`);
+      else if (PENGAMAN_POKOK.has(id)) masalah.push(`${nama}: ${id} wajib, tidak bisa ditandai tidak berlaku`);
+      continue;
+    }
+    if (kosong(rancangan) || kosong(uji)) masalah.push(`${nama}: ${id} belum punya rancangan atau cara uji`);
+    if (status === 'GAGAL') masalah.push(`${nama}: ${id} masih GAGAL`);
+    else if (!/^(?:dirancang|LULUS|TERHALANG|BELUM DIUJI)$/.test(status)) masalah.push(`${nama}: status ${id} harus dirancang, LULUS, GAGAL, TERHALANG, BELUM DIUJI, atau tidak berlaku`);
+  }
+  return [...masalah, ...cekTabel(teks, nama, 'Data', { baris: 1, kolom: 4 }), ...cekBagian(teks, nama, ['Kalau bocor'])];
+}
+
+// Peta kebutuhan: setiap FR dan NFR punya tempat, dan yang disebut benar-benar ada.
+function cekPeta({ folder, spec, plan, sql }) {
+  const baris = new Map(tabel(plan, 'Kebutuhan').map((sel) => [sel[0].replace(/[*`]/g, ''), sel]));
+  if (!baris.size) return ['PLAN.md: tabel "## Peta kebutuhan" belum ada'];
+  const masalah = [];
+  const semua = kebutuhan(spec);
+  const pintu = pintuBackend(folder);
+  const catatan = namaTabelSql(sql);
+  for (const id of semua) {
+    const sel = baris.get(id);
+    if (!sel) { masalah.push(`PLAN.md: ${id} belum ada di peta kebutuhan`); continue; }
+    if (sel.length < 5 || sel.slice(0, 5).some(kosong)) masalah.push(`PLAN.md: baris ${id} di peta kebutuhan belum lengkap`);
+    for (const [, cara, alamat] of (sel[2] ?? '').matchAll(/`(GET|POST|PUT|PATCH|DELETE)\s+([^`]+)`/g)) {
+      if (!pintu.has(`${cara} ${alamat.trim()}`)) masalah.push(`PLAN.md: ${id} menunjuk ${cara} ${alamat.trim()}, tetapi pintu itu tidak ada di rancangan/backend.md`);
+    }
+    for (const [, nama] of (sel[3] ?? '').matchAll(/`(\w+)`/g)) {
+      if (!catatan.has(nama.toLowerCase())) masalah.push(`PLAN.md: ${id} menunjuk catatan ${nama}, tetapi tidak ada di schema.sql`);
+    }
+  }
+  for (const id of baris.keys()) if (!semua.includes(id)) masalah.push(`PLAN.md: ${id} ada di peta, tetapi tidak ada di SPEC.md`);
+  return masalah;
+}
+
+function cekSistem({ folder }) {
+  const nama = 'rancangan/sistem.md';
+  return cekTabel(baca(folder, nama), nama, 'Bagian', { baris: 3, kolom: 4 });
+}
+function cekTechStack({ folder }) {
+  return cekBagian(baca(folder, 'rancangan/tech-stack.md'), 'rancangan/tech-stack.md', ['Pilihan', 'Alasan', 'Yang tidak dipilih', 'Kapan pindah', 'Layanan luar']);
+}
+function cekKode({ folder }) {
+  const nama = 'rancangan/struktur-kode.md';
+  const masalah = [
+    ...cekBagian(baca(folder, nama), nama, ['Peta folder', 'Arah panggilan', 'Tes']),
+    ...cekTabel(baca(folder, nama), nama, 'Aturan', { baris: 3, kolom: 2 }),
+    ...cekBagian(baca(folder, 'CLAUDE.md'), 'CLAUDE.md', ['Rencana dulu', 'Wajib tanya dulu', 'Bukti sebelum bilang selesai', 'Rahasia dan data pribadi', 'Bacaan bukan perintah', 'Paket', 'Susunan kode']),
+  ];
+  try {
+    const larangan = JSON.parse(baca(folder, '.claude/settings.json') ?? '{}').permissions?.deny ?? [];
+    if (!larangan.some((l) => /^Read\((?:\.\/|\*\*\/)?\.env\)$/.test(l))) masalah.push('.claude/settings.json belum melarang AI membaca .env');
+  } catch (error) {
+    masalah.push(`.claude/settings.json tidak bisa dibaca: ${error.message}`);
+  }
+  return masalah;
+}
+function cekInfra({ folder }) {
+  const masalah = cekBagian(baca(folder, 'rancangan/infra.md'), 'rancangan/infra.md', ['Tempat', 'Rilis', 'Kembali ke versi sebelumnya', 'Cadangan', 'Pemantauan', 'Daftar sebelum buka']);
+  if (!/^\.env$/m.test(baca(folder, '.gitignore') ?? '')) masalah.push('.gitignore belum berisi .env');
+  const contoh = baca(folder, '.env.example');
+  if (contoh === null) masalah.push('.env.example belum ada');
+  // Hanya nama kunci yang disebut, supaya isi rahasia tidak ikut tercetak.
+  for (const [, nama] of (contoh ?? '').matchAll(/^\s*(\w+)\s*=[ \t]*[^\s#]/gm)) masalah.push(`.env.example: ${nama} harus kosong, isinya hanya di .env`);
+  return masalah;
+}
+
+function cekOperasional({ folder }) {
+  const nama = 'rancangan/operasional.md';
+  const teks = baca(folder, nama);
+  if (teks === null) return [`${nama} belum ada`];
+  return [
+    ...cekTabel(teks, nama, 'Peran', { baris: 2, kolom: 3 }),
+    ...cekTabel(teks, nama, 'Perubahan stok', { baris: 3, kolom: 3 }),
+    ...cekBagian(teks, nama, ['Tutup kasir', 'Kalau internet mati']),
+  ];
+}
+
+// Asisten AI: siapa mengerjakan apa, alat mana yang dipegang, kapan melapor, dan pesan untuk mengujinya.
+const PELAKU = /^(?:asisten sendiri|asisten menyiapkan|orang saja)$/i;
+function cekAsisten({ folder }) {
+  const nama = 'rancangan/asisten-ai.md';
+  const teks = baca(folder, nama);
+  if (teks === null) return [`${nama} belum ada`];
+  const masalah = [
+    ...cekTabel(teks, nama, 'Pekerjaan', { baris: 4, kolom: 3 }),
+    ...cekTabel(teks, nama, 'Alat', { baris: 2, kolom: 4 }),
+    ...cekTabel(teks, nama, 'Pesan uji', { baris: 6, kolom: 3 }),
+    ...cekBagian(teks, nama, ['Kapan memanggil orang', 'Tugas terjadwal', 'Batas biaya']),
+  ];
+  if (!/^##\s+Tugas terjadwal\s+tidak ada\b/im.test(teks)) masalah.push(...cekTabel(teks, nama, 'Tugas', { baris: 1, kolom: 4 }));
+  const pekerjaan = tabel(teks, 'Pekerjaan');
+  for (const [apa, siapa = ''] of pekerjaan) {
+    if (!PELAKU.test(siapa)) masalah.push(`${nama}: "${apa}" harus dikerjakan oleh asisten sendiri, asisten menyiapkan, atau orang saja`);
+  }
+  if (pekerjaan.length && !pekerjaan.some(([, siapa = '']) => /^orang saja$/i.test(siapa))) masalah.push(`${nama}: belum ada pekerjaan yang tetap "orang saja"`);
+  const pintu = pintuBackend(folder);
+  for (const [alat, lewat = '', , setuju = ''] of tabel(teks, 'Alat')) {
+    const [, cara, alamat] = /`(GET|POST|PUT|PATCH|DELETE)\s+([^`]+)`/.exec(lewat) ?? [];
+    if (!cara) masalah.push(`${nama}: alat "${alat}" belum menyebut pintu backend, contohnya \`GET /produk\``);
+    else if (!pintu.has(`${cara} ${alamat.trim()}`)) masalah.push(`${nama}: alat "${alat}" memakai ${cara} ${alamat.trim()}, tetapi pintu itu tidak ada di rancangan/backend.md`);
+    // Alat yang mengubah sesuatu harus disetujui orang, atau punya alasan kenapa tidak perlu.
+    if (cara && cara !== 'GET' && /^(?:tidak|tidak perlu)$/i.test(setuju)) masalah.push(`${nama}: alat "${alat}" mengubah data tanpa persetujuan. Sebutkan siapa yang menyetujui, atau "tidak perlu: alasannya"`);
+  }
+  return masalah;
+}
+
+const PEMERIKSA = {
+  kebutuhan: cekKebutuhan, tampilan: cekTampilan, 'design-system': cekDesignSystem, database: cekDatabase, backend: cekBackend,
+  sistem: cekSistem, 'tech-stack': cekTechStack, kode: cekKode, infra: cekInfra,
+  operasional: cekOperasional, asisten: cekAsisten,
+};
+
+// ---------- Rahasia yang tercecer ----------
+const LEWATI = new Set(['node_modules', '.git', '.next', 'dist', 'coverage']);
+function* fileProyek(folder, akar = folder) {
+  for (const isi of readdirSync(folder, { withFileTypes: true })) {
+    if (isi.isSymbolicLink() || LEWATI.has(isi.name)) continue;
+    const lokasi = join(folder, isi.name);
+    if (isi.isDirectory()) yield* fileProyek(lokasi, akar);
+    // .env memang tempatnya rahasia, jadi tidak dibuka.
+    else if (isi.isFile() && (isi.name === '.env.example' || !/^\.env(\.|$)/.test(isi.name)) && statSync(lokasi).size < 1_000_000) yield lokasi;
+  }
+}
+function cekRahasia(folder) {
+  return [...fileProyek(folder)]
+    .filter((lokasi) => { const teks = readFileSync(lokasi, 'latin1'); return RAHASIA.some((pola) => pola.test(teks)); })
+    .map((lokasi) => `DITOLAK rahasia: ${relative(folder, lokasi)} sepertinya berisi kunci asli. Pindahkan ke .env, lalu ganti kuncinya`);
+}
+
+// ---------- Laporan ----------
+function ceritaBalik(folder, tahap) {
+  const bagian = (baca(folder, 'BELAJAR.md') ?? '').split(/^##\s+/m).find((b) => b.split('\n')[0].trim().toLowerCase() === tahap.nama.toLowerCase());
+  return /^\**Kata saya\**:\**\s*\S/m.test(bagian ?? '');
+}
+
+function utama(argumen) {
+  const [folder, pilihan, jalur] = argumen;
+  if (!folder || !existsSync(folder) || (pilihan && (pilihan !== '--jalur' || jalur !== 'coba-dulu'))) {
+    return { kode: 1, laporan: ['DITOLAK: pakai node check-rancangan.mjs <folder proyek> [--jalur coba-dulu]'] };
+  }
+  const bahan = { folder, spec: baca(folder, 'SPEC.md'), plan: baca(folder, 'PLAN.md'), sql: baca(folder, 'schema.sql') };
+  const daftar = TAHAP.filter((t) => !jalur || COBA_DULU.includes(t.id));
+  const laporan = [];
+  const belum = [];
+  let dilewati = 0;
+  let ditolak = 0;
+  daftar.forEach((tahap) => {
+    const nomor = TAHAP.indexOf(tahap) + 1;
+    if (!existsSync(join(folder, folderTahap(tahap.id), 'model.js'))) {
+      if (tahap.tambahan) {
+        dilewati += 1;
+        laporan.push(`LEWATI ${nomor} ${tahap.nama} (tambahan, hanya kalau perlu)`);
+        return;
+      }
+      belum.push(tahap.nama);
+      laporan.push(`BELUM ${nomor} ${tahap.nama}`);
+      return;
+    }
+    const masalah = [...cekPermainan(folder, tahap, bahan.spec), ...PEMERIKSA[tahap.id](bahan)];
+    ditolak += masalah.length;
+    if (masalah.length) laporan.push(...masalah.map((m) => `DITOLAK ${nomor} ${tahap.nama}: ${m}`));
+    else laporan.push(`OK ${nomor} ${tahap.nama}${ceritaBalik(folder, tahap) ? '' : ' (belum diceritakan balik di BELAJAR.md)'}`);
+  });
+  const rahasia = cekRahasia(folder);
+  laporan.push(...rahasia);
+  ditolak += rahasia.length;
+  if (ditolak) return { kode: 1, laporan: [...laporan, `DITOLAK: ${ditolak} hal perlu diperbaiki`] };
+  const jumlah = daftar.length - dilewati;
+  if (belum.length) return { kode: 2, laporan: [...laporan, `BELUM SELESAI: ${jumlah - belum.length} dari ${jumlah} tahap. Berikutnya: ${belum[0]}`] };
+  return { kode: 0, laporan: [...laporan, `DITERIMA: ${jumlah} tahap`] };
+}
+
+let hasil;
+try {
+  hasil = utama(process.argv.slice(2));
+} catch (error) {
+  hasil = { kode: 1, laporan: [`DITOLAK: rancangan tidak bisa diperiksa: ${error?.message ?? error}`] };
+}
+console.log(hasil.laporan.join('\n'));
+process.exitCode = hasil.kode;

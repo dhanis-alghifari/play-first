@@ -1,0 +1,3 @@
+{ "nama": "Toko Benang", "warna": "#27408b",
+  "produk": { "nama": "Kemeja Linen", "varian": "ukuran M", "harga": 150000, "gambar": "baju" },
+  "produkLain": [ { "nama": "Kaos Polos", "harga": 75000, "gambar": "baju" }, { "nama": "Kemeja Flanel", "harga": 185000, "gambar": "baju" } ] }

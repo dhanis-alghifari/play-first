@@ -1,0 +1,56 @@
+# Ide skill: play-first
+
+Membantu pemula merancang toko online, terutama database dan backend-nya.
+Prinsipnya: mainkan dulu aplikasinya, baru dibangun. Contoh pertamanya toko online.
+Contoh utama: toko online baju. Semua contoh harus tentang toko online.
+
+## Alurnya
+1. Cerita. Maksimal lima pertanyaan, satu per giliran, bahasa sehari-hari. Selalu ada pilihan "belum tahu, sarankan saja".
+2. Pilih. Tunjukkan dua tampilan toko yang berbeda, rekomendasikan satu, lalu tunggu pilihan pengguna.
+3. Mainkan. Mulai dari belanja normal sampai berhasil. Setelah itu munculkan masalah di alur yang sama, satu per satu.
+   Untuk toko baju, mulai dengan tiga kejadian: dua orang membeli stok terakhir, tombol bayar ditekan dua kali, dan pembayaran masuk setelah pesanan dibatalkan. Kejadian lain ditawarkan setelahnya, misalnya harga berubah, produk dihapus, atau pesanan orang lain terbuka. Untuk jenis toko lain, sesuaikan kejadiannya dengan cerita pengguna.
+4. Putuskan. Tunjukkan akibat setiap pilihan, lalu pengguna yang memilih. Bedakan "dipilih pengguna" dari "ikut saran".
+5. Pahami. Setelah setiap keputusan, jelaskan dengan perumpamaan sehari-hari: istilahnya, apa yang dicatat di database, dan apa yang dicek backend.
+6. Susun. SPEC.md berisi apa yang aplikasi lakukan (FR), seberapa baik aplikasi bekerja (NFR), dan cara mengeceknya. PLAN.md berisi desain database, desain backend, tampilan, dan cara semuanya terhubung. SQL hanya di schema.sql untuk AI. Jangan membangun aplikasi sebelum pengguna setuju.
+7. Lanjutkan. Kalau SPEC.md sudah ada, tunjukkan yang sudah ada, yang wajib aman, dan yang perlu diputuskan. Jangan mulai dari awal.
+
+## Halaman permainan
+- play/index.html untuk orang yang tidak bisa koding, bisa dibuka langsung tanpa server.
+- Satu kejadian per halaman: lihat, putuskan, lalu lihat hasilnya.
+- Layar toko dan catatan database berdampingan, tanpa SQL.
+- Selalu ada petunjuk tombol mana yang ditekan. Tombol Kembali mundur satu langkah.
+
+## Teknis
+- Logika kejadian ada di play/model.js, berupa skrip biasa supaya bisa dibuka langsung di browser, dan dipakai juga oleh pengecek.
+- scripts/check-play.mjs menjalankan setiap kejadian dua kali. Tanpa aturan harus gagal, dengan aturan harus berhasil. Setiap keputusan harus tercatat di SPEC.md.
+- Setiap kejadian juga menjadi tes wajib untuk aplikasi aslinya nanti.
+- Skill disimpan di skills/play-first dan hanya berjalan kalau dipanggil. Pakai Node tanpa dependensi.
+
+## Keputusan setelah rencana
+1. Setiap kejadian ditulis sebagai kondisi awal, aksi, dan hasil wajib. Aplikasi asli nanti harus lulus tes yang sama dengan database sungguhan.
+2. Aturan wajib dipisahkan dari pilihan bisnis. Akses pesanan, bayar ganda, dan stok tidak minus wajib aman dan tidak bisa dimatikan. Pengguna tetap memainkan dan memahami alasannya.
+3. Mesin permainan dibuat tetap dan sudah diuji. AI hanya mengisi produk, teks, tampilan, dan kejadian. Versi pertama khusus toko barang yang punya stok.
+4. Halaman permainan punya tombol "Salin keputusan saya" untuk ditempel ke chat.
+
+## Lima kasus tes untuk pengecek
+1. Kejadian gagal tanpa aturan dan berhasil dengan aturan: diterima.
+2. Kejadian sudah berhasil tanpa aturan: ditolak, karena tidak membuktikan apa-apa.
+3. Kejadian masih gagal dengan aturan: ditolak.
+4. Keputusan tidak tercatat di SPEC.md: ditolak, dan ID kejadiannya disebut.
+5. Tidak ada kejadian sama sekali: ditolak.
+
+Untuk kasus yang ditolak, tes harus memeriksa alasan penolakannya, bukan hanya statusnya. Jadi kalau pengeceknya belum ada, kelima tes harus gagal.
+Lokasi tes: tests/check-play.test.mjs. Lokasi pengecek nanti: skills/play-first/scripts/check-play.mjs.
+
+## Versi 2: sembilan tahap
+Versi pertama hanya memainkan database dan backend. Versi 2 memakai prinsip yang sama untuk semua sisi, supaya pengguna tidak hanya mendapat rancangan, tetapi juga mengerti pelan-pelan.
+
+1. Urutannya: kebutuhan, tampilan, design system, database, backend dan keamanan, desain sistem, tech stack, struktur kode dan aturan AI, infra. Tech stack ada setelah database dan sistem, karena alat dipilih setelah kebutuhannya jelas.
+2. Setiap tahap punya permainan siap pakai di assets/kejadian. AI hanya menulis play/toko.json, lalu siapkan.mjs yang menyusun halamannya. Hasilnya lebih pasti daripada meminta AI menulis permainan dari nol.
+3. Dua mesin tetap: index.html untuk kejadian, pilihan.html untuk membandingkan tampilan, gaya, dan tech stack. peta.html menghubungkan semuanya.
+4. Di akhir setiap tahap, pengguna menceritakan balik dengan satu kalimat. Tidak dinilai, dan boleh dilewati.
+5. Database tetap di folder play, supaya permainan dari versi pertama bisa dilanjutkan.
+6. check-rancangan.mjs memeriksa hubungan antar dokumen, enam belas pengaman, kontras warna, dan kunci rahasia yang tercecer.
+7. Aturan AI untuk proyek pengguna disarikan dari docs-ai (MIT): ukuran ubahan, izin, dan bukti sebelum selesai.
+8. Dua tahap tambahan ditawarkan hanya kalau perlu: kasir, gudang, dan tim, lalu asisten AI. Pengecek melewatinya kalau tidak dipakai. Yang dirancang di tahap asisten adalah batasnya, bukan kepintarannya: apa yang dikerjakan sendiri, apa yang disetujui orang, dan siapa yang tahu kalau gagal.
+9. Untuk usaha selain toko berstok ada references/usaha-lain.md. Kejadiannya ditulis dari cerita pengguna dan diperiksa pengecek yang sama.

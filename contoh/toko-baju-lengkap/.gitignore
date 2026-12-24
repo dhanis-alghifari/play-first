@@ -1,0 +1,21 @@
+# Rahasia. Jangan pernah dihapus dari daftar ini.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Salinan database
+*.dump
+*.sql.gz
+backup/
+
+# Hasil instalasi dan build
+node_modules/
+.next/
+dist/
+coverage/
+
+# Pengaturan pribadi
+.claude/settings.local.json
+.DS_Store

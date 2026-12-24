@@ -1,0 +1,91 @@
+// Tiruan browser kecil untuk menjalankan halaman permainan yang asli tanpa dependensi.
+
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import vm from 'node:vm';
+
+class Elemen {
+  constructor(tag) {
+    Object.assign(this, { tag, anak: [], className: '', hidden: false, disabled: false, onclick: null, atribut: {}, value: '' });
+    this.style = { setProperty() {} };
+    this.classList = { add: (kelas) => { this.className += ` ${kelas}`; } };
+  }
+  append(...isi) { this.anak.push(...isi); }
+  replaceChildren(...isi) { this.anak = isi; }
+  get lastChild() { return this.anak.at(-1); }
+  get textContent() { return this.anak.map((a) => (a instanceof Elemen ? a.textContent : String(a))).join(''); }
+  set textContent(teks) { this.anak = [teks]; }
+  setAttribute(nama, nilai) { this.atribut[nama] = nilai; }
+  focus() {}
+  closest() { return null; }
+  scrollIntoView() {}
+  punya(kelas) { return this.className.split(' ').includes(kelas); }
+  semua() { return this.anak.filter((a) => a instanceof Elemen).flatMap((a) => [a, ...a.semua()]); }
+}
+
+export function simpananBaru() {
+  const data = new Map();
+  return {
+    getItem: (kunci) => data.get(kunci) ?? null,
+    setItem: (kunci, nilai) => { data.set(kunci, String(nilai)); },
+    removeItem: (kunci) => { data.delete(kunci); },
+  };
+}
+
+// Membuka satu halaman permainan, atau peta, dari folder yang sudah disiapkan.
+export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.html') {
+  const lokasi = join(folder, berkas);
+  const html = readFileSync(lokasi, 'utf8');
+  const denganId = {};
+  for (const [tagHtml, tag, id] of html.matchAll(/<(\w+)[^>]*\sid="([^"]+)"[^>]*>/g)) {
+    denganId[id] = new Elemen(tag);
+    denganId[id].hidden = /\shidden[\s>]/.test(tagHtml);
+  }
+  const { isi } = denganId;
+  const konteks = vm.createContext({
+    document: {
+      getElementById: (id) => denganId[id] ?? null,
+      createElement: (tag) => new Elemen(tag),
+      createElementNS: (_, tag) => new Elemen(tag),
+      createTextNode: (teks) => teks,
+      querySelector: (pemilih) => isi?.semua().find((e) => e.punya(pemilih.split('.').at(-1))) ?? null,
+      documentElement: new Elemen('html'),
+    },
+    location: { pathname: lokasi, href: `file://${lokasi}` },
+    localStorage: simpanan,
+    navigator: {},
+    URL,
+    innerWidth: 1024,
+    scrollTo() {},
+    confirm: () => true,
+  });
+  konteks.window = konteks;
+  const model = join(folder, 'model.js');
+  if (berkas === 'index.html' && existsSync(model)) vm.runInContext(readFileSync(model, 'utf8'), konteks);
+  for (const [, skrip] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(skrip, konteks);
+
+  const terlihat = () => isi.semua();
+  return {
+    id: denganId,
+    teks: () => isi.textContent,
+    teksSemua: () => Object.values(denganId).map((e) => e.textContent).join('\n'),
+    kotakTeks: () => terlihat().filter((e) => e.tag === 'textarea'),
+    // pilih: nomor kartu, atau "saran" untuk "Belum tahu, ikut saran saja".
+    maju(pilih = 0) {
+      const kartu = terlihat().filter((e) => e.punya('pilih') && !e.disabled);
+      const target = terlihat().find((e) => e.punya('tekan'))
+        ?? (kartu.length ? (pilih === 'saran' ? terlihat().find((e) => e.punya('sela')) : kartu[Math.min(pilih, kartu.length - 1)]) : denganId.lanjut);
+      if (!target?.onclick || target.hidden || target.disabled) throw new Error(`Buntu di: ${isi.textContent.slice(0, 200)}`);
+      target.onclick();
+    },
+  };
+}
+
+// Bermain sampai halaman ringkasan, lalu mengembalikan teks yang akan disalin.
+export function mainSampaiSelesai(halaman, pilih) {
+  for (let langkah = 0; langkah < 300; langkah += 1) {
+    if (halaman.teks().includes('Ini keputusan untuk toko Anda')) return halaman.kotakTeks().at(-1).value;
+    halaman.maju(pilih);
+  }
+  throw new Error('Permainan tidak pernah sampai ringkasan');
+}

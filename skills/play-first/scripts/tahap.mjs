@@ -1,0 +1,23 @@
+// Daftar tahap: sembilan tahap inti dan dua tahap tambahan. Dipakai siapkan.mjs dan check-rancangan.mjs
+// supaya urutannya selalu sama. Tahap tambahan boleh tidak dipakai, dan pengecek tidak menagihnya.
+
+export const TAHAP = [
+  { id: 'kebutuhan', nama: 'Kebutuhan', mesin: 'index.html', main: 'Satu hari di toko', belajar: 'Apa yang harus bisa dilakukan, dan seberapa baik' },
+  { id: 'tampilan', nama: 'Tampilan', mesin: 'pilihan.html', main: 'Belanja di dua toko yang susunannya berbeda', belajar: 'Halaman, alur belanja, dan cara memilih referensi' },
+  { id: 'design-system', nama: 'Design system', mesin: 'pilihan.html', main: 'Ganti satu warna di empat layar', belajar: 'Warna, huruf, dan komponen yang dipakai bersama' },
+  { id: 'database', nama: 'Database', mesin: 'index.html', main: 'Rebutan stok, bayar dua kali, harga berubah', belajar: 'Apa yang dicatat dan bagaimana catatan tetap benar' },
+  { id: 'backend', nama: 'Backend dan keamanan', mesin: 'index.html', main: 'Menjadi orang iseng di toko sendiri', belajar: 'Pengecekan, hak akses, password, dan kabar pembayaran' },
+  { id: 'sistem', nama: 'Desain sistem', mesin: 'index.html', main: 'Hari promo dan layanan yang mati', belajar: 'Tetap stabil saat ramai dan saat ada gangguan' },
+  { id: 'tech-stack', nama: 'Tech stack', mesin: 'pilihan.html', main: 'Tiga paket melewati satu tahun yang sama', belajar: 'Memilih teknologi dengan alasan' },
+  { id: 'kode', nama: 'Struktur kode dan aturan AI', mesin: 'index.html', main: 'Mengubah ongkir dan mengawasi AI', belajar: 'Susunan folder dan cara bekerja dengan AI' },
+  { id: 'infra', nama: 'Infra', mesin: 'index.html', main: 'Hari peluncuran yang tidak beruntung', belajar: 'Rilis, cadangan, kunci rahasia, dan pemantauan' },
+  { id: 'operasional', nama: 'Kasir, gudang, dan tim', mesin: 'index.html', tambahan: true, main: 'Satu hari kerja di kios', belajar: 'Siapa boleh apa, stok yang bisa dilacak, dan bukti kerja' },
+  { id: 'asisten', nama: 'Asisten AI', mesin: 'index.html', tambahan: true, main: 'Asisten yang menjawab chat dan bekerja terjadwal', belajar: 'Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang' },
+];
+
+export const COBA_DULU = ['kebutuhan', 'tampilan', 'database'];
+
+// Tahap database tetap di play/ supaya permainan dari versi pertama masih bisa dilanjutkan.
+export function folderTahap(id) {
+  return id === 'database' ? 'play' : `play/${id}`;
+}
