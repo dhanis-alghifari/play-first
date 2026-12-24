@@ -60,6 +60,11 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
     confirm: () => true,
   });
   konteks.window = konteks;
+  // bahasa.js dimuat dari alamat yang ditulis di halamannya. Alamat yang tidak ada dilewati, seperti di browser.
+  for (const [, alamat] of html.matchAll(/<script src="([^"]*bahasa\.js)">/g)) {
+    const bahasa = join(folder, alamat);
+    if (existsSync(bahasa)) vm.runInContext(readFileSync(bahasa, 'utf8'), konteks);
+  }
   const model = join(folder, 'model.js');
   if (berkas === 'index.html' && existsSync(model)) vm.runInContext(readFileSync(model, 'utf8'), konteks);
   for (const [, skrip] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(skrip, konteks);
@@ -69,6 +74,7 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
     id: denganId,
     teks: () => isi.textContent,
     teksSemua: () => Object.values(denganId).map((e) => e.textContent).join('\n'),
+    semuaElemen: () => Object.values(denganId).flatMap((e) => [e, ...e.semua()]),
     kotakTeks: () => terlihat().filter((e) => e.tag === 'textarea'),
     // pilih: nomor kartu, atau "saran" untuk "Belum tahu, ikut saran saja".
     maju(pilih = 0) {
@@ -84,7 +90,7 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
 // Bermain sampai halaman ringkasan, lalu mengembalikan teks yang akan disalin.
 export function mainSampaiSelesai(halaman, pilih) {
   for (let langkah = 0; langkah < 300; langkah += 1) {
-    if (halaman.teks().includes('Ini keputusan untuk toko Anda')) return halaman.kotakTeks().at(-1).value;
+    if (/Ini keputusan untuk toko Anda|These are the decisions for your shop/.test(halaman.teks())) return halaman.kotakTeks().at(-1).value;
     halaman.maju(pilih);
   }
   throw new Error('Permainan tidak pernah sampai ringkasan');

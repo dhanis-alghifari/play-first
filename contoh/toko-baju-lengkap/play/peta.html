@@ -12,6 +12,11 @@ body { margin: 0; background: var(--latar); color: var(--tinta); font: 16px/1.5 
 main { max-width: 860px; margin: auto; padding: 36px 24px 56px; }
 h1, h2, p, ol { margin: 0; padding: 0; }
 .merek { font-weight: 700; color: var(--aksen); }
+.atas { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bahasa { display: inline-flex; border: 1px solid var(--garis); border-radius: 8px; overflow: hidden; }
+.bahasa button { font-family: inherit; cursor: pointer; min-width: 42px; min-height: 36px; padding: 4px 10px; border: 0; background: transparent; color: var(--redup); font-size: 14px; font-weight: 600; }
+.bahasa button[aria-pressed="true"] { background: var(--aksen); color: #fff; }
+.bahasa button:focus-visible { outline-offset: -3px; }
 h1 { font-size: 32px; line-height: 1.2; margin-top: 4px; text-wrap: balance; }
 .cerita { color: var(--redup); max-width: 62ch; margin-top: 10px; }
 .maju { margin-top: 22px; font-weight: 600; }
@@ -40,22 +45,25 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
 </head>
 <body>
 <main>
-  <p class="merek" id="merek"></p>
-  <h1>Mainkan dulu, baru dibangun</h1>
-  <p class="cerita">Sembilan tahap, dari kebutuhan sampai toko online, dan dua tahap tambahan kalau Anda perlu. Setiap tahap dimainkan dulu, baru diputuskan. Boleh berhenti kapan saja dan melanjutkan lagi di browser yang sama.</p>
+  <div class="atas"><p class="merek" id="merek"></p><div class="bahasa" id="bahasa" role="group" aria-label="Bahasa / Language" hidden><button id="bahasa-id" type="button" lang="id" title="Bahasa Indonesia">ID</button><button id="bahasa-en" type="button" lang="en" title="English">EN</button></div></div>
+  <h1 id="judul">Mainkan dulu, baru dibangun</h1>
+  <p class="cerita" id="cerita">Sembilan tahap, dari kebutuhan sampai toko online, dan dua tahap tambahan kalau Anda perlu. Setiap tahap dimainkan dulu, baru diputuskan. Boleh berhenti kapan saja dan melanjutkan lagi di browser yang sama.</p>
   <p class="maju" id="maju"></p>
   <div class="garis"><i id="garis"></i></div>
   <ol id="daftar"></ol>
 </main>
+<script src="bahasa.js"></script>
 <script>
 (function () {
   'use strict';
   var DATA = {"toko":{"nama":"Toko Benang","warna":"#27408b"},"tahap":[{"nama":"Kebutuhan","main":"Satu hari di toko","belajar":"Apa yang harus bisa dilakukan, dan seberapa baik","tambahan":false,"alamat":"kebutuhan/index.html","kejadian":true,"id":["alamat-tidak-ditanya","pesanan-tidak-ketahuan","lambat-di-hp","barang-tidak-cocok"]},{"nama":"Tampilan","main":"Belanja di dua toko yang susunannya berbeda","belajar":"Halaman, alur belanja, dan cara memilih referensi","tambahan":false,"alamat":"tampilan/index.html","kejadian":false,"id":["susunan-depan","cara-mencari","tombol-beli","suasana"]},{"nama":"Design system","main":"Ganti satu warna di empat layar","belajar":"Warna, huruf, dan komponen yang dipakai bersama","tambahan":false,"alamat":"design-system/index.html","kejadian":false,"id":["warna-utama","huruf","sudut","jarak"]},{"nama":"Database","main":"Rebutan stok, bayar dua kali, harga berubah","belajar":"Apa yang dicatat dan bagaimana catatan tetap benar","tambahan":false,"alamat":"index.html","kejadian":true,"id":["stok-terakhir","bayar-dua-kali","bayar-setelah-batal","harga-berubah","produk-dihapus","pesanan-orang-lain"]},{"nama":"Backend dan keamanan","main":"Menjadi orang iseng di toko sendiri","belajar":"Pengecekan, hak akses, password, dan kabar pembayaran","tambahan":false,"alamat":"backend/index.html","kejadian":true,"id":["harga-dari-browser","tebak-password","password-bocor","pembeli-jadi-penjual","ulasan-berisi-kode","kabar-bayar-palsu"]},{"nama":"Desain sistem","main":"Hari promo dan layanan yang mati","belajar":"Tetap stabil saat ramai dan saat ada gangguan","tambahan":false,"alamat":"sistem/index.html","kejadian":true,"id":["pembeli-serentak","email-lambat","pembayaran-mati","kabar-tidak-sampai"]},{"nama":"Tech stack","main":"Tiga paket melewati satu tahun yang sama","belajar":"Memilih teknologi dengan alasan","tambahan":false,"alamat":"tech-stack/index.html","kejadian":false,"id":["yang-penting","paket","pengurus-database"]},{"nama":"Struktur kode dan aturan AI","main":"Mengubah ongkir dan mengawasi AI","belajar":"Susunan folder dan cara bekerja dengan AI","tambahan":false,"alamat":"kode/index.html","kejadian":true,"id":["ubah-ongkir","cari-kode-bayar","ai-langsung-ubah","ai-bilang-selesai","paket-palsu","perintah-tersembunyi"]},{"nama":"Infra","main":"Hari peluncuran yang tidak beruntung","belajar":"Rilis, cadangan, kunci rahasia, dan pemantauan","tambahan":false,"alamat":"infra/index.html","kejadian":true,"id":["versi-rusak","server-hilang","kunci-bocor","mati-tengah-malam","data-asli-di-latihan"]},{"nama":"Kasir, gudang, dan tim","main":"Satu hari kerja di kios","belajar":"Siapa boleh apa, stok yang bisa dilacak, dan bukti kerja","tambahan":true,"alamat":"operasional/index.html","kejadian":true,"id":["satu-akun-ramai","batal-diam-diam","stok-diketik-ulang","nol-kebanyakan","sinyal-hilang","selesai-tanpa-bukti"]},{"nama":"Asisten AI","main":"Asisten yang menjawab chat dan bekerja terjadwal","belajar":"Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang","tambahan":true,"alamat":"asisten/index.html","kejadian":true,"id":["asisten-menebak","asisten-pegang-uang","asisten-bocor","asisten-dibujuk","dua-mulut","laporan-tidak-datang","tugas-dobel"]}]};
   var ambil = function (id) { return document.getElementById(id); };
+  // Teks diterjemahkan di sini kalau pengguna memilih bahasa Inggris. Tanpa bahasa.js, halaman tetap berbahasa Indonesia.
+  var T = globalThis.Bahasa ? globalThis.Bahasa.T : function (teks) { return teks; };
   function el(tag, kelas, teks) {
     var e = document.createElement(tag);
     if (kelas) e.className = kelas;
-    if (teks) e.textContent = teks;
+    if (teks) e.textContent = T(teks);
     return e;
   }
   // Kunci simpanan sama dengan yang dipakai halaman permainan: lokasi halamannya.
@@ -74,25 +82,35 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
   var selesai = dihitung.filter(function (k) { return k === 'selesai'; }).length;
   var kini = semua.findIndex(function (k) { return k === 'jalan' || k === 'belum'; });
   document.documentElement.style.setProperty('--aksen', DATA.toko.warna);
-  document.title = 'Peta tahap ' + DATA.toko.nama;
-  ambil('merek').textContent = DATA.toko.nama;
-  ambil('maju').textContent = selesai + ' dari ' + dihitung.length + ' tahap selesai dimainkan';
-  ambil('garis').style.width = selesai / dihitung.length * 100 + '%';
-  DATA.tahap.forEach(function (t, i) {
-    var li = el('li', semua[i] === 'selesai' ? 'selesai' : i === kini ? 'kini' : '');
-    var isi = el('div');
-    var judul = el('h2', '', t.nama);
-    if (t.tambahan) judul.append(el('span', 'tambahan', 'Tambahan'));
-    isi.append(judul, el('p', '', 'Main: ' + t.main + '.'), el('p', '', 'Belajar: ' + t.belajar + '.'));
-    li.append(el('span', 'nomor', semua[i] === 'selesai' ? '✓' : String(i + 1)), isi);
-    if (t.id) {
-      var a = el('a', '', { selesai: 'Main lagi', jalan: 'Lanjutkan', belum: 'Mainkan' }[semua[i]]);
-      a.href = t.alamat;
-      a.setAttribute('aria-label', a.textContent + ' tahap ' + t.nama);
-      li.append(a);
-    } else li.append(el('span', 'nanti', t.tambahan ? 'Kalau perlu' : 'Belum disiapkan'));
-    ambil('daftar').append(li);
-  });
+  var JUDUL = ambil('judul').textContent;
+  var CERITA = ambil('cerita').textContent;
+  function tampilkan() {
+    document.title = T('Peta tahap ' + DATA.toko.nama);
+    ambil('merek').textContent = DATA.toko.nama;
+    ambil('judul').textContent = T(JUDUL);
+    ambil('cerita').textContent = T(CERITA);
+    ambil('maju').textContent = T(selesai + ' dari ' + dihitung.length + ' tahap selesai dimainkan');
+    ambil('garis').style.width = selesai / dihitung.length * 100 + '%';
+    ambil('daftar').replaceChildren();
+    DATA.tahap.forEach(function (t, i) {
+      var li = el('li', semua[i] === 'selesai' ? 'selesai' : i === kini ? 'kini' : '');
+      var isi = el('div');
+      var judul = el('h2', '', t.nama);
+      if (t.tambahan) judul.append(el('span', 'tambahan', 'Tambahan'));
+      isi.append(judul, el('p', '', 'Main: ' + t.main + '.'), el('p', '', 'Belajar: ' + t.belajar + '.'));
+      li.append(el('span', 'nomor', semua[i] === 'selesai' ? '✓' : String(i + 1)), isi);
+      if (t.id) {
+        var kata = { selesai: 'Main lagi', jalan: 'Lanjutkan', belum: 'Mainkan' }[semua[i]];
+        var a = el('a', '', kata);
+        a.href = t.alamat;
+        a.setAttribute('aria-label', T(kata) + ': ' + T(t.nama));
+        li.append(a);
+      } else li.append(el('span', 'nanti', t.tambahan ? 'Kalau perlu' : 'Belum disiapkan'));
+      ambil('daftar').append(li);
+    });
+  }
+  if (globalThis.Bahasa) globalThis.Bahasa.pasang(tampilkan);
+  tampilkan();
 })();
 </script>
 </body>

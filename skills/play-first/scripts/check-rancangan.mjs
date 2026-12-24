@@ -69,7 +69,7 @@ function cekBagian(teks, nama, daftar) {
 
 const kebutuhan = (spec) => [...(spec ?? '').matchAll(/^\s*[-*]\s+\**((?:N?FR)-\d+)\b/gm)].map((c) => c[1]);
 function keputusan(spec) {
-  const pola = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib)(?!\w)(.*)$/gim;
+  const pola = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib|chosen by the user|recommendation used|mandatory rule)(?!\w)(.*)$/gim;
   return new Map([...(spec ?? '').matchAll(pola)].map((c) => [c[1], c[2]]));
 }
 

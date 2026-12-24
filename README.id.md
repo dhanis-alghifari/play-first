@@ -6,15 +6,19 @@
 
 Skill Claude Code untuk pemula yang mau merancang toko online. Sebelum ada kode, kamu memainkan kejadian yang bisa merusak tokomu, melihat akibatnya, lalu memilih aturannya sendiri. Dari kebutuhan sampai infra, sembilan tahap, semuanya bisa dimainkan. Ada juga dua tahap tambahan: kasir dan tim, serta asisten AI.
 
+![Dua orang membeli baju terakhir. Tanpa aturan stoknya jadi minus satu, dengan aturan hanya satu orang yang mendapat bajunya](docs/id/demo.gif)
+
 | Tanpa aturan | Dengan aturan |
 | --- | --- |
-| ![Dua orang membayar baju terakhir, stok menjadi minus satu](docs/tanpa-aturan.png) | ![Satu orang mendapat baju, uang orang kedua tidak ditarik](docs/dengan-aturan.png) |
+| ![Dua orang membayar baju terakhir, stok menjadi minus satu](docs/id/tanpa-aturan.png) | ![Satu orang mendapat baju, uang orang kedua tidak ditarik](docs/id/dengan-aturan.png) |
 
 ## Coba tanpa memasang apa pun
 
 Unduh repo ini, lalu buka `contoh/toko-baju-lengkap/play/peta.html` di browser. Tidak perlu akun, server, atau internet.
 
-![Peta semua tahap dengan tombol Mainkan di setiap tahap](docs/peta.png)
+Tekan **ID** untuk bahasa Indonesia atau **EN** untuk bahasa Inggris. Bahasanya bisa diganti kapan saja, dan permainanmu tidak mengulang dari awal.
+
+![Peta semua tahap dengan tombol Mainkan di setiap tahap](docs/id/peta.png)
 
 ## Kenapa perlu
 

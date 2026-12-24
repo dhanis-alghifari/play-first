@@ -37,7 +37,7 @@ function bacaSpec(folder) {
 // Baris keputusan: "- <id>: dipilih pengguna", "ikut saran", atau "aturan wajib".
 // ID dicocokkan utuh, supaya "stok" tidak dianggap tercatat lewat "stok-promo".
 function idTercatat(spec) {
-  const pola = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib)(?!\w)/gim;
+  const pola = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib|chosen by the user|recommendation used|mandatory rule)(?!\w)/gim;
   return new Set([...spec.matchAll(pola)].map((cocok) => cocok[1]));
 }
 

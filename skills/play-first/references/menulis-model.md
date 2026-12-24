@@ -4,6 +4,8 @@ Baca ini hanya kalau perlu menambah atau mengubah kejadian. Untuk kejadian yang 
 
 Kapan menambah kejadian: cerita pengguna punya masalah khas (pesanan dibuat dulu baru dimasak, barang mudah basi, stok dibagi dengan toko fisik), atau pengguna berkata "ini tidak boleh terjadi". Tambahkan di akhir daftar `kejadian` di model.js tahap yang cocok. Jangan mengubah ID yang sudah pernah diputuskan. Setelah itu jalankan siapkan.mjs lagi supaya mesinnya versi terbaru, lalu pengguna memuat ulang halaman di browser yang sama. Tombol "Mulai dari awal" menghapus semua keputusan di halaman itu, jadi jangan menyuruh pengguna menekannya kecuali memang ingin mengulang.
 
+Teks permainan bawaan sudah punya bahasa Inggris. Kejadian yang kamu tulis sendiri belum, jadi tulis langsung dalam bahasa yang dipakai pengguna. Teks yang tidak dikenal tampil apa adanya di kedua bahasa. Jangan mengubah `play/bahasa.js`, karena siapkan.mjs menulisnya ulang.
+
 Skrip biasa tanpa `import` atau `export`, dan tanpa `document` atau `window`, karena dijalankan browser dan pengecek. Semua teksnya untuk pemula, tanpa SQL.
 
 ```js

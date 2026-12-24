@@ -12,6 +12,8 @@ A Claude Code skill that helps beginners design an app before they write code.
 ![11 stages](https://img.shields.io/badge/stages-11-1c6b3f)
 ![MIT license](https://img.shields.io/badge/license-MIT-8a5a00)
 
+![Two people buy the last shirt. First there is no rule and the stock becomes minus one. Then there is a rule and one person gets the shirt.](docs/en/demo.gif)
+
 </div>
 
 ## The problem
@@ -22,7 +24,7 @@ An AI tool can build your app quickly. But it can also make this decision for yo
 
 | Without a rule | With a rule |
 | --- | --- |
-| ![The stock becomes minus one after two people pay](docs/tanpa-aturan.png) | ![One person gets the shirt and the second person does not pay](docs/dengan-aturan.png) |
+| ![The stock becomes minus one after two people pay](docs/en/tanpa-aturan.png) | ![One person gets the shirt and the second person does not pay](docs/en/dengan-aturan.png) |
 | Two people pay. The stock becomes -1. | One person pays. The stock becomes 0. |
 
 ## Try it in one minute
@@ -32,11 +34,12 @@ You do not need an account, a server, or Claude Code for the demo.
 1. On this page, click **Code**. Then click **Download ZIP**.
 2. Open the ZIP file.
 3. Open `contoh/toko-baju-lengkap/play/peta.html` in your browser.
-4. Click **Mainkan** (Play) on a stage.
+4. Click **EN** to use English, or **ID** to use Indonesian.
+5. Click **Play** on a stage.
 
-![A map of all the stages, with a play button on each stage](docs/peta.png)
+![A map of all the stages, with a play button on each stage](docs/en/peta.png)
 
-> **Language:** The game pages and the design files are in Indonesian. This guide is in English.
+> **Language:** You can change the language at all times. The game keeps your position and your decisions. The design files in the example are in Indonesian.
 
 ## Install
 
@@ -74,7 +77,7 @@ cp -R play-first/skills/play-first ~/.claude/skills/
 3. Answer one question at a time. If you do not know the answer, ask for a suggestion.
 4. Open the game page in your browser. Claude tells you which file to open.
 5. Play each incident. Then select a rule.
-6. Click **Salin keputusan saya** (Copy my decisions).
+6. Click **Copy my decisions**.
 7. Paste the text into Claude Code.
 
 Claude writes your decisions into the design files. Then it checks the design.

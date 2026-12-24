@@ -4,7 +4,7 @@
 // Isi toko dibaca dari <folder proyek>/play/toko.json. Untuk setiap tahap ditulis
 // index.html (mesin, selalu diperbarui) dan model.js (isi toko, tidak pernah ditimpa).
 // --hanya memilih sebagian kejadian. Menjalankannya lagi hanya bisa menambah kejadian.
-// play/peta.html ditulis ulang setiap kali, berisi daftar semua tahap.
+// play/peta.html (daftar semua tahap) dan play/bahasa.js (Indonesia dan Inggris) ditulis ulang setiap kali.
 // Kode keluar 0 = siap, 1 = ada yang harus diperbaiki.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -56,6 +56,7 @@ function bacaToko(folder) {
   else if (kontrasDenganPutih(toko.warna) < 4.5) salah.push(`warna ${toko.warna} terlalu terang untuk tulisan putih, pilih yang lebih gelap`);
   if (!Array.isArray(toko?.produkLain) || toko.produkLain.length < 2) salah.push('produkLain harus berisi minimal dua barang');
   else toko.produkLain.forEach((b, i) => salah.push(...cekBarang(b, `produkLain[${i}]`)));
+  if (toko?.bahasa !== undefined && !['id', 'en'].includes(toko.bahasa)) salah.push('bahasa harus "id" atau "en"');
   if (salah.length) throw new Salah(`play/toko.json perlu diperbaiki:\n- ${salah.join('\n- ')}`);
   return { ...toko, warna: toko.warna.toLowerCase() };
 }
@@ -142,6 +143,8 @@ function tulisPeta(folder, toko) {
   const data = JSON.stringify({ toko: { nama: toko.nama, warna: toko.warna }, tahap: daftar }).replaceAll('<', '\\u003c');
   const halaman = readFileSync(join(ASET, 'peta.html'), 'utf8').replace('/*DATA*/null', () => data);
   writeFileSync(join(folder, 'play', 'peta.html'), halaman);
+  const bahasa = readFileSync(join(ASET, 'bahasa.js'), 'utf8');
+  writeFileSync(join(folder, 'play', 'bahasa.js'), bahasa.replace("var AWAL = 'id';", `var AWAL = '${toko.bahasa ?? 'id'}';`));
 }
 
 // Aturan AI dan pengaman untuk proyek pengguna. File yang sudah ada tidak pernah ditimpa.

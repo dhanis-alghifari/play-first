@@ -39,6 +39,10 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--tinta); 
 .kepala > div { max-width: 1120px; margin: auto; padding: 12px 24px; display: flex; gap: 8px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .merek { font-weight: 700; font-size: 18px; color: var(--aksen); }
 .jejak { display: flex; gap: 6px; list-style: none; margin-left: auto; }
+.bahasa { display: inline-flex; border: 1px solid var(--garis); border-radius: 8px; overflow: hidden; }
+.bahasa button { min-width: 42px; min-height: 36px; padding: 4px 10px; border: 0; background: transparent; color: var(--redup); font-size: 14px; font-weight: 600; }
+.bahasa button[aria-pressed="true"] { background: var(--aksen); color: #fff; }
+.bahasa button:focus-visible { outline-offset: -3px; }
 .ulang { min-height: 36px; padding: 4px 10px; border: 1px solid var(--garis); border-radius: 8px; background: transparent; color: var(--redup); font-size: 14px; }
 .ulang:hover { border-color: var(--redup); color: var(--tinta); }
 .jejak li { font-size: 14px; color: var(--redup); padding: 3px 10px; border-radius: 6px; }
@@ -170,7 +174,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
 </style>
 </head>
 <body>
-<header class="kepala"><div><div class="merek" id="merek"></div><a class="peta" id="peta" href="#" hidden>Semua tahap</a><ol class="jejak" id="jejak" aria-label="Urutan permainan"></ol><button class="ulang" id="ulang" type="button" hidden>Mulai dari awal</button></div></header>
+<header class="kepala"><div><div class="merek" id="merek"></div><a class="peta" id="peta" href="#" hidden>Semua tahap</a><ol class="jejak" id="jejak" aria-label="Urutan permainan"></ol><button class="ulang" id="ulang" type="button" hidden>Mulai dari awal</button><div class="bahasa" id="bahasa" role="group" aria-label="Bahasa / Language" hidden><button id="bahasa-id" type="button" lang="id" title="Bahasa Indonesia">ID</button><button id="bahasa-en" type="button" lang="en" title="English">EN</button></div></div></header>
 <main id="isi"></main>
 <footer class="bawah"><div>
   <button class="tombol polos" id="kembali" type="button">Kembali</button>
@@ -178,12 +182,18 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   <button class="tombol tekan" id="lanjut" type="button"></button>
 </div></footer>
 
+<!-- bahasa.js hanya ada satu, di folder play/. Tahap database ada di folder itu, tahap lain satu tingkat di bawahnya.
+     Jadi salah satu alamat di bawah memang tidak ketemu, dan itu tidak apa-apa. -->
+<script src="../bahasa.js"></script>
+<script src="bahasa.js"></script>
 <script src="model.js"></script>
 <script>
 (function () {
   'use strict';
   var M = globalThis.PlayModel;
   var ambil = function (id) { return document.getElementById(id); };
+  // Teks diterjemahkan di sini kalau pengguna memilih bahasa Inggris. Tanpa bahasa.js, halaman tetap berbahasa Indonesia.
+  var T = globalThis.Bahasa ? globalThis.Bahasa.T : function (teks) { return teks; };
 
   // Membuat elemen. Teks selalu dipasang sebagai teks, bukan HTML.
   function el(tag, kelas) {
@@ -191,7 +201,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     if (kelas) e.className = kelas;
     for (var i = 2; i < arguments.length; i++) {
       var anak = arguments[i];
-      if (anak !== null && anak !== undefined && anak !== false) e.append(anak);
+      if (anak !== null && anak !== undefined && anak !== false) e.append(T(anak));
     }
     return e;
   }
@@ -203,8 +213,8 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   }
 
   if (!M || !M.toko || !M.belanjaNormal || !Array.isArray(M.kejadian)) {
-    ambil('merek').textContent = 'Permainan belum bisa dibuka';
-    ambil('petunjuk').textContent = 'Pastikan model.js ada di folder yang sama dengan halaman ini dan isinya lengkap, lalu muat ulang.';
+    ambil('merek').textContent = T('Permainan belum bisa dibuka');
+    ambil('petunjuk').textContent = T('Pastikan model.js ada di folder yang sama dengan halaman ini dan isinya lengkap, lalu muat ulang.');
     ambil('kembali').hidden = ambil('lanjut').hidden = true;
     return;
   }
@@ -289,7 +299,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   }
 
   function mulaiUlang() {
-    if (!confirm('Mulai dari awal? Semua keputusan di halaman ini akan dihapus.')) return;
+    if (!confirm(T('Mulai dari awal? Semua keputusan di halaman ini akan dihapus.'))) return;
     try { localStorage.removeItem(KUNCI); localStorage.removeItem(KUNCI + ':cerita'); } catch (e) { /* tanpa simpanan */ }
     posisi = AWAL;
     riwayat = [];
@@ -355,7 +365,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       isi.append(b);
     }
     return el('section', 'hp' + (giliran ? ' giliran' : ''),
-      el('div', 'hp-atas', el('span', 'huruf', orang.charAt(0)), orang), isi);
+      el('div', 'hp-atas', el('span', 'huruf', T(orang).charAt(0)), orang), isi);
   }
 
   function teksSel(sel) { return String(sel && typeof sel === 'object' ? sel.teks : sel); }
@@ -433,19 +443,20 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   }
 
   function catatanKeputusan(cerita) {
-    return 'Keputusan saya untuk ' + M.toko.nama + (M.tahap ? ', tahap ' + M.tahap : '') + ':\n' + M.kejadian.map(function (k) {
+    var kepalaCatatan = 'Keputusan saya untuk ' + M.toko.nama + (M.tahap ? ', tahap ' + M.tahap : '') + ':';
+    return T(kepalaCatatan) + '\n' + M.kejadian.map(function (k) {
       var kep = posisi.keputusan[k.id];
       var p = namaPilihan(k);
-      if (!k.wajib) return '- ' + k.id + ': ' + kep.cara + '. ' + (p ? p.judul + '.' : k.aturan);
-      return '- ' + k.id + ': aturan wajib. ' + k.aturan + (p ? ' Pilihan: ' + p.judul + ' (' + kep.cara + ').' : '');
-    }).join('\n') + (cerita && cerita.trim() ? '\n\nKata saya sendiri: ' + cerita.trim().replace(/\s+/g, ' ') : '');
+      if (!k.wajib) return '- ' + k.id + ': ' + T(kep.cara) + '. ' + (p ? T(p.judul) + '.' : T(k.aturan));
+      return '- ' + k.id + ': ' + T('aturan wajib') + '. ' + T(k.aturan) + (p ? ' ' + T('Pilihan: ') + T(p.judul) + ' (' + T(kep.cara) + ').' : '');
+    }).join('\n') + (cerita && cerita.trim() ? '\n\n' + T('Kata saya sendiri: ') + cerita.trim().replace(/\s+/g, ' ') : '');
   }
 
   function salinTeks(kotak) {
     function selesai(ok) {
       petunjuk(ok ? ['Sudah disalin. Tempel ke chat supaya rancangannya bisa disusun.']
                   : ['Belum tersalin otomatis. Tekan lama teks di atas, lalu pilih Salin.']);
-      if (ok) ambil('lanjut').textContent = 'Sudah disalin';
+      if (ok) ambil('lanjut').textContent = T('Sudah disalin');
     }
     function caraLama() {
       kotak.focus();
@@ -459,12 +470,12 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     } else caraLama();
   }
 
-  function petunjuk(bagian) { ambil('petunjuk').replaceChildren.apply(ambil('petunjuk'), bagian); }
+  function petunjuk(bagian) { ambil('petunjuk').replaceChildren.apply(ambil('petunjuk'), bagian.map(T)); }
   function tebal(teks) { return el('b', '', teks); }
   function tombolLanjut(teks, klik) {
     var b = ambil('lanjut');
     b.hidden = !teks;
-    b.textContent = teks || '';
+    b.textContent = T(teks || '');
     b.onclick = klik;
   }
 
@@ -493,14 +504,14 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       kotak.readOnly = true;
       kotak.value = catatanKeputusan();
       kotak.rows = Math.min(16, 3 + n * (innerWidth < 760 ? 4 : 2));
-      kotak.setAttribute('aria-label', 'Keputusan saya');
+      kotak.setAttribute('aria-label', T('Keputusan saya'));
       // Tahap yang punya pertanyaan "ceritakan" meminta pengguna menjelaskan dengan kata sendiri.
       var cerita = null;
       if (M.ceritakan) {
         cerita = el('textarea');
         cerita.rows = 3;
         cerita.value = bacaCerita();
-        cerita.setAttribute('aria-label', M.ceritakan);
+        cerita.setAttribute('aria-label', T(M.ceritakan));
         cerita.oninput = function () {
           simpanCerita(cerita.value);
           kotak.value = catatanKeputusan(cerita.value);
@@ -595,9 +606,9 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     nama.push('Selesai');
     ambil('jejak').replaceChildren.apply(ambil('jejak'), nama.map(function (x, i) {
       var li = el('li', i === posisi.hal ? 'kini' : i < posisi.hal ? 'lewat' : '');
-      li.append(x);
+      li.append(T(x));
       if (i === 0 || i > n) li.classList.add('ujung');
-      li.setAttribute('aria-label', i === 0 || i > n ? x : 'Kejadian ' + x);
+      li.setAttribute('aria-label', T(i === 0 || i > n ? x : 'Kejadian ' + x));
       if (i === posisi.hal) li.setAttribute('aria-current', 'step');
       return li;
     }));
@@ -629,8 +640,15 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     }
   }
 
-  document.title = 'Main ' + M.toko.nama + (M.tahap ? ': ' + M.tahap : '');
-  ambil('merek').textContent = M.toko.nama + (M.tahap ? ' · ' + M.tahap : '');
+  // Bagian kepala dan tombol yang tetap. Digambar ulang kalau bahasanya diganti.
+  function gambarTetap() {
+    document.title = T('Main ' + M.toko.nama + (M.tahap ? ': ' + M.tahap : ''));
+    ambil('merek').textContent = M.toko.nama + (M.tahap ? ' · ' + T(M.tahap) : '');
+    ambil('peta').textContent = T('Semua tahap');
+    ambil('ulang').textContent = T('Mulai dari awal');
+    ambil('kembali').textContent = T('Kembali');
+    ambil('jejak').setAttribute('aria-label', T('Urutan permainan'));
+  }
   if (M.peta) {
     ambil('peta').hidden = false;
     ambil('peta').href = M.peta;
@@ -638,6 +656,8 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   if (M.toko.warna) document.documentElement.style.setProperty('--aksen', M.toko.warna);
   ambil('kembali').onclick = mundur;
   ambil('ulang').onclick = mulaiUlang;
+  if (globalThis.Bahasa) globalThis.Bahasa.pasang(function () { gambarTetap(); tampilkan(); });
+  gambarTetap();
   lanjutkan();
   tampilkan();
 })();

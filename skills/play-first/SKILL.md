@@ -18,6 +18,11 @@ Permintaan pengguna: $ARGUMENTS
 - Selalu sebutkan apa yang harus ditekan atau diketik berikutnya.
 - Semua contoh tentang toko pengguna. Pakai data karangan, jangan data orang sungguhan.
 
+## Bahasa
+- Jawab dengan bahasa yang dipakai pengguna. Halaman permainan punya tombol **ID** dan **EN**, dan bahasanya bisa diganti kapan saja.
+- Kalau pengguna menulis dalam bahasa Inggris, isi `"bahasa": "en"` di `play/toko.json` supaya halamannya langsung berbahasa Inggris. Sebut tombolnya dengan nama yang tampil, misalnya **Copy my decisions**.
+- ID kejadian, nama file, dan judul bagian di SPEC.md dan `rancangan/` tetap seperti di panduan, karena pengecek mencarinya. Isinya boleh berbahasa Inggris. Baris keputusan yang disalin dari halaman Inggris juga diterima pengecek.
+
 ## Batas
 - Permainan yang siap pakai bercerita tentang toko barang yang punya stok. Kalau ceritanya di luar itu (restoran, servis, sewa, aplikasi kantor), katakan terus terang, lalu ikuti [usaha-lain.md](references/usaha-lain.md).
 - **Jangan membangun aplikasi sebelum pengguna setuju.** Skill ini berhenti di rancangan yang siap dibangun.
@@ -67,7 +72,7 @@ Tahap tambahan, setelah tahap 5:
    ```sh
    node "${CLAUDE_SKILL_DIR}/scripts/siapkan.mjs" <folder proyek> <tahap>
    ```
-   Skrip ini membaca `play/toko.json`, menyalin mesin permainan, dan menulis `play/peta.html` berisi semua tahap. Jangan membuat mesin sendiri dan jangan mengubah index.html. Minta pengguna membuka `play/peta.html`, bermain sampai selesai, mengisi satu kalimat dengan kata sendiri, menekan **Salin keputusan saya**, lalu menempelkannya di chat. Tunggu hasilnya; jangan menebak.
+   Skrip ini membaca `play/toko.json`, menyalin mesin permainan, dan menulis `play/peta.html` berisi semua tahap. Jangan membuat mesin sendiri dan jangan mengubah index.html. Minta pengguna membuka `play/peta.html`, bermain sampai selesai, mengisi satu kalimat dengan kata sendiri, menekan **Salin keputusan saya** (**Copy my decisions**), lalu menempelkannya di chat. Tunggu hasilnya; jangan menebak.
 3. **Putuskan.** Salin baris keputusannya ke SPEC.md apa adanya.
 4. **Pahami.** Jawab pertanyaan dengan perumpamaan dari kejadian yang baru dimainkan.
 5. **Ceritakan balik.** Baca "Kata saya sendiri". Kalau sudah tepat, bilang bagian mana yang tepat. Kalau ada yang keliru, betulkan satu hal saja dengan contoh dari permainan. Jangan memberi nilai. Kalau pengguna melewatinya, boleh.

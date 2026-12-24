@@ -39,6 +39,10 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--tinta); 
 .kepala > div { max-width: 1120px; margin: auto; padding: 12px 24px; display: flex; gap: 8px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .merek { font-weight: 700; font-size: 18px; color: var(--aksen); }
 .jejak { display: flex; gap: 6px; list-style: none; margin-left: auto; }
+.bahasa { display: inline-flex; border: 1px solid var(--garis); border-radius: 8px; overflow: hidden; }
+.bahasa button { min-width: 42px; min-height: 36px; padding: 4px 10px; border: 0; background: transparent; color: var(--redup); font-size: 14px; font-weight: 600; }
+.bahasa button[aria-pressed="true"] { background: var(--aksen); color: #fff; }
+.bahasa button:focus-visible { outline-offset: -3px; }
 .ulang { min-height: 36px; padding: 4px 10px; border: 1px solid var(--garis); border-radius: 8px; background: transparent; color: var(--redup); font-size: 14px; }
 .ulang:hover { border-color: var(--redup); color: var(--tinta); }
 .jejak li { font-size: 14px; color: var(--redup); padding: 3px 10px; border-radius: 6px; }
@@ -171,7 +175,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
 </style>
 </head>
 <body>
-<header class="kepala"><div><div class="merek" id="merek"></div><a class="peta" id="peta" href="#" hidden>Semua tahap</a><ol class="jejak" id="jejak" aria-label="Urutan pilihan"></ol><button class="ulang" id="ulang" type="button" hidden>Mulai dari awal</button></div></header>
+<header class="kepala"><div><div class="merek" id="merek"></div><a class="peta" id="peta" href="#" hidden>Semua tahap</a><ol class="jejak" id="jejak" aria-label="Urutan pilihan"></ol><button class="ulang" id="ulang" type="button" hidden>Mulai dari awal</button><div class="bahasa" id="bahasa" role="group" aria-label="Bahasa / Language" hidden><button id="bahasa-id" type="button" lang="id" title="Bahasa Indonesia">ID</button><button id="bahasa-en" type="button" lang="en" title="English">EN</button></div></div></header>
 <main id="isi"></main>
 <footer class="bawah"><div>
   <button class="tombol polos" id="kembali" type="button">Kembali</button>
@@ -179,12 +183,18 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   <button class="tombol tekan" id="lanjut" type="button"></button>
 </div></footer>
 
+<!-- bahasa.js hanya ada satu, di folder play/. Tahap database ada di folder itu, tahap lain satu tingkat di bawahnya.
+     Jadi salah satu alamat di bawah memang tidak ketemu, dan itu tidak apa-apa. -->
+<script src="../bahasa.js"></script>
+<script src="bahasa.js"></script>
 <script src="model.js"></script>
 <script>
 (function () {
   'use strict';
   var M = globalThis.PlayPilihan;
   var ambil = function (id) { return document.getElementById(id); };
+  // Teks diterjemahkan di sini kalau pengguna memilih bahasa Inggris. Tanpa bahasa.js, halaman tetap berbahasa Indonesia.
+  var T = globalThis.Bahasa ? globalThis.Bahasa.T : function (teks) { return teks; };
 
   // Membuat elemen. Teks selalu dipasang sebagai teks, bukan HTML.
   function el(tag, kelas) {
@@ -192,7 +202,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     if (kelas) e.className = kelas;
     for (var i = 2; i < arguments.length; i++) {
       var anak = arguments[i];
-      if (anak !== null && anak !== undefined && anak !== false) e.append(anak);
+      if (anak !== null && anak !== undefined && anak !== false) e.append(T(anak));
     }
     return e;
   }
@@ -205,8 +215,8 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   }
 
   if (!M || !M.toko || !Array.isArray(M.pertanyaan) || !PAPAN()[M.papan]) {
-    ambil('merek').textContent = 'Papan pilihan belum bisa dibuka';
-    ambil('petunjuk').textContent = 'Pastikan model.js ada di folder yang sama dengan halaman ini dan isinya lengkap, lalu muat ulang.';
+    ambil('merek').textContent = T('Papan pilihan belum bisa dibuka');
+    ambil('petunjuk').textContent = T('Pastikan model.js ada di folder yang sama dengan halaman ini dan isinya lengkap, lalu muat ulang.');
     ambil('kembali').hidden = ambil('lanjut').hidden = true;
     return;
   }
@@ -261,7 +271,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     riwayat[0] = Object.assign({}, AWAL, { keputusan: keputusan });
   }
   function mulaiUlang() {
-    if (!confirm('Mulai dari awal? Semua pilihan di halaman ini akan dihapus.')) return;
+    if (!confirm(T('Mulai dari awal? Semua pilihan di halaman ini akan dihapus.'))) return;
     try { localStorage.removeItem(KUNCI); localStorage.removeItem(KUNCI + ':cerita'); } catch (e) { /* tanpa simpanan */ }
     posisi = AWAL;
     riwayat = [];
@@ -297,7 +307,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   function namaPilihan(p) {
     var id = posisi.keputusan[p.id].pilihan;
     var o = p.opsi.find(function (x) { return x.id === id; });
-    return o ? o.judul + (p.warna ? ' (' + id + ')' : '') : id;
+    return o ? T(o.judul) + (p.warna ? ' (' + id + ')' : '') : id;
   }
 
   // ---------- HP mini ----------
@@ -345,7 +355,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       badan.append(el('div', 'garis', barang.nama, el('span', 'harga', barang.harga)), el('div', 'garis', 'Ongkir', el('span', '', 'Rp15.000')));
       kaki = el('div', 'kaki', aksi('Bayar', 'selesai'));
     } else if (keadaan.layar === 'selesai') {
-      badan.append(gambar('🎉'), el('div', 'harga', 'Pesanan berhasil'), 'Terima kasih sudah belanja.');
+      badan.append(gambar('🎉'), el('div', 'harga', 'Pesanan berhasil'), T('Terima kasih sudah belanja.'));
     } else if (keadaan.layar === 'email') {
       badan.append(el('div', 'harga', 'Pesanan Anda sudah lunas'), el('div', 'garis', barang.nama, el('span', '', barang.harga)), aksi('Lihat pesanan', ''));
     } else {
@@ -458,7 +468,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       badan.append(elemenDari('tr', i === langkah - 1 && !habis ? 'baru' : '', [el('th', '', p.judul)].concat(M.paket.map(function (k) {
         var hasil = p.hasil[k.id];
         var sel = el('td', '', el('span', 'nilai ' + hasil[0], kata[hasil[0]]), hasil[1]);
-        sel.setAttribute('data-paket', k.nama);
+        sel.setAttribute('data-paket', T(k.nama));
         return sel;
       }))));
     });
@@ -481,10 +491,10 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     return [el('p', 'tahap', tahap), el('h1', '', judul), cerita && el('p', 'cerita', cerita)];
   }
   function petunjuk(bagian, teksLanjut, klik) {
-    ambil('petunjuk').replaceChildren.apply(ambil('petunjuk'), bagian);
+    ambil('petunjuk').replaceChildren.apply(ambil('petunjuk'), bagian.map(T));
     var b = ambil('lanjut');
     b.hidden = !teksLanjut;
-    b.textContent = teksLanjut || '';
+    b.textContent = T(teksLanjut || '');
     b.onclick = klik || null;
   }
   function putuskan(p, cara, id) {
@@ -518,12 +528,12 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     var masukan = el('input');
     masukan.type = 'color';
     masukan.value = M.toko.warna;
-    masukan.setAttribute('aria-label', 'Warna sendiri');
+    masukan.setAttribute('aria-label', T('Warna sendiri'));
     var ket = el('span', '');
     var pakai = tombol('Pakai warna ini', 'tombol polos', function () { putuskan(p, 'dipilih pengguna', masukan.value.toLowerCase()); });
     function cek() {
       var lolos = nilaiSah(p, masukan.value);
-      ket.textContent = 'Kontras ' + angka(kontrasPutih(masukan.value)) + (lolos ? ', bisa dipakai.' : '. Minimal 4,5, jadi pilih yang lebih gelap.');
+      ket.textContent = T('Kontras ' + angka(kontrasPutih(masukan.value)) + (lolos ? ', bisa dipakai.' : '. Minimal 4,5, jadi pilih yang lebih gelap.'));
       pakai.disabled = !lolos;
     }
     masukan.oninput = cek;
@@ -532,14 +542,14 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   }
 
   function catatanKeputusan(cerita) {
-    return 'Keputusan saya untuk ' + M.toko.nama + ', tahap ' + M.tahap + ':\n' + M.pertanyaan.map(function (p) {
-      return '- ' + p.id + ': ' + posisi.keputusan[p.id].cara + '. ' + namaPilihan(p) + '.';
-    }).join('\n') + (cerita && cerita.trim() ? '\n\nKata saya sendiri: ' + cerita.trim().replace(/\s+/g, ' ') : '');
+    return T('Keputusan saya untuk ' + M.toko.nama + ', tahap ' + M.tahap + ':') + '\n' + M.pertanyaan.map(function (p) {
+      return '- ' + p.id + ': ' + T(posisi.keputusan[p.id].cara) + '. ' + namaPilihan(p) + '.';
+    }).join('\n') + (cerita && cerita.trim() ? '\n\n' + T('Kata saya sendiri: ') + cerita.trim().replace(/\s+/g, ' ') : '');
   }
   function salinTeks(kotak) {
     function selesai(ok) {
-      ambil('petunjuk').replaceChildren(ok ? 'Sudah disalin. Tempel ke chat supaya rancangannya bisa disusun.' : 'Belum tersalin otomatis. Tekan lama teks di atas, lalu pilih Salin.');
-      if (ok) ambil('lanjut').textContent = 'Sudah disalin';
+      ambil('petunjuk').replaceChildren(T(ok ? 'Sudah disalin. Tempel ke chat supaya rancangannya bisa disusun.' : 'Belum tersalin otomatis. Tekan lama teks di atas, lalu pilih Salin.'));
+      if (ok) ambil('lanjut').textContent = T('Sudah disalin');
     }
     function caraLama() {
       kotak.focus();
@@ -565,12 +575,12 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     var cerita = el('textarea');
     cerita.rows = 3;
     cerita.value = bacaCerita();
-    cerita.setAttribute('aria-label', M.ceritakan);
+    cerita.setAttribute('aria-label', T(M.ceritakan));
     var kotak = el('textarea');
     kotak.readOnly = true;
     kotak.rows = 5 + n * (innerWidth < 760 ? 2 : 1);
     kotak.value = catatanKeputusan(cerita.value);
-    kotak.setAttribute('aria-label', 'Keputusan saya');
+    kotak.setAttribute('aria-label', T('Keputusan saya'));
     cerita.oninput = function () {
       simpanCerita(cerita.value);
       kotak.value = catatanKeputusan(cerita.value);
@@ -611,8 +621,15 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     if (target && riwayat.length) target.focus({ preventScroll: true });
   }
 
-  document.title = M.tahap + ': ' + M.toko.nama;
-  ambil('merek').textContent = M.toko.nama + ' · ' + M.tahap;
+  // Bagian kepala dan tombol yang tetap. Digambar ulang kalau bahasanya diganti.
+  function gambarTetap() {
+    document.title = T(M.tahap) + ': ' + M.toko.nama;
+    ambil('merek').textContent = M.toko.nama + ' · ' + T(M.tahap);
+    ambil('peta').textContent = T('Semua tahap');
+    ambil('ulang').textContent = T('Mulai dari awal');
+    ambil('kembali').textContent = T('Kembali');
+    ambil('jejak').setAttribute('aria-label', T('Urutan pilihan'));
+  }
   document.documentElement.style.setProperty('--aksen', M.toko.warna);
   if (M.peta) {
     ambil('peta').hidden = false;
@@ -620,6 +637,8 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   }
   ambil('kembali').onclick = mundur;
   ambil('ulang').onclick = mulaiUlang;
+  if (globalThis.Bahasa) globalThis.Bahasa.pasang(function () { gambarTetap(); tampilkan(); });
+  gambarTetap();
   lanjutkan();
   tampilkan();
 })();
