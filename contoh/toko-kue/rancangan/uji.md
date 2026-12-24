@@ -1,6 +1,6 @@
 # Uji kebutuhan
 
-Setiap kebutuhan di SPEC.md punya tiga kasus: positif, negatif, dan batas. Contoh ini memakai jalur "Cepat jadi", jadi kasusnya belum dimainkan dan harus menjadi tes saat aplikasinya dibangun. Anda tetap bisa memainkannya di `play/uji/index.html`.
+Setiap kebutuhan di SPEC.md punya tiga kasus: positif, negatif, dan batas. Contoh ini memakai jalur "Cepat jadi", jadi kasusnya belum dimainkan dan harus menjadi tes saat aplikasinya dibangun. Tes backend-nya sudah ada, dan hasilnya di [hasil-uji.md](hasil-uji.md). Anda tetap bisa memainkannya di `play/uji/index.html`.
 
 ## Kasus
 

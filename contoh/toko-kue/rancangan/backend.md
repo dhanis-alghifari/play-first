@@ -7,9 +7,11 @@ Layar hanya meminta. Backend yang memutuskan. Pintu yang tidak ada di daftar ini
 | Pintu | Siapa yang boleh | Yang dicek | Kalau ditolak |
 |---|---|---|---|
 | `GET /produk` | Semua orang | Hanya yang masih dijual, 24 per halaman | Daftar kosong |
+| `GET /foto/{nama}` | Semua orang | Nama foto yang dibuat toko sendiri | "Foto tidak ditemukan" |
 | `GET /tanggal` | Semua orang | Dari batas memesan sampai 60 hari ke depan; hanya "masih bisa", "penuh", atau "libur" | Daftar kosong |
 | `GET /ongkir` | Semua orang | Hanya kota yang dilayani | Daftar kosong |
 | `POST /akun` | Tamu | Bentuk email, password minimal 12 huruf, dibatasi per jaringan | Pesan yang sama, baik email sudah terdaftar atau belum |
+| `DELETE /akun` | Pemilik akun | Password dicek lagi, dan tidak ada pesanan yang masih berjalan | Akun tetap ada, dan alasannya dijelaskan |
 | `POST /masuk` | Tamu | 5 kali salah ditahan 15 menit, per akun dan per jaringan | "Email atau password salah" |
 | `POST /keluar` | Yang sedang masuk | Sesi dihapus di database | Tetap dianggap sudah keluar |
 | `POST /lupa-password` | Tamu | Dibatasi per akun dan per jaringan | Pesan yang sama, baik email terdaftar atau tidak |
@@ -54,6 +56,7 @@ Layar hanya meminta. Backend yang memutuskan. Pintu yang tidak ada di daftar ini
 1. Pastikan pesanan belum lunas, lalu ubah menjadi batal.
 2. Kalau jatahnya sempat diambil, buka lagi tepat satu kali.
 3. Minta layanan pembayaran menutup pembayaran yang masih berjalan.
+4. Khusus pesanan yang kedaluwarsa, pembayarannya ditutup lebih dulu. Kalau layanan menjawab bahwa uangnya sudah masuk, pesanannya menjadi lunas, bukan batal.
 
 **Atur jadwal**
 1. Batas baru tidak boleh lebih kecil daripada yang sudah terisi.

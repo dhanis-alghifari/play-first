@@ -48,4 +48,4 @@ Lalu:
 Kalau pengguna memakai halaman bahasa Inggris dan `uji.md` berbahasa Indonesia, tulis juga `rancangan/uji.en.md`: baris `- FR-1: ...` dan tabel yang sama dalam bahasa Inggris. Judul kolom dan jenisnya tetap.
 
 ## Setelah aplikasinya dibangun
-Halaman ini menguji rancangan, bukan aplikasi. Setiap baris menjadi tes di aplikasi yang asli, dengan nama yang menyebut nomor dan jenisnya, misalnya `FR-14 batas: tepat hari ke-7 masih diterima`. Kasus yang perlu orang, misalnya lima orang baru mencoba belanja, dicatat sebagai uji manual dengan tanggal dan hasilnya.
+Halaman ini menguji rancangan, bukan aplikasi. Setiap baris menjadi tes di aplikasi yang asli (caranya di [membangun.md](membangun.md)), dengan nama yang menyebut nomor dan jenisnya, misalnya `FR-14 batas: tepat hari ke-7 masih diterima`. Kasus yang perlu orang, misalnya lima orang baru mencoba belanja, dicatat sebagai uji manual dengan tanggal dan hasilnya.

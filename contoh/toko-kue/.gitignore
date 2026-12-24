@@ -7,6 +7,7 @@
 
 # Salinan database
 *.dump
+*.kunci
 *.sql.gz
 backup/
 
@@ -19,3 +20,6 @@ coverage/
 # Pengaturan pribadi
 .claude/settings.local.json
 .DS_Store
+
+# Database, foto, dan email latihan
+.latihan/

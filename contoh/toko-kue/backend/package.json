@@ -1,0 +1,23 @@
+{
+  "name": "toko-kue-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend contoh Dapur Manis, dibangun dari rancangan play-first",
+  "engines": {
+    "node": ">=22.20"
+  },
+  "scripts": {
+    "latihan": "node alat/latihan.mjs",
+    "tes": "node alat/tes.mjs",
+    "migrasi": "node --env-file=../.env alat/migrasi.mjs",
+    "mulai": "node --env-file=../.env sumber/mulai.mjs",
+    "cadangan": "node --env-file=../.env alat/cadangan.mjs",
+    "jadikan-penjual": "node --env-file=../.env alat/jadikan-penjual.mjs"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "2.2.2",
+    "pg": "8.23.1",
+    "sharp": "0.35.6"
+  }
+}

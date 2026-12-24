@@ -141,6 +141,20 @@ Before you build, each requirement gets three cases. In "Learn step by step", yo
 
 The clothes shop example has 36 requirements and 108 cases. You can play all of them. The checker rejects the design if a requirement does not have all three cases, or if you did not play them. If you change a case, you play only that case again.
 
+## From design to a real app
+
+The design is not the end. When you agree to build, each case becomes a test for the real app. The test has the same number as the case. A script then compares the test results with your design. It shows what passed, what is only partly tested, and what has no test.
+
+The cake shop has a [real backend](contoh/toko-kue/backend) with a PostgreSQL database. In one test, 100 customers pay at the same time for a day with 20 places. The backend asks exactly 20 of them for money.
+
+| Result for the cake shop | Passed | Partly tested | Not tested |
+| --- | --- | --- | --- |
+| 69 cases | 57 | 7 | 5 |
+| 5 incidents | 5 | 0 | 0 |
+| 16 safeguards | 12 | 4 | 0 |
+
+The [full result](contoh/toko-kue/rancangan/hasil-uji.md) is in Indonesian. The cake shop does not have its pages yet. Its payments and its email are for practice only.
+
 ## The stages
 
 Start with the requirements. Claude suggests which cards you need now, but you can also sort them yourself. Then you see why "fast" and "secure" need a measure. The design uses only the requirements that you accept.
@@ -219,7 +233,7 @@ Figma is optional. If you use it, the skill does these tasks:
 | `SPEC.md` | Requirements, your decisions, and tests |
 | `PLAN.md` | Database design and build order |
 | `schema.sql` | Database structure |
-| `rancangan/` | Design files for each stage |
+| `rancangan/` | Design files for each stage, and the test results of the real app |
 | `CLAUDE.md` | Rules for the AI that builds the app |
 | `BELAJAR.md` | The terms that you learned, in your words |
 | `play/` | Games that you can play again |
@@ -237,7 +251,7 @@ See two examples: a [clothes shop](contoh/toko-baju-lengkap) with all the stages
 ## Limits
 
 - The ready-made games are about shops. The shop can have stock, or it can make each product after the order. For a different business, Claude writes new incidents from your story. This function is less mature.
-- The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app.
+- The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app. The result script reads the names of the tests. It cannot know if a test is good.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 - The design test uses an example shop on one screen. It shows where people are confused. It does not measure the speed or the errors of the real app.
 - The gallery shows simple drawings. It is not a finished visual design.
@@ -254,6 +268,8 @@ Before you send a change, run these commands:
 node --test
 node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap
 ```
+
+If you change the backend of the cake shop, install PostgreSQL. Then run `npm ci` and `npm run tes` in `contoh/toko-kue/backend`.
 
 ## Credits
 

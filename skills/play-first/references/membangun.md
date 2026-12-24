@@ -1,0 +1,58 @@
+# Membangun aplikasi asli
+
+Baca ini setelah rancangannya DITERIMA **dan** pengguna setuju mulai membangun. Tujuannya: setiap kasus yang sudah ditulis menjadi tes sungguhan, dan pengguna tahu persis apa yang sudah terbukti.
+
+Contoh yang sudah jadi ada di folder `contoh/toko-kue/backend` di GitHub play-first. Pakai sebagai contoh cara berpikir. Jangan disalin mentah kalau aturan tokonya berbeda.
+
+## Sebelum menulis kode
+1. Baca SPEC.md, PLAN.md, CLAUDE.md proyek, `rancangan/backend.md`, dan `rancangan/keamanan.md`.
+2. Sebutkan paket yang dibutuhkan, gunanya, dan lisensinya. Pasang setelah pengguna setuju, dengan versi yang dikunci.
+3. Kerjakan sesuai "Urutan membangun" di PLAN.md. Berhenti sebentar di setiap langkah dan tunjukkan hasilnya.
+
+## Susunan yang aman untuk pemula
+- **Satu daftar pintu.** Semua pintu backend dan siapa yang boleh ditulis di satu tempat. Yang tidak ada di daftar tertutup. Satu tes membandingkannya dengan `rancangan/backend.md`.
+- **Satu aturan, satu file.** Aturan stok atau jatah, tanggal, dan uang masing-masing punya satu rumah.
+- **Database sungguhan di tes.** Nyalakan database sementara untuk tes, lalu buang. Jangan pernah menunjuk ke database asli.
+- **Jam bisa diputar.** Semua kode bertanya ke satu fungsi jam, supaya tes bisa melompat ke pukul 23.59.
+- **Layanan latihan.** Pembayaran dan email latihan berjalan sebagai program terpisah, supaya bisa dimatikan atau dibuat terlambat. Mode asli harus menolak menyala dengan layanan latihan.
+
+## Kasus menjadi tes
+Nama tes diawali nomor dan jenisnya. Tanpa itu, hasilnya tidak bisa dicocokkan.
+
+| Untuk | Nama tes |
+|---|---|
+| Kasus di `rancangan/uji.md` | `FR-14 batas: ditandai dikirim dua kali, kabarnya tetap satu` |
+| Kejadian yang dimainkan | `bayar-dua-kali: sepuluh permintaan sekaligus menjadi satu tagihan` |
+| Pengaman | `akses-milik-sendiri: Budi tidak bisa apa-apa dengan pesanan Ani` |
+| Baru sebagian terbukti | `sebagian NFR-1 batas: backend mengirim 24 kue lebih dulu` |
+
+- Pakai awalan `sebagian` kalau ada yang belum terbukti, misalnya layarnya belum ada. Jangan memakai nama penuh supaya hasilnya terlihat bagus.
+- Kasus yang perlu orang atau HP sungguhan tidak dibuatkan tes pura-pura. Biarkan "BELUM DIUJI" sampai benar-benar dilakukan.
+- Untuk kejadian rebutan, kirim permintaannya bersamaan, bukan bergantian.
+- Kalau tes gagal, perbaiki kodenya. Tes hanya boleh diubah kalau tesnya sendiri yang salah, dan alasannya disebutkan ke pengguna.
+
+## Pastikan tesnya peka
+Tes yang selalu lulus tidak membuktikan apa-apa. Setelah semuanya lulus, matikan satu aturan penting di salinan kode, misalnya pengecekan jatah, lalu jalankan tesnya. Harus ada yang gagal. Ulangi untuk aturan uang, hak akses, dan stok atau jatah. Kalau tidak ada yang gagal, perkuat tesnya.
+
+## Tunjukkan hasilnya
+Minta alat tes menulis hasil dalam bentuk TAP atau JUnit XML, lalu:
+
+```sh
+node <folder skill>/scripts/hasil-uji.mjs <folder proyek> <file hasil tes>
+```
+
+Skrip ini tidak menjalankan tes. Ia mencocokkan nama tes dengan setiap kasus, kejadian, dan pengaman, lalu menulis `rancangan/hasil-uji.md` dengan empat kata: LULUS, BARU SEBAGIAN, BELUM DIUJI, dan GAGAL.
+
+- Jangan mengubah `hasil-uji.md` dengan tangan.
+- Status di `rancangan/keamanan.md` baru boleh LULUS kalau di sini juga LULUS. Skrip menolak kalau berbeda.
+- Ceritakan ke pengguna dalam tiga kalimat: apa yang sudah terbukti, apa yang belum, dan apa yang ditemukan selama tes. Sebutkan yang belum walaupun tidak ditanya.
+
+## Yang sering terlewat
+- Pembayaran yang masuk beberapa menit sebelum batas, tetapi kabarnya tiba sesudahnya. Tutup tagihannya di layanan pembayaran dulu, baru batalkan pesanannya.
+- Kabar pembayaran yang tidak pernah sampai. Toko harus bertanya sendiri.
+- Pesanan yang hilang setelah cadangan dipulihkan, padahal uangnya sudah masuk.
+- Tombol Ctrl+C di tengah tes: database sementaranya harus ikut mati.
+- Pintu yang ternyata dibutuhkan tetapi belum ada di rancangan. Tambahkan ke `rancangan/backend.md` dan beri tahu pengguna, jangan diam-diam.
+
+## Sebelum dibuka untuk pembeli
+Semua yang masih "BELUM DIUJI" atau "BARU SEBAGIAN" dibahas satu per satu dengan pengguna. Untuk pembayaran sungguhan, sarankan pemeriksaan oleh orang yang ahli keamanan.

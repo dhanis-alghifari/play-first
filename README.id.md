@@ -153,7 +153,7 @@ Ketik `/play-first` lagi untuk melanjutkan, `/play-first backend` untuk langsung
 | `SPEC.md` | Apa yang aplikasi lakukan, seberapa baik, keputusanmu, dan cara mengeceknya |
 | `PLAN.md` | Desain database, peta kebutuhan, dan urutan membangun |
 | `schema.sql` | Struktur database untuk dibaca AI |
-| `rancangan/` | Tampilan, design system, backend, keamanan, frontend, sistem, tech stack, struktur kode, infra, serta operasional dan asisten AI kalau dipakai |
+| `rancangan/` | Tampilan, design system, backend, keamanan, frontend, sistem, tech stack, struktur kode, infra, serta operasional dan asisten AI kalau dipakai. Setelah dibangun, hasil tes aplikasi asli juga ada di sini |
 | `CLAUDE.md`, `.claude/settings.json` | Aturan untuk AI yang membangun nanti |
 | `BELAJAR.md` | Istilah yang sudah kamu pahami, dengan kalimatmu sendiri |
 | `play/` | Permainan yang bisa dibuka lagi |
@@ -186,6 +186,20 @@ Sebelum aplikasinya dibangun, kamu memainkan tiga kasus untuk setiap kebutuhan, 
 
 Contoh toko baju punya 36 kebutuhan dan 108 kasus, semuanya bisa dimainkan. Rancangannya ditolak kalau ada kebutuhan yang belum punya ketiga kasus itu, atau kasusnya belum dimainkan. Di jalur Cepat jadi, kasusnya tetap ditulis, tetapi tidak harus kamu mainkan. Claude harus menjadikannya tes saat membangun. Kalau satu kasus diubah, hanya kasus itu yang dimainkan lagi.
 
+## Dari rancangan ke aplikasi asli
+
+Rancangan bukan akhirnya. Setelah kamu setuju membangun, setiap kasus menjadi tes di aplikasi asli dengan nomor yang sama. Sebuah skrip lalu mencocokkan hasil tesnya dengan rancanganmu: mana yang lulus, mana yang baru sebagian, dan mana yang belum ada tesnya.
+
+Contoh toko kue sekarang punya [backend sungguhan](contoh/toko-kue/backend) dengan database PostgreSQL. Di salah satu tesnya, 100 pembeli membayar bersamaan untuk hari yang hanya punya 20 jatah. Yang ditagih tepat 20 orang.
+
+| Hasil toko kue | Lulus | Baru sebagian | Belum diuji |
+| --- | --- | --- | --- |
+| 69 kasus | 57 | 7 | 5 |
+| 5 kejadian | 5 | 0 | 0 |
+| 16 pengaman | 12 | 4 | 0 |
+
+[Hasil lengkapnya](contoh/toko-kue/rancangan/hasil-uji.md) bisa dibaca per kasus. Halaman tokonya belum ada, dan pembayaran serta emailnya masih latihan.
+
 ## Apa bedanya
 
 Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. Di play-first kamu melihat akibatnya kalau aturannya tidak ada, lalu melihat bedanya setelah aturannya dipakai. Jadi kamu tidak hanya punya rancangan, tetapi juga tahu kenapa isinya begitu.
@@ -193,7 +207,7 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 ## Batasannya
 
 - Permainan yang siap pakai bercerita tentang toko, baik yang punya stok maupun yang membuat barangnya setelah dipesan. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
-- Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan.
+- Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan. Skrip hasil uji membaca nama tesnya, jadi ia tidak tahu apakah isi tesnya bagus.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
 - Uji desain memakai toko contoh di satu layar. Gunanya menunjukkan di mana orang bingung, bukan mengukur kecepatan atau kesalahan aplikasi asli.
@@ -206,5 +220,7 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 node --test
 node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap
 ```
+
+Kalau mengubah backend toko kue, pasang PostgreSQL, lalu jalankan `npm ci` dan `npm run tes` di `contoh/toko-kue/backend`.
 
 Dibuat oleh Dhanis Al Ghifari bersama Claude Code. Lisensi [MIT](LICENSE).

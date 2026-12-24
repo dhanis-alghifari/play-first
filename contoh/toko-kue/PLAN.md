@@ -85,6 +85,8 @@ Pesanan bisa menjadi `Batal` hanya sebelum lunas, dan tidak pernah hidup lagi.
 
 Setiap langkah berhenti sebentar supaya hasilnya bisa dicoba.
 
+Bagian backend dari langkah 2 sampai 7 sudah ada di [backend/](backend/README.md), dengan pembayaran dan email latihan. Halamannya, langkah 1 dan 8, belum dibuat. Hasil tesnya ada di [rancangan/hasil-uji.md](rancangan/hasil-uji.md).
+
 1. **Rak toko dengan data karangan.** Hasilnya halaman yang bisa dibuka di HP, lengkap dengan tanggal yang penuh dan libur.
 2. **Akun dan hak akses.** Tes: tebak-password, password-bocor, pembeli-jadi-penjual.
 3. **Halaman penjual.** Atur barang dan atur jadwal.
