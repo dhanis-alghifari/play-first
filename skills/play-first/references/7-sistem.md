@@ -1,4 +1,4 @@
-# Tahap 6: Desain sistem
+# Tahap 7: Desain sistem
 
 Tujuan: toko tetap bisa dipakai saat ramai dan saat ada bagian yang mati.
 

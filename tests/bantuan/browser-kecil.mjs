@@ -76,6 +76,7 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
   for (const [, skrip] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(skrip, konteks);
 
   const terlihat = () => isi.semua();
+  let laci = 0;
   return {
     id: denganId,
     teks: () => isi.textContent,
@@ -85,7 +86,10 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
     // pilih: nomor kartu, atau "saran" untuk "Belum tahu, ikut saran saja".
     maju(pilih = 0) {
       const kartu = terlihat().filter((e) => e.punya('pilih') && !e.disabled);
+      // Menaruh potongan: dicoba satu per satu, karena yang salah boleh diulang.
+      const tempat = terlihat().filter((e) => e.punya('pilih-laci'));
       const target = terlihat().find((e) => e.punya('tekan'))
+        ?? tempat[laci++ % (tempat.length || 1)]
         ?? (kartu.length ? (pilih === 'saran' ? terlihat().find((e) => e.punya('sela')) : kartu[Math.min(pilih, kartu.length - 1)]) : denganId.lanjut);
       if (!target?.onclick || target.hidden || target.disabled) throw new Error(`Buntu di: ${isi.textContent.slice(0, 200)}`);
       target.onclick();

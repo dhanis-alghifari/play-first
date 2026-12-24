@@ -7,17 +7,17 @@ Semua ditulis di folder proyek pengguna. Tulis untuk dibaca pemiliknya, bukan un
 | `SPEC.md` | Cerita toko, FR, NFR, keputusan, cara mengecek, yang masih perlu diputuskan | 1, lalu setiap tahap |
 | `PLAN.md` | Gambaran besar, desain database, peta kebutuhan, urutan membangun | 4, 5 |
 | `schema.sql` | Bentuk database | 4 |
-| `rancangan/*.md` | Satu file per tahap lainnya | 2, 3, 5 sampai 11 |
+| `rancangan/*.md` | Satu file per tahap lainnya | 2, 3, 5 sampai 12 |
 | `rancangan/uji.md` | Tiga kasus uji untuk setiap FR dan NFR, dan catatan yang sudah dimainkan ([caranya](uji.md)) | sebelum membangun |
 | `rancangan/figma/` | Bahan untuk Figma dan hasil ekspornya, hanya kalau dipakai ([caranya](figma.md)) | 3 |
 | `rancangan/uji-orang.md` | Hasil uji desain dengan orang, atau "belum diuji" ([caranya](uji-orang.md)) | setelah 3 |
 | `BELAJAR.md` | Istilah yang sudah dipahami dan kata-kata pengguna sendiri | setiap tahap |
-| `CLAUDE.md` | Aturan untuk AI yang membangun | 8 |
+| `CLAUDE.md` | Aturan untuk AI yang membangun | 9 |
 
 Kalau file sudah ada, ubah bagian yang perlu saja. Jangan menulis ulang keputusan lama.
 
 ## Peta kebutuhan
-Ditulis di PLAN.md setelah tahap 5. Ini yang membuktikan tidak ada kebutuhan yang tertinggal.
+Ditulis di PLAN.md setelah tahap 5, lalu dicek lagi setelah tahap 6. Ini yang membuktikan tidak ada kebutuhan yang tertinggal.
 
 ```markdown
 ## Peta kebutuhan
@@ -43,7 +43,7 @@ Setiap kejadian yang dimainkan menjadi tes wajib aplikasi asli nanti, dijalankan
 
 Kata saya: "Stok harus dicek lagi pas bayar, soalnya bisa aja udah keduluan orang."
 ```
-- Judul bagian sama persis dengan nama tahap: `Kebutuhan`, `Tampilan`, `Design system`, `Database`, `Backend dan keamanan`, `Desain sistem`, `Tech stack`, `Struktur kode dan aturan AI`, `Infra`, `Kasir, gudang, dan tim`, `Asisten AI`.
+- Judul bagian sama persis dengan nama tahap: `Kebutuhan`, `Tampilan`, `Design system`, `Database`, `Backend dan keamanan`, `Frontend`, `Desain sistem`, `Tech stack`, `Struktur kode dan aturan AI`, `Infra`, `Kasir, gudang, dan tim`, `Asisten AI`.
 - `Kata saya:` berisi kalimat pengguna apa adanya. Jangan dikarang atau dirapikan. Kalau pengguna melewatinya, jangan tulis baris itu; pengecek hanya memberi catatan.
 - Paling banyak lima istilah per tahap.
 

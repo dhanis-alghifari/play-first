@@ -1,4 +1,4 @@
-# Tahap 7: Tech stack
+# Tahap 8: Tech stack
 
 Tujuan: memilih teknologi dengan alasan. Tahap ini setelah database dan sistem, karena kebutuhannya sudah jelas.
 
@@ -14,7 +14,7 @@ Pengguna melihat tiga paket melewati lima kejadian, lalu memilih. Kalau pengguna
 | Satu aplikasi | Next.js, TypeScript, PostgreSQL | Satu orang, ingin bebas dan belajar |
 | Dua bagian | React atau Vue, Fastify dengan TypeScript, PostgreSQL | Ada tim, atau backend dipakai aplikasi HP juga |
 
-Paket pertama adalah jawaban yang sah. Kalau itu yang paling cocok, katakan terus terang, dan tahap 8 dan 9 menjadi jauh lebih pendek.
+Paket pertama adalah jawaban yang sah. Kalau itu yang paling cocok, katakan terus terang, dan tahap 9 dan 10 menjadi jauh lebih pendek.
 
 ## Cek di web saat itu
 Versi stabil yang masih didukung, harga dan syarat layanan pembayaran, serta biaya server. Sebutkan tanggal dan tautannya. Jangan menulis versi atau harga dari ingatan.

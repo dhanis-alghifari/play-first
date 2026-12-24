@@ -39,7 +39,7 @@ function barisPertanyaan(p, T, jawaban, tercatat) {
   return ['ikut saran', `${T(pilihan.judul)}${p.warna ? ` (${pilihan.id})` : ''}.`];
 }
 
-// Mengembalikan [{ tahap, id, cara, kalimat }] untuk sembilan tahap inti.
+// Mengembalikan [{ tahap, id, cara, kalimat }] untuk sepuluh tahap inti.
 function semuaSaran(folder, toko, tercatat) {
   const T = penerjemah(toko);
   const hasil = [];
@@ -50,6 +50,7 @@ function semuaSaran(folder, toko, tercatat) {
     utama.kejadian?.forEach((k) => tambah(k.id, barisKejadian(k, T)));
     const jawaban = {};
     utama.pertanyaan?.forEach((p) => tambah(p.id, barisPertanyaan(p, T, jawaban, tercatat)));
+    utama.langkah?.filter((l) => l.id).forEach((l) => tambah(l.id, barisKejadian(l, T)));
     if (!tahap.lanjutan) continue;
     const isi = tahap.isiLanjutan ?? tahap.lanjutan;
     const dua = model(folder, toko, tahap, `${tahap.lanjutan}.js`, { isi, nama: NAMA_LANJUTAN[tahap.lanjutan] });

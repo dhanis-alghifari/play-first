@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Bagian kedua tahap database dan backend: merancang catatan, pintu, dan siapa boleh apa.
-     File ini tetap: jangan diedit per toko. Langkah dan pertanyaannya ada di rancang.js, di folder yang sama. -->
+<!-- Merancang bersama: bagian kedua tahap database dan backend, dan seluruh tahap frontend.
+     File ini tetap: jangan diedit per toko. Langkah dan pertanyaannya ada di rancang.js atau model.js, di folder yang sama. -->
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -100,8 +100,14 @@ th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--garis); vertica
 tr:last-child td { border-bottom: 0; }
 td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; padding: 1px 6px; border-radius: 4px; }
 .lembar .tombol { margin-top: 14px; }
+.layar { max-width: 360px; width: 100%; background: var(--kartu); border: 3px solid var(--tinta); border-radius: 22px; padding: 14px 18px 18px; display: grid; gap: 10px; align-content: start; }
+.layar h2 { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--garis); font-size: 16px; }
+.layar .pura { justify-self: stretch; text-align: center; border-radius: 10px; padding: 9px 14px; background: var(--latar); color: var(--redup); font-weight: 600; }
+.layar .kolom { border: 1px solid var(--garis); border-radius: 8px; padding: 5px 12px; min-height: 52px; }
+.layar .kolom small { display: block; color: var(--redup); font-size: 13px; }
+.layar mark { justify-self: start; background: var(--stabilo); color: var(--bahaya); font-weight: 700; padding: 2px 8px; border-radius: 4px; }
 .potongan { display: inline-block; margin-top: 22px; padding: 16px 20px; background: var(--kartu); border: 2px dashed var(--aksen); border-radius: 12px; font-size: 19px; font-weight: 700; }
-.laci { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; align-items: stretch; }
+.laci { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; align-items: stretch; }
 .laci > * { text-align: left; min-height: 96px; padding: 12px 14px; background: var(--kartu); border: 2px solid var(--garis); border-radius: 12px; display: flex; flex-direction: column; gap: 4px; justify-content: flex-start; }
 .laci button:hover { border-color: var(--aksen); }
 .laci strong { color: var(--aksen); font-size: 16px; }
@@ -165,12 +171,13 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
   <button class="tombol tekan" id="lanjut" type="button"></button>
 </div></footer>
 
-<!-- Database ada di play/, backend di play/backend/. Alamat yang tidak ada dilewati browser. -->
+<!-- Database ada di play/, yang lain di foldernya sendiri. Isi frontend ada di model.js. Alamat yang tidak ada dilewati browser. -->
 <script src="bahasa.js"></script>
 <script src="../bahasa.js"></script>
 <script src="kebutuhan/pilah.js"></script>
 <script src="../kebutuhan/pilah.js"></script>
 <script src="rancang.js"></script>
+<script src="model.js"></script>
 <script>
 (function () {
   'use strict';
@@ -199,7 +206,7 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
 
   if (!M || !M.toko || !Array.isArray(M.langkah)) {
     ambil('merek').textContent = T('Rancangan belum bisa dibuka');
-    ambil('petunjuk').textContent = T('Pastikan rancang.js ada di folder yang sama dengan halaman ini dan isinya lengkap, lalu muat ulang.');
+    ambil('petunjuk').textContent = T('Pastikan semua file di folder ini masih ada, lalu muat ulang.');
     ambil('kembali').hidden = ambil('lanjut').hidden = true;
     return;
   }
@@ -207,7 +214,7 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
   var database = M.papan === 'database';
   var FOLDER = location.pathname.replace(/[^/]*$/, '');
   var AKAR = database ? FOLDER : FOLDER.replace(/[^/]*\/$/, '');
-  var GAMBAR = { lihat: halamanLihat, taruh: halamanTaruh, hubung: halamanHubung, kejadian: halamanKejadian, izin: halamanIzin, status: halamanStatus, peta: halamanPeta, pintu: halamanPintu, arti: halamanArti };
+  var GAMBAR = { lihat: halamanLihat, taruh: halamanTaruh, hubung: halamanHubung, kejadian: halamanKejadian, izin: halamanIzin, status: halamanStatus, sambung: halamanSambung, peta: halamanPeta, pintu: halamanPintu, arti: halamanArti };
   var URUTAN = M.langkah.map(function (l) {
     return { kelompok: l.kelompok, id: l.id, langkah: l, gambar: function () { return GAMBAR[l.jenis](l); } };
   }).concat([{ kelompok: M.kelompok.length - 1, gambar: halamanSelesai }]);
@@ -290,7 +297,16 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
     return b;
   }
   function lanjutBiasa(kata) { petunjuk([kata || 'Sudah jelas?', ' Tekan ', tebal('Lanjut'), '.'], 'Lanjut', berikutnya); }
+  // Gambar layar HP. Tombol di dalamnya hanya gambar, supaya tidak tertukar dengan tombol yang harus ditekan.
+  function layarHp(t) {
+    return elemenDari('section', 'layar', [el('h2', '', t.judul)].concat(t.layar.map(function (x) {
+      if (x.tombol) return el('span', 'pura', x.tombol);
+      if (x.isian) return el('div', 'kolom', el('small', '', x.isian), x.nilai);
+      return x.bahaya ? el('mark', '', x.teks) : el('p', '', x);
+    })));
+  }
   function lembar(t) {
+    if (t.layar) return layarHp(t);
     return el('section', 'lembar', el('h2', '', t.judul), el('table', '',
       el('thead', '', elemenDari('tr', '', t.kolom.map(function (k) { return el('th', '', k); }))),
       elemenDari('tbody', '', t.baris.map(function (b) {
@@ -354,7 +370,7 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
     var salah = posisi.langkah && !benar;
     var kini = M.langkah.indexOf(l);
     var isiLaci = M.langkah.filter(function (x, i) { return x.jenis === 'taruh' && (i < kini || (benar && i === kini)); });
-    var isi = kepala(hitungan('Potongan', l), 'Potongan ini ditulis di catatan mana?', 'Bukunya dibongkar menjadi empat catatan. Setiap potongan cukup ditulis di satu tempat.').concat(el('p', 'potongan', l.potongan));
+    var isi = kepala(hitungan('Potongan', l), M.taruh.judul, M.taruh.cerita).concat(el('p', 'potongan', l.potongan));
     if (benar) isi.push(kabarBesar('sukses', 'Betul, ' + l.ke, l.sebab));
     if (salah) isi.push(kabarBesar('bahaya', 'Belum pas di ' + posisi.langkah, l.petunjuk));
     isi.push(elemenDari('div', 'laci', M.tempat.map(function (nama) {
@@ -363,7 +379,7 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
       isiLaci.filter(function (x) { return x.ke === nama; }).forEach(function (x) { kotak.append(el('span', x === l ? 'baru' : '', x.potongan)); });
       return kotak;
     })));
-    if (benar) lanjutBiasa(); else petunjuk(['Tekan salah satu catatan. Kalau salah, coba lagi saja.'], null);
+    if (benar) lanjutBiasa(); else petunjuk([M.taruh.ajakan], null);
     return isi;
   }
   function halamanHubung(l) {
@@ -489,6 +505,19 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
     lanjutBiasa();
     return isi.concat(baris.length ? buku([{ judul: 'Pintu backend', kolom: ['Pintu', 'Siapa yang boleh', 'Yang disentuh'], baris: baris }]) : el('p', 'cerita', 'Mainkan tahap kebutuhan dulu supaya daftarnya terisi.'));
   }
+  // Kebutuhan yang memakai halaman yang sama dikumpulkan di satu tabel.
+  function halamanSambung() {
+    var halaman = [];
+    kebutuhanWajib().forEach(function (k) {
+      var baris = M.perlu[k.id] || [[k.judul, 'Belum ditentukan', 'Claude akan menambahkannya']];
+      if (!baris.length) return;
+      var ada = halaman.find(function (h) { return h.judul === k.halaman; });
+      if (!ada) halaman.push(ada = { judul: k.halaman, kolom: ['Pintu', 'Arah', 'Setelah berhasil'], baris: [] });
+      ada.baris = ada.baris.concat(baris);
+    });
+    lanjutBiasa();
+    return kepala('Sambungan', M.peta_judul[0], M.peta_judul[1]).concat(halaman.length ? buku(halaman) : el('p', 'cerita', 'Mainkan tahap kebutuhan dulu supaya daftarnya terisi.'));
+  }
   function halamanArti() {
     petunjuk(['Sudah paham? Tekan ', tebal('Lihat ringkasan'), '.'], 'Lihat ringkasan', berikutnya);
     return kepala('Pahami', 'Sekarang istilahnya', 'Anda sudah memakai semuanya tadi. Ini hanya namanya.').concat(elemenDari('dl', 'pahami', M.arti.map(function (x) {
@@ -498,13 +527,15 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
 
   // ---------- Ringkasan ----------
   function catatan() {
-    var satu = bacaTeks('play-first:' + FOLDER + 'index.html:salinan');
+    var satu = M.satuBagian ? '' : bacaTeks('play-first:' + FOLDER + 'index.html:salinan');
     var baris = [T('Rancangan saya untuk ' + M.toko.nama + ', tahap ' + M.tahap + ':')].concat(M.langkah.filter(function (l) { return l.id; }).map(function (l) {
       var kep = keputusan[l.id];
       var p = pilihanDari(l);
       return '- ' + l.id + ': ' + T(kep.cara) + '. ' + (p ? T(p.judul) + '.' : T(l.aturan));
     }));
     if (database) baris.push('', T('Catatan di peta: ') + catatanToko(kebutuhanWajib()).map(function (c) { return T(c.nama); }).join(', ') + '.');
+    var kata = (lain.cerita || '').trim().replace(/\s+/g, ' ');
+    if (kata) baris.push('', T('Kata saya sendiri: ') + kata);
     return (satu ? satu + '\n\n' : '') + baris.join('\n');
   }
   function salinTeks(kotak) {
@@ -529,9 +560,18 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
     kotak.rows = 16;
     kotak.value = catatan();
     kotak.setAttribute('aria-label', T('Keputusan saya'));
-    petunjuk(['Tekan ', tebal('Salin keputusan saya'), ', lalu tempel ke chat.'], 'Salin keputusan saya', function () { salinTeks(kotak); });
+    var cerita = null;
+    if (M.ceritakan) {
+      cerita = el('textarea');
+      cerita.rows = 3;
+      cerita.value = lain.cerita || '';
+      cerita.setAttribute('aria-label', T(M.ceritakan));
+      cerita.oninput = function () { lain.cerita = cerita.value; simpan(); kotak.value = catatan(); };
+    }
+    petunjuk([cerita ? 'Isi dulu dengan kata Anda sendiri, lalu tekan ' : 'Tekan ', tebal('Salin keputusan saya'), cerita ? ' dan tempel ke chat.' : ', lalu tempel ke chat.'], 'Salin keputusan saya', function () { salinTeks(kotak); });
     return [elemenDari('div', 'sempit', kepala('Selesai', M.akhir[0], M.akhir[1]).concat([
-      bacaTeks('play-first:' + FOLDER + 'index.html:salinan') ? null : kabarBesar('bahaya', 'Bagian 1 belum ikut', 'Mainkan bagian 1 dulu sampai selesai, atau salin keputusannya dari halaman itu.'),
+      M.satuBagian || bacaTeks('play-first:' + FOLDER + 'index.html:salinan') ? null : kabarBesar('bahaya', 'Bagian 1 belum ikut', 'Mainkan bagian 1 dulu sampai selesai, atau salin keputusannya dari halaman itu.'),
+      cerita && el('p', 'keterangan', M.ceritakan), cerita && el('p', 'cerita', 'Tidak ada jawaban yang salah. Kalau masih bingung, tulis bagian mana yang bingung.'), cerita,
       el('p', 'keterangan', 'Yang akan disalin'), kotak]))];
   }
 
@@ -549,7 +589,7 @@ td mark { background: var(--stabilo); color: var(--bahaya); font-weight: 700; pa
       ambil('isi').replaceChildren.apply(ambil('isi'), URUTAN[posisi.hal].gambar().filter(Boolean));
     } catch (e) {
       ambil('isi').replaceChildren(el('h1', '', 'Bagian ini belum bisa ditampilkan'),
-        el('p', 'cerita', 'Ada yang kurang di rancang.js. Kirim pesan ini ke chat: ' + e.message));
+        el('p', 'cerita', 'Ada yang kurang di isi permainannya. Kirim pesan ini ke chat: ' + e.message));
       petunjuk(['Tekan ', tebal('Kembali'), ' untuk mundur satu langkah.'], null);
     }
     jejak();

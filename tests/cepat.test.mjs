@@ -91,7 +91,7 @@ test('saran sama dengan yang dipilih tombol "Belum tahu, ikut saran saja" di set
   const folder = proyekBaru(t);
   const baris = new Set(siapkan(folder, 'saran').split('\n'));
   siapkan(folder, 'semua');
-  for (const tahap of ['kebutuhan', 'tampilan', 'design-system', '', 'backend', 'sistem', 'tech-stack', 'kode', 'infra']) {
+  for (const tahap of ['kebutuhan', 'tampilan', 'design-system', '', 'backend', 'frontend', 'sistem', 'tech-stack', 'kode', 'infra']) {
     const halaman = bukaHalaman(join(folder, 'play', tahap), simpananBaru());
     const salinan = mainSampaiSelesai(halaman, 'saran');
     for (const b of salinan.split('\n').filter((x) => x.startsWith('- '))) {

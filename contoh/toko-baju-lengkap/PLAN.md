@@ -11,7 +11,7 @@ Toko terdiri dari empat bagian utama:
 - **Database:** buku catatan toko. Saran: PostgreSQL.
 - **Layanan pembayaran:** pihak luar yang menarik dan mengembalikan uang.
 
-Rincian tiap bagian ada di folder rancangan: [tampilan](rancangan/tampilan.md), [design system](rancangan/design-system.md), [backend](rancangan/backend.md), [keamanan](rancangan/keamanan.md), [sistem](rancangan/sistem.md), [tech stack](rancangan/tech-stack.md), [struktur kode](rancangan/struktur-kode.md), [infra](rancangan/infra.md), [kios dan tim](rancangan/operasional.md), [asisten AI](rancangan/asisten-ai.md), dan [uji kebutuhan](rancangan/uji.md).
+Rincian tiap bagian ada di folder rancangan: [tampilan](rancangan/tampilan.md), [design system](rancangan/design-system.md), [backend](rancangan/backend.md), [keamanan](rancangan/keamanan.md), [frontend](rancangan/frontend.md), [sistem](rancangan/sistem.md), [tech stack](rancangan/tech-stack.md), [struktur kode](rancangan/struktur-kode.md), [infra](rancangan/infra.md), [kios dan tim](rancangan/operasional.md), [asisten AI](rancangan/asisten-ai.md), dan [uji kebutuhan](rancangan/uji.md).
 
 Tampilan tidak pernah mengubah database langsung. Semua permintaan melewati backend.
 
@@ -166,7 +166,7 @@ Setiap langkah berhenti sebentar supaya hasilnya bisa dicoba.
 1. **Rak Toko dengan data karangan.** Hasilnya halaman yang bisa dibuka di HP. Design system dan database dipasang di sini.
 2. **Akun dan hak akses.** Tes: tebak-password, password-bocor, pembeli-jadi-penjual.
 3. **Halaman penjual.** Tambah produk, ubah harga, isi stok, dan pengaturan ongkir.
-4. **Pesanan.** Tes: pesanan-orang-lain, harga-berubah, produk-dihapus, harga-dari-browser.
+4. **Pesanan.** Tes: pesanan-orang-lain, harga-berubah, produk-dihapus, harga-dari-browser, layar-isian, layar-kedaluwarsa, layar-jujur.
 5. **Pembayaran dalam mode latihan**, tanpa uang sungguhan. Tes: stok-terakhir, bayar-dua-kali, bayar-setelah-batal, kabar-bayar-palsu.
 6. **Pekerjaan belakang.** Email, daftar tunggu, pengembalian uang, dan pengecekan status. Tes: email-lambat, pembayaran-mati, kabar-tidak-sampai.
 7. **Tukar barang dan lupa password.**

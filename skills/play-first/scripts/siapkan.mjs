@@ -60,7 +60,7 @@ function siapkanTahap(folder, toko, tahap, hanya) {
     if (asing.length) throw new Salah(`ID tidak dikenal: ${asing.join(', ')}. Yang ada: ${ada.join(', ')}`);
   }
   writeFileSync(model, buatModel(toko, tahap, { hanya }));
-  return `${folderTahap(tahap.id)}/index.html siap dimainkan (${daftarId(bacaModel(model)).length} ${tahap.mesin === 'index.html' ? 'kejadian' : 'pilihan'})`;
+  return `${folderTahap(tahap.id)}/index.html siap dimainkan (${daftarId(bacaModel(model)).length} ${tahap.mesin === 'pilihan.html' ? 'pilihan' : 'kejadian'})`;
 }
 
 function siapkanCepat(folder, toko) {

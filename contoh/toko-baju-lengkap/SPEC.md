@@ -157,6 +157,14 @@ Memilah kebutuhan:
 - berhasil-semua: aturan wajib. Langkah yang saling bergantung berhasil semuanya atau batal semuanya.
 - pesan-ulang: aturan wajib. Permintaan yang sama membawa tanda yang sama, dan hanya dikerjakan sekali.
 
+**Frontend**
+- layar-keranjang: ikut saran. Di HP Ani, lalu digabung saat masuk akun.
+- layar-isian: aturan wajib. Tulisan pembeli tidak hilang karena error, tombol Kembali, atau halaman dimuat ulang. Password tidak pernah ikut disimpan.
+- layar-kedaluwarsa: ikut saran. Harga lama dan baru, lalu tombol setuju.
+- layar-tautan: ikut saran. Setiap halaman, dan juga hasil pencarian.
+- layar-sesi: ikut saran. Di halaman masuk, lalu kembali ke tempat tadi.
+- layar-jujur: aturan wajib. Untuk uang, stok, dan pesanan, layar baru bilang berhasil setelah backend menjawab berhasil.
+
 **Desain sistem**
 - pembeli-serentak: ikut saran. Simpan salinan daftar barang selama 1 menit.
 - email-lambat: ikut saran. Coba lagi beberapa kali, lalu kabari penjual.
@@ -224,6 +232,9 @@ Ada dua pemeriksaan.
 | izin-lihat-pesanan | Pesanan 101 dibuka sebagai tamu, pemilik, pembeli lain, dan penjual | Hanya pemilik dan penjual yang bisa |
 | berhasil-semua | Server dimatikan di antara menandai lunas dan mengurangi stok | Dua-duanya batal, tidak ada pesanan lunas dengan stok yang belum berkurang |
 | pesan-ulang | Permintaan membuat pesanan dikirim dua kali dengan tanda yang sama | Tepat satu pesanan |
+| layar-isian | Internet diputus saat alamat dikirim, lalu halaman dimuat ulang | Alamatnya masih ada; password tidak ikut tersimpan |
+| layar-kedaluwarsa | Harga dinaikkan saat keranjang terbuka, lalu tombol Pesan ditekan | Harga lama dan baru terlihat; pesanan belum dibuat sebelum disetujui |
+| layar-jujur | Pesanan dibatalkan dari layar saat backend menolak | Layar tidak pernah menulis "Batal"; alasannya terlihat |
 | email-lambat | Layanan email dimatikan saat pesanan lunas | Pembeli tetap melihat "Lunas", email dikirim ulang nanti |
 | pembayaran-mati | Layanan pembayaran tidak menjawab | Pesanan tersimpan, pembeli diberi tahu, status ditanyakan dulu sebelum diulang |
 | kabar-tidak-sampai | Uang masuk tanpa kabar | Paling lambat 10 menit kemudian pesanan menjadi lunas |

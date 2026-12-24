@@ -1,6 +1,6 @@
 ---
 name: play-first
-description: Memandu pemula merancang toko online selangkah demi selangkah dengan memainkannya dulu, dari kebutuhan, tampilan, design system, database, backend dan keamanan, desain sistem, tech stack, struktur kode, sampai infra. Tersedia juga tahap tambahan untuk kasir, gudang, dan tim, serta untuk asisten AI.
+description: Memandu pemula merancang toko online selangkah demi selangkah dengan memainkannya dulu, dari kebutuhan, tampilan, design system, database, backend dan keamanan, frontend, desain sistem, tech stack, struktur kode, sampai infra. Tersedia juga tahap tambahan untuk kasir, gudang, dan tim, serta untuk asisten AI.
 argument-hint: "[cerita toko, nama tahap, atau cek]"
 disable-model-invocation: true
 ---
@@ -46,7 +46,7 @@ Tanyakan sekali di awal, dengan untung dan kekurangannya:
 | | Cepat jadi (sarankan ini) | Belajar pelan-pelan |
 |---|---|---|
 | Untuk siapa | Yang ingin segera punya aplikasi | Yang ingin paham semua sisinya |
-| Yang dimainkan | Lima kejadian paling berisiko, di satu halaman | Sembilan tahap dan semua kasus uji, boleh dicicil |
+| Yang dimainkan | Lima kejadian paling berisiko, di satu halaman | Sepuluh tahap dan semua kasus uji, boleh dicicil |
 | Salin ke chat | Sekali | Setiap selesai satu tahap |
 | Keputusan lain | Kamu isi dengan saran, ditandai `ikut saran` | Dipilih sendiri |
 | Kekurangannya | Alasan di balik saran belum dilihat | Jauh lebih panjang |
@@ -58,7 +58,7 @@ Tanyakan sekali di awal, dengan untung dan kekurangannya:
 
 Dua tahap tambahan ditawarkan hanya kalau ceritanya menyebut kasir, gudang, karyawan, atau AI yang bekerja untuk toko.
 
-## Sembilan tahap
+## Sepuluh tahap
 Baca panduan tahapnya tepat sebelum memulai tahap itu, jangan semuanya sekaligus. Folder skill ini adalah `${CLAUDE_SKILL_DIR}`. Di dalam panduan, folder itu ditulis `<folder skill>`.
 
 | Tahap | Yang dimainkan | Panduan |
@@ -68,12 +68,15 @@ Baca panduan tahapnya tepat sebelum memulai tahap itu, jangan semuanya sekaligus
 | 3 `design-system` | Ganti satu warna, lalu melengkapi keadaan komponen. Figma hanya kalau mau | [3-design-system.md](references/3-design-system.md) |
 | 4 `database` | Rebutan stok dan bayar dua kali, lalu membongkar nota menjadi catatan dan petanya | [4-database.md](references/4-database.md) |
 | 5 `backend` | Menjadi orang iseng di toko sendiri, lalu menentukan siapa boleh apa | [5-backend.md](references/5-backend.md) dan [keamanan.md](references/keamanan.md) |
-| 6 `sistem` | Hari promo dan layanan yang mati | [6-sistem.md](references/6-sistem.md) |
-| 7 `tech-stack` | Tiga paket melewati satu tahun yang sama | [7-tech-stack.md](references/7-tech-stack.md) |
-| 8 `kode` | Mengubah ongkir dan mengawasi AI | [8-kode.md](references/8-kode.md) |
-| 9 `infra` | Hari peluncuran yang tidak beruntung | [9-infra.md](references/9-infra.md) |
+| 6 `frontend` | Keranjang yang hilang dan layar yang bilang berhasil terlalu cepat, lalu menyambungkan halaman ke backend | [6-frontend.md](references/6-frontend.md) |
+| 7 `sistem` | Hari promo dan layanan yang mati | [7-sistem.md](references/7-sistem.md) |
+| 8 `tech-stack` | Tiga paket melewati satu tahun yang sama | [8-tech-stack.md](references/8-tech-stack.md) |
+| 9 `kode` | Mengubah ongkir dan mengawasi AI | [9-kode.md](references/9-kode.md) |
+| 10 `infra` | Hari peluncuran yang tidak beruntung | [10-infra.md](references/10-infra.md) |
 
 Kebutuhan sengaja sebelum tampilan: halaman yang didesain berasal dari kebutuhan yang sudah dipilah dan punya ukuran.
+
+Frontend sengaja setelah backend: halaman baru bisa disambungkan kalau pintunya sudah ada.
 
 Tech stack sengaja setelah database dan sistem: pilih alat setelah tahu kebutuhannya.
 
@@ -81,8 +84,8 @@ Tahap tambahan, setelah tahap 5:
 
 | Tahap | Yang dimainkan | Panduan |
 |---|---|---|
-| 10 `operasional` | Satu hari kerja di kios: satu akun bertiga, stok diketik ulang, internet mati | [10-operasional.md](references/10-operasional.md) |
-| 11 `asisten` | AI yang menjawab chat dan bekerja terjadwal: menebak, dibujuk, memegang uang, gagal diam-diam | [11-asisten.md](references/11-asisten.md) |
+| 11 `operasional` | Satu hari kerja di kios: satu akun bertiga, stok diketik ulang, internet mati | [11-operasional.md](references/11-operasional.md) |
+| 12 `asisten` | AI yang menjawab chat dan bekerja terjadwal: menebak, dibujuk, memegang uang, gagal diam-diam | [12-asisten.md](references/12-asisten.md) |
 
 ## Uji semua kebutuhan
 Setelah tahap yang dipilih pengguna selesai, dan sebelum membangun: setiap FR dan NFR diberi tiga kasus, yaitu positif, negatif, dan batas (edge case), lalu semuanya dimainkan. Ikuti [uji.md](references/uji.md). Rancangan tanpa ini belum DITERIMA. Di jalur cepat kasusnya tetap ditulis, tetapi tidak harus dimainkan.

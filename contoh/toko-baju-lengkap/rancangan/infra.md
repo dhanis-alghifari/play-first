@@ -49,7 +49,7 @@ Dicek 24 Desember 2026, belum termasuk pajak.
 |---|---|---|
 | Database terkelola | mulai $25 per bulan, termasuk cadangan harian yang disimpan 7 hari | [Harga Supabase](https://supabase.com/pricing) |
 | Pembayaran QRIS | 0,7% per transaksi untuk usaha biasa | [Dokumen Midtrans](https://docs.midtrans.com/docs/what-is-the-applicable-transaction-fee-for-qris-1) |
-| Server aplikasi, email, domain | belum dihitung, bandingkan setelah tahap 8 selesai | |
+| Server aplikasi, email, domain | belum dihitung, bandingkan setelah tahap 9 selesai | |
 
 ## Daftar sebelum buka
 

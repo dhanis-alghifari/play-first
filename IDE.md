@@ -42,10 +42,10 @@ Contoh utama: toko online baju. Semua contoh harus tentang toko online.
 Untuk kasus yang ditolak, tes harus memeriksa alasan penolakannya, bukan hanya statusnya. Jadi kalau pengeceknya belum ada, kelima tes harus gagal.
 Lokasi tes: tests/check-play.test.mjs. Lokasi pengecek nanti: skills/play-first/scripts/check-play.mjs.
 
-## Versi 2: sembilan tahap
+## Versi 2: semua sisi
 Versi pertama hanya memainkan database dan backend. Versi 2 memakai prinsip yang sama untuk semua sisi, supaya pengguna tidak hanya mendapat rancangan, tetapi juga mengerti pelan-pelan.
 
-1. Urutannya: kebutuhan, tampilan, design system, database, backend dan keamanan, desain sistem, tech stack, struktur kode dan aturan AI, infra. Tech stack ada setelah database dan sistem, karena alat dipilih setelah kebutuhannya jelas.
+1. Urutannya: kebutuhan, tampilan, design system, database, backend dan keamanan, frontend, desain sistem, tech stack, struktur kode dan aturan AI, infra. Tech stack ada setelah database dan sistem, karena alat dipilih setelah kebutuhannya jelas.
 2. Setiap tahap punya permainan siap pakai di assets/kejadian. AI hanya menulis play/toko.json, lalu siapkan.mjs yang menyusun halamannya. Hasilnya lebih pasti daripada meminta AI menulis permainan dari nol.
 3. Dua mesin tetap: index.html untuk kejadian, pilihan.html untuk membandingkan tampilan, gaya, dan tech stack. peta.html menghubungkan semuanya.
 4. Di akhir setiap tahap, pengguna menceritakan balik dengan satu kalimat. Tidak dinilai, dan boleh dilewati.
@@ -58,5 +58,6 @@ Versi pertama hanya memainkan database dan backend. Versi 2 memakai prinsip yang
 11. Tampilan dan design system punya bagian 2 di desain.html. Halamannya berasal dari kartu kebutuhan yang wajib, bukan dari contoh umum, dan setiap komponen dilihat juga saat memuat, habis, salah, atau kosong.
 12. Figma tidak wajib. tokens.json tetap sumber utamanya, figma.mjs hanya mengirim dan membandingkan, dan pengguna yang memutuskan perubahan mana yang dibawa pulang.
 13. Desain diuji orang yang belum pernah melihatnya, di play/orang. Targetnya dari nfr-mudah. Yang dibantu tidak dihitung berhasil, desain yang berubah memulai putaran baru, dan yang belum diuji ditulis belum diuji.
-14. Pengguna memilih satu dari dua jalur. "Cepat jadi" memainkan lima kejadian paling berisiko di play/cepat dan menyalin sekali; keputusan lain diisi saran.mjs dan ditandai ikut saran. "Belajar pelan-pelan" adalah sembilan tahap. Aturan wajib, pengaman, dan kasus uji sama di keduanya. Keputusan dari jalur cepat dititipkan ke halaman tahapnya, supaya pindah jalur tidak mengulang.
+14. Pengguna memilih satu dari dua jalur. "Cepat jadi" memainkan lima kejadian paling berisiko di play/cepat dan menyalin sekali; keputusan lain diisi saran.mjs dan ditandai ikut saran. "Belajar pelan-pelan" adalah semua tahap inti. Aturan wajib, pengaman, dan kasus uji sama di keduanya. Keputusan dari jalur cepat dititipkan ke halaman tahapnya, supaya pindah jalur tidak mengulang.
 15. Database dan backend punya bagian 2 di rancang.html. Pengguna ikut merancang: membongkar nota menjadi catatan, menghubungkannya, lalu menentukan siapa boleh membuka pintu yang mana. Peta catatan dan daftar pintunya berasal dari kartu kebutuhan yang wajib.
+16. Frontend adalah tahap sendiri setelah backend, karena halaman baru bisa disambungkan kalau pintunya sudah ada. Isinya perilaku layar, bukan warna: di mana data disimpan, apa yang terlihat saat ada gangguan, dan halaman mana memakai pintu mana.

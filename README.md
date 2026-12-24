@@ -9,7 +9,7 @@ A Claude Code skill that helps beginners design an app before they write code.
 [Try the demo](#try-it-in-one-minute) · [Install](#install) · [Use](#use) · [Template](templates/app-story.md) · [Bahasa Indonesia](README.id.md)
 
 ![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-27408b)
-![11 stages](https://img.shields.io/badge/stages-11-1c6b3f)
+![12 stages](https://img.shields.io/badge/stages-12-1c6b3f)
 ![MIT license](https://img.shields.io/badge/license-MIT-8a5a00)
 
 ![Two people buy the last shirt. First there is no rule and the stock becomes minus one. Then there is a rule and one person gets the shirt.](docs/en/demo.gif)
@@ -99,7 +99,7 @@ First, Claude asks you which path you want.
 | | Quick start | Learn step by step |
 | --- | --- | --- |
 | For | People who want an app soon | People who want to understand all the parts |
-| What you play | The five incidents with the most risk, on one page | Nine stages and all the test cases |
+| What you play | The five incidents with the most risk, on one page | Ten stages and all the test cases |
 | Copy to the chat | One time | After each stage |
 | Other decisions | Claude completes them and marks them "recommendation used" | You make them |
 | Disadvantage | You do not see the reasons for the recommendations | It is much longer |
@@ -152,17 +152,18 @@ Start with the requirements. Claude suggests which cards you need now, but you c
 | 3. Design system | One color change, then the states of each component | Colors, type, and components |
 | 4. Database | Last item and double payment, then a receipt that you take apart | What to record, how records connect, and how to keep them correct |
 | 5. Backend and security | A person who tries to break your shop, then who can do what | Access, passwords, and false payment messages |
-| 6. System design | A busy sale day | How to keep the app stable |
-| 7. Tech stack | Three options during the same year | How to select technology |
-| 8. Code and AI rules | One change to the delivery fee | Folder structure and safe work with AI |
-| 9. Infrastructure | A bad launch day | Releases, backups, and monitoring |
+| 6. Frontend | A cart that disappears, then you connect the pages to the backend | What the screen remembers, and how the screen tells the truth |
+| 7. System design | A busy sale day | How to keep the app stable |
+| 8. Tech stack | Three options during the same year | How to select technology |
+| 9. Code and AI rules | One change to the delivery fee | Folder structure and safe work with AI |
+| 10. Infrastructure | A bad launch day | Releases, backups, and monitoring |
 
 Use these two stages only if you need them:
 
 | Stage | What you play | What you learn |
 | --- | --- | --- |
-| 10. Operations | Three people use one account | Staff roles, stock records, and proof of work |
-| 11. AI assistant | A customer asks the AI for a large discount | What the AI can do, and what a person must approve |
+| 11. Operations | Three people use one account | Staff roles, stock records, and proof of work |
+| 12. AI assistant | A customer asks the AI for a large discount | What the AI can do, and what a person must approve |
 
 ## Design the database and the backend
 
@@ -173,6 +174,14 @@ You do not need to know SQL. You start with one receipt. You put each piece of t
 For the backend, you decide who can open each door. Then everyone tries the door. If the door is too open, you see the result immediately.
 
 ![A door that is too open. A different customer can open the order of Ani](docs/en/izin.png)
+
+## Connect the frontend
+
+The frontend is the part that people see and click. First, you decide where to keep each thing: on the screen, on the customer's phone, or in the backend. Then you play six incidents. For example, the screen says "Cancelled", but the backend refused.
+
+![The screen says cancelled, but the backend says paid](docs/en/frontend.png)
+
+At the end, you see each page and the backend doors that it uses. The checker rejects a page that uses a door that does not exist.
 
 ## The design stages
 

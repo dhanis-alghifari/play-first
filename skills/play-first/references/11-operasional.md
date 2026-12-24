@@ -1,4 +1,4 @@
-# Tahap 10 (tambahan): Kasir, gudang, dan tim
+# Tahap 11 (tambahan): Kasir, gudang, dan tim
 
 Tujuan: aplikasi kerja yang catatannya bisa dipercaya, walaupun dipakai banyak orang yang sedang sibuk.
 

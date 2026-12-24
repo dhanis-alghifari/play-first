@@ -34,9 +34,12 @@ Layar hanya meminta. Backend yang memutuskan. Pintu yang tidak ada di daftar ini
 | `POST /kios/penjualan` | Kasir, kepala kios | Nomor dari tablet belum pernah diterima, harga dari database, tanpa internet hanya tunai | Penjualan yang sudah ada ditampilkan lagi |
 | `POST /kios/penjualan/{id}/batal` | Kasir, dengan PIN kepala kios | Alasan terisi, yang menyetujui bukan yang meminta, belum pernah batal | Penjualan tetap tercatat terjual |
 | `POST /kios/stok` | Kasir, kepala kios | Jenis perubahan, foto, dan alasan; jumlah lebih dari 10 kali biasanya perlu dipastikan | Stok tidak berubah |
+| `GET /kurir/pesanan` | Kurir yang ditugaskan | Hanya antarannya sendiri yang belum sampai: nama, alamat, dan telepon | Daftar kosong |
 | `POST /kurir/pesanan/{id}/sampai` | Kurir yang ditugaskan | Foto dan lokasi ada, pesanannya sudah dikirim | Status tetap "Dikirim" |
+| `GET /chat` | Pembeli yang sudah masuk | Hanya percakapan miliknya | Daftar kosong |
 | `POST /chat` | Pembeli yang sudah masuk | 20 pesan per jam; asisten hanya menerima data milik akun itu | "Penjual akan membalas", asisten tidak dipanggil |
 | `POST /asisten/usulan` | Asisten, atas nama pembeli yang sedang chat, dan tugas pagi | Pesanannya milik pembeli itu, jenis usulannya ada di daftar, kuncinya belum pernah dipakai | Usulan tidak dibuat |
+| `GET /penjual/usulan` | Penjual | 50 per halaman, yang menunggu lebih dulu | Daftar kosong |
 | `POST /penjual/usulan/{id}/putuskan` | Penjual | Belum diputuskan, isi usulan belum berubah sejak dilihat | Keputusan lama tetap |
 | `POST /penjual/chat/{id}/pegang` | Penjual | Percakapannya ada; asisten diam sampai diserahkan lagi | Pemegang lama tetap |
 | `GET /penjual/laporan` | Penjual | Satu tanggal per permintaan | "Laporan belum ada", disertai status tugasnya |

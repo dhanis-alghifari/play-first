@@ -1,4 +1,4 @@
-# Tahap 9: Infra
+# Tahap 10: Infra
 
 Tujuan: toko online dengan aman, bisa kembali kalau salah, dan tidak hilang kalau servernya rusak.
 

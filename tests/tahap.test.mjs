@@ -37,9 +37,9 @@ function proyek(t, toko) {
 function bacaModel(folder, id) {
   const konteks = vm.createContext({});
   vm.runInContext(readFileSync(join(folder, folderTahap(id), 'model.js'), 'utf8'), konteks);
-  return konteks.PlayModel ?? konteks.PlayPilihan;
+  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayRancang;
 }
-const daftarId = (model) => Array.from(model.kejadian ?? model.pertanyaan, (x) => x.id);
+const daftarId = (model) => Array.from(model.kejadian ?? model.pertanyaan ?? model.langkah.filter((l) => l.id), (x) => x.id);
 
 let kue;
 before(() => {

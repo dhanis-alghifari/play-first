@@ -33,6 +33,13 @@ Kata saya: "Stok harus dicek lagi pas bayar, soalnya bisa aja udah keduluan oran
 
 Kata saya: "Browser itu di tangan pembeli, jadi harga dari sana nggak boleh dipercaya."
 
+## Frontend
+- **State**: hal yang sedang diingat layar, misalnya tulisan di kolom alamat.
+- **Penyimpanan browser (local storage)**: ingatan di HP pembeli. Cukup untuk keranjang, bukan untuk harga.
+- **Rute (route)**: alamat untuk setiap halaman.
+
+Kata saya: "Layar itu cuma nanya sama nunjukin jawaban. Yang mutusin tetap backend."
+
 ## Desain sistem
 - **Tugas belakang**: pekerjaan yang boleh menyusul, misalnya mengirim nota.
 - **Batas menunggu (timeout)**: kapan toko berhenti menunggu layanan lain.

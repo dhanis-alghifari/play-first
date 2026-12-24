@@ -4,7 +4,7 @@
 
 **Mainkan dulu aplikasinya, baru dibangun.**
 
-Skill Claude Code untuk pemula yang mau merancang toko online. Sebelum ada kode, kamu memainkan kejadian yang bisa merusak tokomu, melihat akibatnya, lalu memilih aturannya sendiri. Dari kebutuhan sampai infra, sembilan tahap, semuanya bisa dimainkan. Ada juga dua tahap tambahan: kasir dan tim, serta asisten AI.
+Skill Claude Code untuk pemula yang mau merancang toko online. Sebelum ada kode, kamu memainkan kejadian yang bisa merusak tokomu, melihat akibatnya, lalu memilih aturannya sendiri. Dari kebutuhan sampai infra, sepuluh tahap, semuanya bisa dimainkan. Ada juga dua tahap tambahan: kasir dan tim, serta asisten AI.
 
 ![Dua orang membeli baju terakhir. Tanpa aturan stoknya jadi minus satu, dengan aturan hanya satu orang yang mendapat bajunya](docs/id/demo.gif)
 
@@ -31,7 +31,7 @@ Di awal, Claude bertanya kamu mau yang mana.
 | | Cepat jadi | Belajar pelan-pelan |
 | --- | --- | --- |
 | Untuk siapa | Kamu ingin segera punya aplikasi | Kamu ingin paham semua sisinya |
-| Yang dimainkan | Lima kejadian paling berisiko, di satu halaman | Sembilan tahap dan semua kasus uji |
+| Yang dimainkan | Lima kejadian paling berisiko, di satu halaman | Sepuluh tahap dan semua kasus uji |
 | Salin ke chat | Sekali | Setiap selesai satu tahap |
 | Keputusan lain | Diisi Claude, ditandai "ikut saran" | Kamu pilih sendiri |
 | Kekurangannya | Kamu belum melihat alasan di balik sarannya | Jauh lebih panjang |
@@ -40,7 +40,7 @@ Belum yakin? Mulai dari **Cepat jadi**. Kamu bisa pindah kapan saja, dan yang su
 
 ![Lima kejadian dalam satu halaman di jalur Cepat jadi](docs/id/cepat.png)
 
-## Sembilan tahap
+## Sepuluh tahap
 
 Mulainya dari kebutuhan. Claude menyarankan kartu mana yang perlu sekarang, tetapi kamu juga bisa memilahnya sendiri. Setelah itu kamu merasakan kenapa "cepat" dan "aman" harus punya ukuran. Desainnya hanya memakai kebutuhan yang sudah kamu setujui.
 
@@ -51,17 +51,18 @@ Mulainya dari kebutuhan. Claude menyarankan kartu mana yang perlu sekarang, teta
 | 3. Design system | Ganti satu warna, lalu melengkapi keadaan tombol, kolom, dan kartu | Warna, huruf, dan komponen, lalu Figma kalau mau |
 | 4. Database | Rebutan stok dan bayar dua kali, lalu membongkar nota menjadi catatan | Apa yang dicatat, bagaimana saling terhubung, dan bagaimana tetap benar |
 | 5. Backend dan keamanan | Menjadi orang iseng di toko sendiri, lalu menentukan siapa boleh apa | Hak akses, password, dan kabar pembayaran palsu |
-| 6. Desain sistem | Hari promo dan layanan yang mati | Tetap stabil saat ramai dan saat ada gangguan |
-| 7. Tech stack | Tiga paket melewati satu tahun yang sama | Memilih teknologi dengan alasan |
-| 8. Struktur kode dan aturan AI | Mengubah ongkir dan mengawasi AI | Susunan folder dan cara bekerja dengan AI |
-| 9. Infra | Hari peluncuran yang tidak beruntung | Rilis, cadangan, kunci rahasia, dan pemantauan |
+| 6. Frontend | Keranjang yang hilang, lalu menyambungkan halaman ke backend | Apa yang diingat layar, dan cara layar berkata jujur |
+| 7. Desain sistem | Hari promo dan layanan yang mati | Tetap stabil saat ramai dan saat ada gangguan |
+| 8. Tech stack | Tiga paket melewati satu tahun yang sama | Memilih teknologi dengan alasan |
+| 9. Struktur kode dan aturan AI | Mengubah ongkir dan mengawasi AI | Susunan folder dan cara bekerja dengan AI |
+| 10. Infra | Hari peluncuran yang tidak beruntung | Rilis, cadangan, kunci rahasia, dan pemantauan |
 
 Dua tahap tambahan, hanya kalau perlu:
 
 | Tahap | Yang kamu mainkan | Yang kamu pahami |
 | --- | --- | --- |
-| 10. Kasir, gudang, dan tim | Satu akun dipakai bertiga, stok diketik ulang, internet mati saat antre | Siapa boleh apa, stok yang bisa dilacak, dan bukti kerja |
-| 11. Asisten AI | AI menebak stok, dibujuk memberi diskon, memegang uang, dan gagal tanpa kabar | Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang |
+| 11. Kasir, gudang, dan tim | Satu akun dipakai bertiga, stok diketik ulang, internet mati saat antre | Siapa boleh apa, stok yang bisa dilacak, dan bukti kerja |
+| 12. Asisten AI | AI menebak stok, dibujuk memberi diskon, memegang uang, dan gagal tanpa kabar | Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang |
 
 ## Merancang database dan backend
 
@@ -72,6 +73,14 @@ Kamu tidak perlu tahu SQL. Kamu mulai dari satu nota belanja, lalu menaruh setia
 Untuk backend, kamu menentukan siapa yang boleh membuka setiap pintu, lalu semua orang mencobanya. Kalau pintunya terlalu longgar, kamu langsung melihat akibatnya.
 
 ![Pintu yang terlalu longgar. Pembeli lain bisa membuka pesanan Ani](docs/id/izin.png)
+
+## Menyambungkan frontend
+
+Frontend adalah bagian yang dilihat dan ditekan orang. Pertama, kamu menentukan setiap hal disimpan di mana: di layar, di HP pembeli, atau di backend. Lalu kamu memainkan enam kejadian. Contohnya, layar sudah menulis "Batal", padahal backend menolak.
+
+![Layar menulis batal, tetapi backend menulis lunas](docs/id/frontend.png)
+
+Di akhir, kamu melihat setiap halaman dan pintu backend yang dipakainya. Pengecek menolak halaman yang memakai pintu yang tidak ada.
 
 ## Tahap desain
 
@@ -144,7 +153,7 @@ Ketik `/play-first` lagi untuk melanjutkan, `/play-first backend` untuk langsung
 | `SPEC.md` | Apa yang aplikasi lakukan, seberapa baik, keputusanmu, dan cara mengeceknya |
 | `PLAN.md` | Desain database, peta kebutuhan, dan urutan membangun |
 | `schema.sql` | Struktur database untuk dibaca AI |
-| `rancangan/` | Tampilan, design system, backend, keamanan, sistem, tech stack, struktur kode, infra, serta operasional dan asisten AI kalau dipakai |
+| `rancangan/` | Tampilan, design system, backend, keamanan, frontend, sistem, tech stack, struktur kode, infra, serta operasional dan asisten AI kalau dipakai |
 | `CLAUDE.md`, `.claude/settings.json` | Aturan untuk AI yang membangun nanti |
 | `BELAJAR.md` | Istilah yang sudah kamu pahami, dengan kalimatmu sendiri |
 | `play/` | Permainan yang bisa dibuka lagi |

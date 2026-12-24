@@ -1,6 +1,6 @@
 # Keamanan
 
-Dipakai sejak tahap 1, ditulis lengkap di tahap 5, dan dicek lagi di tahap 8 dan 9. Pengaman ini wajib. Angkanya boleh disesuaikan, pengamannya tidak boleh dimatikan. Kalau pengguna meminta mematikannya, jelaskan akibatnya dalam satu kalimat dan tawarkan cara lain.
+Dipakai sejak tahap 1, ditulis lengkap di tahap 5, dan dicek lagi di tahap 9 dan 10. Pengaman ini wajib. Angkanya boleh disesuaikan, pengamannya tidak boleh dimatikan. Kalau pengguna meminta mematikannya, jelaskan akibatnya dalam satu kalimat dan tawarkan cara lain.
 
 ## Enam belas pengaman
 Kolom terakhir menunjukkan permainan yang mengajarkannya.
@@ -21,7 +21,7 @@ Kolom terakhir menunjukkan permainan yang mengajarkannya.
 | `catatan-kejadian` | Tahu siapa mengubah apa | Catatan masuk, ubah harga, refund, dan hak akses; tanpa password dan data kartu | infra: mati-tengah-malam |
 | `cadangan-diuji` | Toko bisa bangun lagi | Cadangan di tempat lain, terenkripsi, dan pernah dipulihkan | infra: server-hilang |
 | `paket-dicek` | Tidak memasang barang asing | Cek sumber resmi, versi dikunci, pemeriksaan celah rutin | kode: paket-palsu |
-| `https-dan-header` | Percakapan toko tidak bisa diintip | HTTPS di semua halaman, header keamanan, asal permintaan dibatasi, perlindungan CSRF | dijelaskan di tahap 9 |
+| `https-dan-header` | Percakapan toko tidak bisa diintip | HTTPS di semua halaman, header keamanan, asal permintaan dibatasi, perlindungan CSRF | dijelaskan di tahap 10 |
 | `pesan-error-netral` | Error tidak membocorkan isi server | Pesan umum untuk pembeli, detail hanya di log, "email atau password salah" tanpa menyebut mana | backend: tebak-password |
 
 ## Tulis: rancangan/keamanan.md

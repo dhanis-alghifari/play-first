@@ -1,4 +1,4 @@
-# Tahap 8: Struktur kode dan aturan AI
+# Tahap 9: Struktur kode dan aturan AI
 
 Tujuan: kode mudah ditemukan, dan AI bekerja dengan aturan yang jelas.
 

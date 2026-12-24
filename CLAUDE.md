@@ -1,6 +1,6 @@
 # play-first
 
-Skill untuk membantu pemula merancang toko online: sembilan tahap inti, ditambah dua tahap tambahan (kasir dan tim, asisten AI). Rancangannya ada di IDE.md.
+Skill untuk membantu pemula merancang toko online: sepuluh tahap inti, ditambah dua tahap tambahan (kasir dan tim, asisten AI). Rancangannya ada di IDE.md.
 
 - Jalankan tes: `node --test`
 - Periksa contoh: `node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap`

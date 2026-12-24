@@ -1,4 +1,4 @@
-# Tahap 11 (tambahan): Asisten AI
+# Tahap 12 (tambahan): Asisten AI
 
 Tujuan: AI yang membantu tanpa memegang kunci yang tidak perlu, dan yang ketahuan kalau gagal.
 

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { kontrasDenganPutih } from './kontras.mjs';
+import { NAMA_UTAMA } from './tahap.mjs';
 
 export const ASET = fileURLToPath(new URL('../assets/', import.meta.url));
 const aset = (nama) => readFileSync(join(ASET, 'kejadian', nama), 'utf8');
@@ -67,7 +68,7 @@ export function daftarId(model) {
   return (model.kejadian ?? model.pertanyaan ?? [...model.kartu, ...model.ukuran]).map((x) => x.id);
 }
 
-export function buatModel(toko, tahap, { hanya, isi = tahap.id, nama = tahap.mesin === 'index.html' ? 'PlayModel' : 'PlayPilihan' } = {}) {
+export function buatModel(toko, tahap, { hanya, isi = tahap.id, nama = NAMA_UTAMA[tahap.mesin] } = {}) {
   const peta = tahap.id === 'database' ? 'peta.html' : '../peta.html';
   const saring = hanya
     ? `\n  var HANYA = ${JSON.stringify(hanya)};\n  PlayModel.kejadian = PlayModel.kejadian.filter(function (k) { return HANYA.indexOf(k.id) >= 0; });\n`

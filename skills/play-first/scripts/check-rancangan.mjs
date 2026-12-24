@@ -17,9 +17,9 @@ import vm from 'node:vm';
 import { kontras } from './kontras.mjs';
 import { cekBentukToken } from './token.mjs';
 import { MINIMAL_ORANG, cekOrang } from './orang.mjs';
-import { bacaToko } from './model.mjs';
+import { bacaToko, daftarId } from './model.mjs';
 import { belumDicatat, keputusan, wajibSekarang } from './saran.mjs';
-import { COBA_DULU, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
+import { COBA_DULU, NAMA_UTAMA, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
 import { bacaKasus, belumDimainkan, cekKasus, daftarKebutuhan, kosong, tabel } from './uji.mjs';
 
 const CHECK_PLAY = fileURLToPath(new URL('./check-play.mjs', import.meta.url));
@@ -72,16 +72,16 @@ function cekKejadian(folder, id) {
 function cekPermainan(folder, tahap, spec) {
   if (tahap.mesin === 'index.html') return cekKejadian(folder, tahap.id);
   const lokasi = join(folder, folderTahap(tahap.id), 'model.js');
-  let pertanyaan;
+  let id;
   try {
     const konteks = vm.createContext({});
     vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi, timeout: 5000 });
-    pertanyaan = konteks.PlayPilihan.pertanyaan;
+    id = daftarId(konteks[NAMA_UTAMA[tahap.mesin]]);
   } catch (error) {
     return [`model.js tidak bisa dibaca: ${error?.message ?? error}`];
   }
   const tercatat = keputusan(spec);
-  return pertanyaan.filter((p) => !tercatat.has(p.id)).map((p) => `${p.id}: keputusan tidak tercatat di SPEC.md`);
+  return id.filter((x) => !tercatat.has(x)).map((x) => `${x}: keputusan tidak tercatat di SPEC.md`);
 }
 
 // ---------- Isi setiap tahap ----------
@@ -194,6 +194,31 @@ function cekBackend({ folder, spec, plan, sql }) {
   const nama = 'rancangan/backend.md';
   const masalah = cekTabel(baca(folder, nama), nama, 'Pintu', { baris: 5, kolom: 4 });
   return [...cekRancang(folder, spec, 'backend'), ...masalah, ...cekKeamanan(folder), ...cekPeta({ folder, spec, plan, sql })];
+}
+
+// Setiap halaman tahu pintu mana yang diketuk, dan setiap data punya satu tempat.
+const TEMPAT_DATA = /^(?:layar|perangkat|backend)\b/i;
+function cekFrontend({ folder }) {
+  const nama = 'rancangan/frontend.md';
+  const teks = baca(folder, nama);
+  if (teks === null) return [`${nama} belum ada`];
+  const masalah = [...cekTabel(teks, nama, 'Halaman', { baris: 3, kolom: 4 }), ...cekTabel(teks, nama, 'Data', { baris: 3, kolom: 3 })];
+  const pintu = pintuBackend(folder);
+  const baris = tabel(teks, 'Halaman');
+  for (const [halaman, ...sel] of baris) {
+    for (const [, cara, alamat] of sel.join(' ').matchAll(/`(GET|POST|PUT|PATCH|DELETE)\s+([^`]+)`/g)) {
+      if (!pintu.has(`${cara} ${alamat.trim()}`)) masalah.push(`${nama}: ${halaman} memakai ${cara} ${alamat.trim()}, tetapi pintu itu tidak ada di rancangan/backend.md`);
+    }
+  }
+  const ada = new Set(baris.map(([halaman]) => halaman.toLowerCase()));
+  for (const [halaman] of tabel(baca(folder, 'rancangan/tampilan.md'), 'Halaman')) {
+    if (!ada.has(halaman.toLowerCase())) masalah.push(`${nama}: halaman "${halaman}" dari rancangan/tampilan.md belum disambungkan`);
+  }
+  for (const [data, tempat = ''] of tabel(teks, 'Data')) {
+    if (!kosong(tempat) && !TEMPAT_DATA.test(tempat)) masalah.push(`${nama}: "${data}" harus disimpan di layar, perangkat, atau backend`);
+    if (/^perangkat\b/i.test(tempat) && /password|kata sandi|kartu kredit/i.test(data)) masalah.push(`${nama}: "${data}" tidak boleh disimpan di perangkat pembeli`);
+  }
+  return masalah;
 }
 
 function cekKeamanan(folder) {
@@ -321,7 +346,7 @@ function cekAsisten({ folder }) {
 }
 
 const PEMERIKSA = {
-  kebutuhan: cekKebutuhan, tampilan: cekTampilan, 'design-system': cekDesignSystem, database: cekDatabase, backend: cekBackend,
+  kebutuhan: cekKebutuhan, tampilan: cekTampilan, 'design-system': cekDesignSystem, database: cekDatabase, backend: cekBackend, frontend: cekFrontend,
   sistem: cekSistem, 'tech-stack': cekTechStack, kode: cekKode, infra: cekInfra,
   operasional: cekOperasional, asisten: cekAsisten,
 };

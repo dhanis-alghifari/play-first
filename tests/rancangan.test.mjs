@@ -41,7 +41,7 @@ const tanpaBaris = (awal) => (teks) => teks.split('\n').filter((baris) => !baris
 test('contoh lengkap diterima untuk semua tahap, termasuk dua tahap tambahan', () => {
   const { kode, keluaran } = cek(CONTOH);
   assert.equal(kode, 0, keluaran);
-  assert.match(keluaran, /DITERIMA: 11 tahap/);
+  assert.match(keluaran, /DITERIMA: 12 tahap/);
   assert.doesNotMatch(keluaran, /belum diceritakan balik/);
 });
 
@@ -56,7 +56,7 @@ test('tahap yang belum dimulai disebut belum selesai, bukan ditolak', (t) => {
   rmSync(join(folder, 'play', 'infra'), { recursive: true });
   const { kode, keluaran } = cek(folder);
   assert.equal(kode, 2, keluaran);
-  assert.match(keluaran, /BELUM 9 Infra[\s\S]*BELUM SELESAI: 10 dari 11 tahap\. Berikutnya: Infra/);
+  assert.match(keluaran, /BELUM 10 Infra[\s\S]*BELUM SELESAI: 11 dari 12 tahap\. Berikutnya: Infra/);
 });
 
 test('tahap tambahan yang tidak dipakai dilewati, bukan ditagih', (t) => {
@@ -64,7 +64,7 @@ test('tahap tambahan yang tidak dipakai dilewati, bukan ditagih', (t) => {
   for (const id of ['operasional', 'asisten']) rmSync(join(folder, 'play', id), { recursive: true });
   const { kode, keluaran } = cek(folder);
   assert.equal(kode, 0, keluaran);
-  assert.match(keluaran, /LEWATI 10 Kasir, gudang, dan tim[\s\S]*LEWATI 11 Asisten AI[\s\S]*DITERIMA: 9 tahap/);
+  assert.match(keluaran, /LEWATI 11 Kasir, gudang, dan tim[\s\S]*LEWATI 12 Asisten AI[\s\S]*DITERIMA: 10 tahap/);
 });
 
 test('asisten tanpa tugas terjadwal boleh menulis "Tidak ada"', (t) => {
@@ -77,7 +77,7 @@ test('asisten tanpa tugas terjadwal boleh menulis "Tidak ada"', (t) => {
 
 test('jalur coba dulu hanya memeriksa tiga tahap', (t) => {
   const folder = salinan(t);
-  for (const id of ['design-system', 'backend', 'sistem', 'tech-stack', 'kode', 'infra']) rmSync(join(folder, 'play', id), { recursive: true });
+  for (const id of ['design-system', 'backend', 'frontend', 'sistem', 'tech-stack', 'kode', 'infra']) rmSync(join(folder, 'play', id), { recursive: true });
   const { kode, keluaran } = cek(folder, '--jalur', 'coba-dulu');
   assert.equal(kode, 0, keluaran);
   assert.match(keluaran, /DITERIMA: 3 tahap/);
@@ -106,6 +106,11 @@ const KASUS = [
   ['ukuran yang tidak dibaca Figma', 'rancangan/tokens.json', (s) => s.replace('"16px"', '"1rem"'), /harus berbentuk seperti "16px"/],
   ['referensi tanpa tautan', 'rancangan/tampilan.md', (s) => s.replace('[COTTONINK](https://www.cottonink.co.id/)', 'COTTONINK'), /COTTONINK" belum punya tautan/],
   ['halaman tanpa keadaan gagal', 'rancangan/tampilan.md', (s) => s.replace(/(\| Pesanan saya \|(?:[^|]*\|){4})[^|]*\|/, '$1 |'), /Pesanan saya" belum lengkap/],
+  ['keputusan frontend yang tidak tercatat', 'SPEC.md', tanpaBaris('- layar-keranjang'), /Frontend: layar-keranjang: keputusan tidak tercatat/],
+  ['halaman yang belum disambungkan', 'rancangan/frontend.md', tanpaBaris('| Lupa password |'), /halaman "Lupa password" dari rancangan\/tampilan\.md belum disambungkan/],
+  ['halaman memakai pintu yang tidak ada', 'rancangan/frontend.md', (s) => s.replace('`GET /ongkir`', '`GET /ongkos`'), /memakai GET \/ongkos, tetapi pintu itu tidak ada/],
+  ['data tanpa tempat yang jelas', 'rancangan/frontend.md', (s) => s.replace('ditagih adalah hitungan backend', 'ditagih').replace('| Harga, ongkir, dan total | Backend |', '| Harga, ongkir, dan total | Di mana saja |'), /harus disimpan di layar, perangkat, atau backend/],
+  ['password di perangkat pembeli', 'rancangan/frontend.md', (s) => s.replace('| Tanda sudah masuk | Backend |', '| Password | Perangkat |'), /"Password" tidak boleh disimpan di perangkat/],
   ['tech stack tanpa alasan', 'rancangan/tech-stack.md', (s) => s.replace(/## Alasan\n[\s\S]*?(?=## Yang tidak)/, '## Alasan\n\n'), /## Alasan/],
   ['AI boleh membaca .env', '.claude/settings.json', (s) => s.replace('"Read(.env)",', ''), /belum melarang AI membaca \.env/],
   ['.env ikut Git', '.gitignore', tanpaBaris('.env'), /\.gitignore belum berisi \.env/],

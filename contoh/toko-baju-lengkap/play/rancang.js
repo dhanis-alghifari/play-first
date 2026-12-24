@@ -68,6 +68,11 @@
     tahap: 'Database',
     kelompok: ['Bongkar', 'Hubungkan', 'Putuskan', 'Peta', 'Selesai'],
     tempat: CATATAN,
+    taruh: {
+      judul: 'Potongan ini ditulis di catatan mana?',
+      cerita: 'Bukunya dibongkar menjadi empat catatan. Setiap potongan cukup ditulis di satu tempat.',
+      ajakan: 'Tekan salah satu catatan. Kalau salah, coba lagi saja.',
+    },
     langkah: [
       {
         jenis: 'lihat', kelompok: 0, judul: 'Semua ditulis di satu buku', cerita: 'Setiap barang yang terjual ditulis satu baris, lengkap dengan alamat pembelinya. Sekarang Ani pindah rumah.',
