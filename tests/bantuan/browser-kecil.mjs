@@ -47,7 +47,7 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
       getElementById: (id) => denganId[id] ?? null,
       createElement: (tag) => new Elemen(tag),
       createElementNS: (_, tag) => new Elemen(tag),
-      createTextNode: (teks) => teks,
+      createTextNode: (teks) => Object.assign(new Elemen('#teks'), { anak: [teks] }),
       querySelector: (pemilih) => isi?.semua().find((e) => e.punya(pemilih.split('.').at(-1))) ?? null,
       documentElement: new Elemen('html'),
     },
@@ -65,7 +65,7 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
     const bahasa = join(folder, alamat);
     if (existsSync(bahasa)) vm.runInContext(readFileSync(bahasa, 'utf8'), konteks);
   }
-  const isiHalaman = /src="(model|pilah)\.js"/.exec(html)?.[1];
+  const isiHalaman = /src="(model|pilah|uji)\.js"/.exec(html)?.[1];
   const model = join(folder, `${isiHalaman}.js`);
   if (isiHalaman && existsSync(model)) vm.runInContext(readFileSync(model, 'utf8'), konteks);
   for (const [, skrip] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) vm.runInContext(skrip, konteks);

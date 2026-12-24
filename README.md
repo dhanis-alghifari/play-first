@@ -111,6 +111,20 @@ The checker plays each incident two times:
 
 The checker also compares the design files. For example, each requirement must have a page and a test. If something is missing, the checker rejects the design and gives the reason.
 
+## Three tests for each requirement
+
+Before you build, you play three cases for each requirement. This includes the requirements about speed, security, and backups.
+
+| Case | What it proves | Example: "exchange in 7 days or less" |
+| --- | --- | --- |
+| Positive | The normal path works | Day 3. The shop accepts the request. |
+| Negative | The shop refuses what is not permitted | Day 10. The shop refuses and gives the reason. |
+| Edge | The limit is correct | Exactly day 7. The shop accepts the request. |
+
+![The coverage board. Each requirement has a positive, a negative, and an edge case](docs/en/uji.png)
+
+The clothes shop example has 36 requirements and 108 cases. You can play all of them. The checker rejects the design if a requirement does not have all three cases, or if you did not play them. If you change a case, you play only that case again.
+
 ## The stages
 
 Start with the requirements. Claude suggests which cards you need now, but you can also sort them yourself. Then you see why "fast" and "secure" need a measure. The design uses only the requirements that you accept.
@@ -161,7 +175,7 @@ See a [complete example](contoh/toko-baju-lengkap).
 ## Limits
 
 - The ready-made games are about shops that sell products with stock. For a different business, Claude writes new incidents from your story. This function is less mature.
-- The checker examines the design. It does not examine the completed app.
+- The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 - The Figma steps are optional. They need a Figma account and more tools.
 

@@ -25,6 +25,7 @@ Commit, push, merge, rilis, menghapus data atau file, mengubah bentuk database, 
 
 ## Bukti sebelum bilang selesai
 - Tulis tesnya bersama fiturnya. Setiap kejadian di `play/` punya tes yang sama di aplikasi asli, memakai database sungguhan.
+- Setiap baris di `rancangan/uji.md` (positif, negatif, dan batas) punya tes di aplikasi asli. Nama tesnya menyebut nomor dan jenisnya, misalnya `FR-14 batas: tepat hari ke-7 masih diterima`. Yang perlu orang dicatat sebagai uji manual dengan tanggal dan hasilnya. Sebuah kebutuhan baru selesai kalau ketiganya LULUS.
 - Laporkan setiap pemeriksaan dengan satu kata: LULUS, GAGAL, TERHALANG, atau BELUM DIUJI. Sertakan buktinya: perintah yang dijalankan dan hasilnya, atau tangkapan layar.
 - Jangan mengubah tes supaya lulus. Perbaiki kodenya, atau jelaskan kenapa tesnya yang salah lalu tanya.
 - Kalau ada yang belum diuji, katakan. "Selesai, tetapi bayar belum diuji" lebih berguna daripada "selesai".

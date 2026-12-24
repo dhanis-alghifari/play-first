@@ -11,7 +11,7 @@ Toko terdiri dari empat bagian utama:
 - **Database:** buku catatan toko. Saran: PostgreSQL.
 - **Layanan pembayaran:** pihak luar yang menarik dan mengembalikan uang.
 
-Rincian tiap bagian ada di folder rancangan: [tampilan](rancangan/tampilan.md), [design system](rancangan/design-system.md), [backend](rancangan/backend.md), [keamanan](rancangan/keamanan.md), [sistem](rancangan/sistem.md), [tech stack](rancangan/tech-stack.md), [struktur kode](rancangan/struktur-kode.md), [infra](rancangan/infra.md), [kios dan tim](rancangan/operasional.md), dan [asisten AI](rancangan/asisten-ai.md).
+Rincian tiap bagian ada di folder rancangan: [tampilan](rancangan/tampilan.md), [design system](rancangan/design-system.md), [backend](rancangan/backend.md), [keamanan](rancangan/keamanan.md), [sistem](rancangan/sistem.md), [tech stack](rancangan/tech-stack.md), [struktur kode](rancangan/struktur-kode.md), [infra](rancangan/infra.md), [kios dan tim](rancangan/operasional.md), [asisten AI](rancangan/asisten-ai.md), dan [uji kebutuhan](rancangan/uji.md).
 
 Tampilan tidak pernah mengubah database langsung. Semua permintaan melewati backend.
 
@@ -173,3 +173,5 @@ Setiap langkah berhenti sebentar supaya hasilnya bisa dicoba.
 10. **Catatan stok dan pengantaran.** Tes: stok-diketik-ulang, nol-kebanyakan, selesai-tanpa-bukti. Setelah cocok seminggu penuh, catatan kertas berhenti.
 11. **Laporan pagi.** Tugas terjadwal pertama. Tes: laporan-tidak-datang, tugas-dobel.
 12. **Asisten AI.** Dua minggu pertama hanya menyiapkan balasan, penjual yang mengirim. Tes: asisten-menebak, asisten-pegang-uang, asisten-bocor, asisten-dibujuk, dua-mulut.
+
+Tes yang disebut di atas berasal dari kejadian yang dimainkan. Selain itu, setiap langkah baru selesai kalau kasus positif, negatif, dan batas dari kebutuhannya di [rancangan/uji.md](rancangan/uji.md) juga LULUS.

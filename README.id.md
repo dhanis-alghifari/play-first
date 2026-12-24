@@ -110,6 +110,20 @@ Lihat hasil jadinya di [contoh/toko-baju-lengkap](contoh/toko-baju-lengkap).
 
 Setiap kejadian dijalankan dua kali. Tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Setelah itu seluruh rancangan dicocokkan: setiap kebutuhan harus punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada. Yang tertinggal ditolak, lengkap dengan alasannya.
 
+## Tiga uji untuk setiap kebutuhan
+
+Sebelum aplikasinya dibangun, kamu memainkan tiga kasus untuk setiap kebutuhan, termasuk yang soal kecepatan, keamanan, dan cadangan.
+
+| Kasus | Yang dibuktikan | Contoh: "tukar paling lambat 7 hari" |
+| --- | --- | --- |
+| Positif | Jalan yang biasa berhasil | Hari ke-3, diterima |
+| Negatif | Yang tidak boleh memang ditolak | Hari ke-10, ditolak dengan alasannya |
+| Batas (edge case) | Garis batasnya benar | Tepat hari ke-7, masih diterima |
+
+![Papan cakupan. Setiap kebutuhan punya kasus positif, negatif, dan batas](docs/id/uji.png)
+
+Contoh toko baju punya 36 kebutuhan dan 108 kasus, semuanya bisa dimainkan. Rancangannya ditolak kalau ada kebutuhan yang belum punya ketiga kasus itu, atau kasusnya belum dimainkan. Kalau satu kasus diubah, hanya kasus itu yang dimainkan lagi.
+
 ## Apa bedanya
 
 Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. Di play-first kamu melihat akibatnya kalau aturannya tidak ada, lalu melihat bedanya setelah aturannya dipakai. Jadi kamu tidak hanya punya rancangan, tetapi juga tahu kenapa isinya begitu.
@@ -117,7 +131,7 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 ## Batasannya
 
 - Permainan yang siap pakai bercerita tentang toko barang berstok, termasuk kios dan gudangnya. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
-- Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Aplikasi aslinya tetap harus lulus tes yang sama dengan database sungguhan.
+- Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
 - Tahap Figma perlu akun Figma dan pemasangan alat tambahan. Tanpa itu, design system tetap selesai dalam bentuk file.

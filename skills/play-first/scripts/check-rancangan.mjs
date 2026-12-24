@@ -3,6 +3,7 @@
 //
 // Memeriksa setiap tahap yang sudah dimulai: permainannya benar, keputusannya tercatat,
 // dokumennya lengkap, dan semuanya saling menunjuk (kebutuhan -> halaman, backend, database, tes).
+// Setiap kebutuhan juga harus punya kasus uji positif, negatif, dan batas yang sudah dimainkan.
 // Yang diperiksa adalah rancangan, bukan aplikasi jadinya.
 // Kode keluar 0 = DITERIMA, 1 = DITOLAK, 2 = belum semua tahap selesai.
 
@@ -13,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { kontras } from './kontras.mjs';
 import { COBA_DULU, TAHAP, folderTahap } from './tahap.mjs';
+import { bacaKasus, belumDimainkan, cekKasus, daftarKebutuhan, kosong, tabel } from './uji.mjs';
 
 const CHECK_PLAY = fileURLToPath(new URL('./check-play.mjs', import.meta.url));
 
@@ -35,20 +37,6 @@ function baca(folder, nama) {
   const lokasi = join(folder, nama);
   return existsSync(lokasi) ? readFileSync(lokasi, 'utf8') : null;
 }
-const kosong = (sel) => !sel || /^(?:-|–|—|\.{3}|…|\?|todo|tbd|belum(?: diisi)?)$/i.test(sel);
-
-// Tabel Markdown yang kolom pertamanya berjudul tertentu. Hasilnya baris berisi sel.
-function tabel(teks, kolomPertama) {
-  const hasil = [];
-  let aktif = false;
-  for (const baris of (teks ?? '').split('\n')) {
-    if (!/^\s*\|/.test(baris)) { aktif = false; continue; }
-    const sel = baris.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((s) => s.trim());
-    if (sel[0].toLowerCase() === kolomPertama.toLowerCase()) { aktif = true; continue; }
-    if (aktif && !sel.every((s) => /^:?-+:?$/.test(s))) hasil.push(sel);
-  }
-  return hasil;
-}
 function cekTabel(teks, nama, kolomPertama, { baris: minimal, kolom }) {
   if (teks === null) return [`${nama} belum ada`];
   const isi = tabel(teks, kolomPertama);
@@ -67,7 +55,7 @@ function cekBagian(teks, nama, daftar) {
   return daftar.filter((judul) => !bagian.get(judul.toLowerCase())).map((judul) => `${nama}: bagian "## ${judul}" belum ada atau kosong`);
 }
 
-const kebutuhan = (spec) => [...(spec ?? '').matchAll(/^\s*[-*]\s+\**((?:N?FR)-\d+)\b/gm)].map((c) => c[1]);
+const kebutuhan = (spec) => daftarKebutuhan(spec).map((k) => k.id);
 function keputusan(spec) {
   const pola = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib|chosen by the user|recommendation used|mandatory rule)(?!\w)(.*)$/gim;
   return new Map([...(spec ?? '').matchAll(pola)].map((c) => [c[1], c[2]]));
@@ -303,6 +291,20 @@ const PEMERIKSA = {
   operasional: cekOperasional, asisten: cekAsisten,
 };
 
+// ---------- Uji kebutuhan ----------
+// Setiap FR dan NFR punya kasus positif, negatif, dan batas, dan semuanya sudah dimainkan.
+function cekUji({ folder, spec }) {
+  const nama = 'rancangan/uji.md';
+  const teks = baca(folder, nama);
+  if (teks === null) return { ada: false, masalah: [] };
+  const daftar = daftarKebutuhan(spec);
+  const kasus = bacaKasus(teks);
+  const masalah = cekKasus(daftar, kasus).map((m) => `${nama}: ${m}`);
+  const belum = masalah.length ? [] : belumDimainkan(teks, daftar, kasus);
+  if (belum.length) masalah.push(`${nama}: belum dimainkan, atau kasusnya berubah setelah dimainkan: ${belum.join(', ')}`);
+  return { ada: true, masalah, jumlah: kasus.length, kebutuhan: daftar.length };
+}
+
 // ---------- Rahasia yang tercecer ----------
 const LEWATI = new Set(['node_modules', '.git', '.next', 'dist', 'coverage']);
 function* fileProyek(folder, akar = folder) {
@@ -354,12 +356,18 @@ function utama(argumen) {
     if (masalah.length) laporan.push(...masalah.map((m) => `DITOLAK ${nomor} ${tahap.nama}: ${m}`));
     else laporan.push(`OK ${nomor} ${tahap.nama}${ceritaBalik(folder, tahap) ? '' : ' (belum diceritakan balik di BELAJAR.md)'}`);
   });
+  const uji = cekUji(bahan);
+  ditolak += uji.masalah.length;
+  if (!uji.ada) laporan.push('BELUM Uji kebutuhan (rancangan/uji.md)');
+  else if (uji.masalah.length) laporan.push(...uji.masalah.map((m) => `DITOLAK Uji kebutuhan: ${m}`));
+  else laporan.push(`OK Uji kebutuhan: ${uji.jumlah} kasus untuk ${uji.kebutuhan} kebutuhan, semuanya sudah dimainkan`);
   const rahasia = cekRahasia(folder);
   laporan.push(...rahasia);
   ditolak += rahasia.length;
   if (ditolak) return { kode: 1, laporan: [...laporan, `DITOLAK: ${ditolak} hal perlu diperbaiki`] };
   const jumlah = daftar.length - dilewati;
   if (belum.length) return { kode: 2, laporan: [...laporan, `BELUM SELESAI: ${jumlah - belum.length} dari ${jumlah} tahap. Berikutnya: ${belum[0]}`] };
+  if (!uji.ada) return { kode: 2, laporan: [...laporan, `BELUM SELESAI: ${jumlah} tahap sudah selesai. Berikutnya: uji kebutuhan`] };
   return { kode: 0, laporan: [...laporan, `DITERIMA: ${jumlah} tahap`] };
 }
 

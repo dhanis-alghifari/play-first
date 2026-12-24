@@ -84,6 +84,10 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
   var dihitung = semua.filter(function (k, i) { return !DATA.tahap[i].tambahan || k !== 'nanti'; });
   var selesai = dihitung.filter(function (k) { return k === 'selesai'; }).length;
   var kini = semua.findIndex(function (k) { return k === 'jalan' || k === 'bagian2' || k === 'belum'; });
+  // Uji kebutuhan bukan tahap, jadi punya hitungan sendiri. Kasus yang isinya berubah dihitung belum dimainkan.
+  var sudahUji = DATA.uji ? simpanan('uji/index.html') : {};
+  var jumlahUji = DATA.uji ? DATA.uji.kasus.filter(function (k) { return sudahUji[k[0]] && sudahUji[k[0]].kode === k[1]; }).length : 0;
+  var ujiSelesai = Boolean(DATA.uji) && jumlahUji === DATA.uji.target;
   document.documentElement.style.setProperty('--aksen', DATA.toko.warna);
   var JUDUL = ambil('judul').textContent;
   var CERITA = ambil('cerita').textContent;
@@ -111,6 +115,19 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
       } else li.append(el('span', 'nanti', t.tambahan ? 'Kalau perlu' : 'Belum disiapkan'));
       ambil('daftar').append(li);
     });
+    var uji = el('li', ujiSelesai ? 'selesai' : DATA.uji && kini < 0 ? 'kini' : '');
+    var isiUji = el('div');
+    isiUji.append(el('h2', '', 'Uji semua kebutuhan'), el('p', '', 'Main: tiga kasus untuk setiap kebutuhan, yaitu positif, negatif, dan batas.'),
+      el('p', '', DATA.uji ? jumlahUji + ' dari ' + DATA.uji.target + ' kasus sudah dimainkan.' : 'Belajar: cara membuktikan aplikasinya benar.'));
+    uji.append(el('span', 'nomor', ujiSelesai ? '✓' : '3×'), isiUji);
+    if (DATA.uji) {
+      var kataUji = ujiSelesai ? 'Main lagi' : jumlahUji ? 'Lanjutkan' : 'Mainkan';
+      var keUji = el('a', '', kataUji);
+      keUji.href = 'uji/index.html';
+      keUji.setAttribute('aria-label', T(kataUji) + ': ' + T('Uji semua kebutuhan'));
+      uji.append(keUji);
+    } else uji.append(el('span', 'nanti', 'Belum disiapkan'));
+    ambil('daftar').append(uji);
   }
   if (globalThis.Bahasa) globalThis.Bahasa.pasang(tampilkan);
   tampilkan();

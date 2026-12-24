@@ -54,3 +54,4 @@ Versi pertama hanya memainkan database dan backend. Versi 2 memakai prinsip yang
 7. Aturan AI untuk proyek pengguna: ukuran ubahan, izin, dan bukti sebelum selesai.
 8. Dua tahap tambahan ditawarkan hanya kalau perlu: kasir, gudang, dan tim, lalu asisten AI. Pengecek melewatinya kalau tidak dipakai. Yang dirancang di tahap asisten adalah batasnya, bukan kepintarannya: apa yang dikerjakan sendiri, apa yang disetujui orang, dan siapa yang tahu kalau gagal.
 9. Untuk usaha selain toko berstok ada references/usaha-lain.md. Kejadiannya ditulis dari cerita pengguna dan diperiksa pengecek yang sama.
+10. Setiap FR dan NFR punya kasus positif, negatif, dan batas di rancangan/uji.md. Semuanya dimainkan di play/uji sebelum membangun, dan pengecek menolak yang kurang.

@@ -8,6 +8,7 @@ Semua ditulis di folder proyek pengguna. Tulis untuk dibaca pemiliknya, bukan un
 | `PLAN.md` | Gambaran besar, desain database, peta kebutuhan, urutan membangun | 4, 5 |
 | `schema.sql` | Bentuk database | 4 |
 | `rancangan/*.md` | Satu file per tahap lainnya | 2, 3, 5 sampai 11 |
+| `rancangan/uji.md` | Tiga kasus uji untuk setiap FR dan NFR, dan catatan yang sudah dimainkan ([caranya](uji.md)) | sebelum membangun |
 | `BELAJAR.md` | Istilah yang sudah dipahami dan kata-kata pengguna sendiri | setiap tahap |
 | `CLAUDE.md` | Aturan untuk AI yang membangun | 8 |
 
@@ -28,7 +29,7 @@ Ditulis di PLAN.md setelah tahap 5. Ini yang membuktikan tidak ada kebutuhan yan
 - Cara uji menyebut hasil yang diharapkan, bukan "dites".
 
 ## Cara mengecek di SPEC.md
-Setiap kejadian yang dimainkan menjadi tes wajib aplikasi asli nanti, dijalankan dengan database sungguhan. Buat tabel: kejadian, yang dilakukan tes, hasil yang wajib. Tambahkan selalu satu kejadian gagal dan satu orang yang tidak berhak untuk setiap fitur penting.
+Setiap kejadian yang dimainkan menjadi tes wajib aplikasi asli nanti, dijalankan dengan database sungguhan. Buat tabel: kejadian, yang dilakukan tes, hasil yang wajib. Kasus positif, negatif, dan batas untuk setiap kebutuhan ditulis terpisah di `rancangan/uji.md`.
 
 ## BELAJAR.md
 ```markdown

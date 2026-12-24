@@ -1,9 +1,10 @@
 // Menyiapkan halaman permainan untuk satu atau beberapa tahap.
-// Pakai: node siapkan.mjs <folder proyek> <tahap|semua|aturan-ai> [--hanya id,id]
+// Pakai: node siapkan.mjs <folder proyek> <tahap|uji|semua|aturan-ai> [--hanya id,id]
 //
 // Isi toko dibaca dari <folder proyek>/play/toko.json. Untuk setiap tahap ditulis
 // index.html (mesin, selalu diperbarui) dan model.js (isi toko, tidak pernah ditimpa).
 // Tahap yang punya bagian kedua (kebutuhan) juga mendapat pilah.html dan pilah.js.
+// uji membuat play/uji/ dari SPEC.md dan rancangan/uji.md, ditulis ulang setiap kali.
 // --hanya memilih sebagian kejadian. Menjalankannya lagi hanya bisa menambah kejadian.
 // play/peta.html (daftar semua tahap) dan play/bahasa.js (Indonesia dan Inggris) ditulis ulang setiap kali.
 // Kode keluar 0 = siap, 1 = ada yang harus diperbaiki.
@@ -14,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { kontrasDenganPutih } from './kontras.mjs';
 import { TAHAP, folderTahap } from './tahap.mjs';
+import { JENIS, bacaKasus, cekKasus, daftarKebutuhan, kodeKebutuhan } from './uji.mjs';
 
 const ASET = fileURLToPath(new URL('../assets/', import.meta.url));
 
@@ -134,6 +136,54 @@ function siapkanTahap(folder, toko, tahap, hanya) {
   return `${folderTahap(tahap.id)}/index.html siap dimainkan (${daftarId(bacaModel(model)).length} ${tahap.mesin === 'index.html' ? 'kejadian' : 'pilihan'})`;
 }
 
+// Halaman uji. Kebutuhan yang kasusnya belum lengkap tetap ditampilkan, supaya terlihat mana yang kurang.
+// rancangan/uji.en.md boleh ada: isinya kebutuhan dan kasus yang sama dalam bahasa Inggris.
+function siapkanUji(folder, toko) {
+  const baca = (nama) => (existsSync(join(folder, nama)) ? readFileSync(join(folder, nama), 'utf8') : null);
+  const nomor = (id) => (id.startsWith('NFR') ? 1000 : 0) + Number(id.split('-')[1]);
+  const kebutuhan = daftarKebutuhan(baca('SPEC.md')).sort((a, b) => nomor(a.id) - nomor(b.id));
+  if (!kebutuhan.length) throw new Salah('SPEC.md belum berisi kebutuhan, contohnya "- FR-1: Pembeli bisa ..."');
+  const teks = baca('rancangan/uji.md');
+  if (teks === null) throw new Salah('rancangan/uji.md belum ada. Tulis dulu tiga kasus untuk setiap kebutuhan sesuai references/uji.md');
+  const kasus = bacaKasus(teks);
+  const masalah = cekKasus(kebutuhan, kasus);
+  const rusak = masalah.filter((m) => !/belum punya kasus/.test(m));
+  if (rusak.length) throw new Salah(`rancangan/uji.md perlu diperbaiki:\n- ${rusak.join('\n- ')}`);
+  const inggris = baca('rancangan/uji.en.md');
+  const kebutuhanEn = new Map(daftarKebutuhan(inggris).map((k) => [k.id, k.teks]));
+  const kasusEn = new Map(bacaKasus(inggris).map((k) => [`${k.id}:${k.jenis}`, k]));
+  const bersih = ({ keadaan, aksi, harus, jangan }) => ({ keadaan, aksi, harus, jangan });
+  const data = {
+    toko: { nama: toko.nama, warna: toko.warna },
+    peta: '../peta.html',
+    kebutuhan: kebutuhan.map(({ id, teks: isi }) => {
+      const punya = kasus.filter((k) => k.id === id);
+      return {
+        id, teks: isi, en: kebutuhanEn.get(id), kode: kodeKebutuhan(punya),
+        kasus: JENIS.map((jenis) => punya.find((k) => k.jenis === jenis)).filter(Boolean).map((k) => {
+          const en = kasusEn.get(`${id}:${k.jenis}`);
+          return { jenis: k.jenis, kode: k.kode, ...bersih(k), en: en && bersih(en) };
+        }),
+      };
+    }),
+  };
+  const tujuan = join(folder, 'play', 'uji');
+  mkdirSync(tujuan, { recursive: true });
+  copyFileSync(join(ASET, 'uji.html'), join(tujuan, 'index.html'));
+  writeFileSync(join(tujuan, 'uji.js'), `// Dibuat siapkan.mjs dari SPEC.md dan rancangan/uji.md. Jangan diedit di sini.\nglobalThis.PlayUji = ${JSON.stringify(data, null, 1)};\n`);
+  const kurang = masalah.length ? `. Masih kurang: ${masalah.join('; ')}` : '';
+  return `play/uji/index.html siap dimainkan (${kasus.length} kasus untuk ${kebutuhan.length} kebutuhan)${kurang}`;
+}
+// Yang dibutuhkan peta untuk menghitung kasus yang sudah dimainkan.
+function ujiUntukPeta(folder) {
+  const lokasi = join(folder, 'play', 'uji', 'uji.js');
+  if (!existsSync(lokasi)) return null;
+  const konteks = vm.createContext({});
+  vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi });
+  const { kebutuhan } = konteks.PlayUji;
+  return { target: kebutuhan.length * JENIS.length, kasus: kebutuhan.flatMap((k) => k.kasus.map((x) => [`${k.id}:${x.jenis}`, x.kode])) };
+}
+
 function tulisPeta(folder, toko) {
   const daftar = TAHAP.map((t) => {
     const model = join(folder, folderTahap(t.id), 'model.js');
@@ -147,7 +197,7 @@ function tulisPeta(folder, toko) {
       lanjutan: ada && lanjutan && existsSync(lanjutan) ? { alamat: `${t.id}/${t.lanjutan}.html`, id: daftarId(bacaModel(lanjutan)) } : null,
     };
   });
-  const data = JSON.stringify({ toko: { nama: toko.nama, warna: toko.warna }, tahap: daftar }).replaceAll('<', '\\u003c');
+  const data = JSON.stringify({ toko: { nama: toko.nama, warna: toko.warna }, tahap: daftar, uji: ujiUntukPeta(folder) }).replaceAll('<', '\\u003c');
   const halaman = readFileSync(join(ASET, 'peta.html'), 'utf8').replace('/*DATA*/null', () => data);
   writeFileSync(join(folder, 'play', 'peta.html'), halaman);
   const bahasa = readFileSync(join(ASET, 'bahasa.js'), 'utf8');
@@ -173,7 +223,7 @@ function siapkanAturan(folder) {
 }
 
 function utama([folder, tujuan, ...sisa]) {
-  const pilihan = ['semua', 'aturan-ai', ...TAHAP.map((t) => t.id)];
+  const pilihan = ['semua', 'uji', 'aturan-ai', ...TAHAP.map((t) => t.id)];
   if (!folder || !pilihan.includes(tujuan)) {
     throw new Salah(`Pakai: node siapkan.mjs <folder proyek> <tahap> [--hanya id,id]\nTahap: ${pilihan.join(', ')}`);
   }
@@ -182,9 +232,16 @@ function utama([folder, tujuan, ...sisa]) {
   if (sisa.length && !hanya?.length) throw new Salah('--hanya harus diikuti ID kejadian, dipisah koma');
   if (tujuan === 'aturan-ai') return siapkanAturan(folder);
   const toko = bacaToko(folder);
+  if (tujuan === 'uji') {
+    if (hanya) throw new Salah('--hanya tidak berlaku untuk uji');
+    const laporan = siapkanUji(folder, toko);
+    tulisPeta(folder, toko);
+    return [laporan, 'play/peta.html diperbarui'];
+  }
   const tahap = TAHAP.filter((t) => tujuan === 'semua' || t.id === tujuan);
   if (hanya && tahap.length > 1) throw new Salah('--hanya dipakai untuk satu tahap');
   const laporan = tahap.map((t) => siapkanTahap(folder, toko, t, hanya));
+  if (tujuan === 'semua' && existsSync(join(folder, 'rancangan', 'uji.md'))) laporan.push(siapkanUji(folder, toko));
   tulisPeta(folder, toko);
   return [...laporan, 'play/peta.html diperbarui'];
 }
