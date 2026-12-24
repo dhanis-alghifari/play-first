@@ -30,7 +30,16 @@ Format DTCG (standar file token), supaya bisa dibaca Figma maupun kode. Turunkan
   "radius": { "$type": "dimension", "tombol": { "$value": "12px" } }
 }
 ```
-Pengecek menghitung kontras `tulisan-di-utama` di atas `utama` dan `tulisan` di atas `latar`. Keduanya minimal 4,5.
+Nama warnanya menentukan apa yang diperiksa. Pakai pola ini supaya pengecek tahu warna mana yang bertemu di layar:
+
+| Nama | Dipasangkan dengan | Kontras minimal |
+|---|---|---|
+| `tulisan`, `tulisan-redup` | `latar`, `latar-lembut` | 4,5 |
+| `tulisan-di-utama`, `tulisan-di-gagal` | warnanya, dan versi `-ditekan` | 4,5 |
+| `berhasil`, `gagal`, `tunggu`, `info` | versi `-lembut` di belakangnya | 4,5 |
+| `garis-isian` | `latar` | 3 |
+
+Empat warna wajib ada: `utama`, `tulisan-di-utama`, `tulisan`, dan `latar`. Yang lain ditambahkan kalau memang dipakai.
 
 Tiga bentuk yang wajib, karena yang lain gagal diam-diam di Figma:
 - Huruf: satu nama, bukan daftar. Huruf cadangan ditulis di `$extensions`.
@@ -39,6 +48,9 @@ Tiga bentuk yang wajib, karena yang lain gagal diam-diam di Figma:
 
 ## Tulis: rancangan/design-system.md
 Bagian `## Komponen` berisi tabel `| Komponen | Dipakai di | Keadaan |`. Mulai dari yang benar-benar muncul di halaman tahap 2: tombol, kartu barang, kolom isian, pesan, penanda status, baris pesanan. Isi kolom Keadaan dari baris `keadaan-...` yang dipilih pengguna, ditambah keadaan biasa, ditekan, dan mati kalau komponennya bisa ditekan.
+
+## Nanti di aplikasi jadi
+Saat membangun, halaman mengambil nilainya dari tokens.json lewat `gaya.mjs`, bukan mengetiknya ulang. Caranya ada di [membangun.md](membangun.md). Sebutkan ini ke pengguna dalam satu kalimat: mengganti warna toko nanti cukup di satu tempat.
 
 ## Ke Figma (kalau pengguna mau)
 Rancangannya sudah lengkap tanpa Figma. Tanya satu hal: "Mau dirapikan di Figma, atau lanjut ke database?" Sarankan lanjut kalau pengguna bekerja sendiri dan belum pernah memakai Figma. Kalau mau, ikuti [figma.md](figma.md).

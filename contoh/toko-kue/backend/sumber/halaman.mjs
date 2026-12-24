@@ -20,12 +20,13 @@ const BERKAS = new Map(readdirSync(folder).filter((n) => JENIS[n.split('.').at(-
   return [nama, { isi, kecil: gzipSync(isi), jenis: JENIS[nama.split('.').at(-1)], tanda: `"${createHash('sha256').update(isi).digest('base64url').slice(0, 20)}"` }];
 }));
 
-export function cariHalaman({ method, url, headers }) {
+export function cariHalaman({ method, url, headers }, { latihan = false } = {}) {
   if (method !== 'GET') return null;
   const pathname = URL.parse(url, 'http://toko')?.pathname;
   if (!pathname) return null;
   const nama = pathname.startsWith('/layar/') ? pathname.slice(7) : POLA.some((p) => p.test(pathname)) ? 'index.html' : null;
-  const berkas = nama && BERKAS.get(nama);
+  // Lembar contoh komponen hanya untuk yang membangun toko, jadi tidak dibuka di toko sungguhan.
+  const berkas = nama && (latihan || !nama.startsWith('komponen.')) && BERKAS.get(nama);
   if (!berkas) return null;
   // Browser boleh menyimpan, tetapi bertanya dulu apakah ada versi baru.
   const kepala = { 'content-type': berkas.jenis, 'cache-control': 'no-cache', etag: berkas.tanda, vary: 'accept-encoding', 'content-security-policy': ATURAN };

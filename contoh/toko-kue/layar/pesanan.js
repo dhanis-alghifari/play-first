@@ -3,17 +3,18 @@ import { bacaKeranjang, el, ingatan, isiDengan, jamToko, kerangkaBaris, kosong, 
 
 const ringkas = (isi) => isi.map((x) => `${x.jumlah} ${x.nama_produk}`).join(', ');
 
+export const barisPesanan = (p) => el('li', null, el('a', { class: 'baris-pesanan', href: `/pesanan-saya/${p.id}` }, el('div', null, el('strong', null, tanggalPanjang(p.untuk_tanggal)), el('span', null, ringkas(p.isi)), el('span', { class: 'petunjuk' }, `Pesanan ${p.id}, ${rupiah(p.total)}`)), status(p)));
+
 export async function pesananSaya({ wadah }) {
   wadah.append(el('h1', null, 'Pesanan saya'));
   const tempat = el('div');
   wadah.append(tempat);
-  const baris = (p) => el('li', null, el('a', { class: 'baris-pesanan', href: `/pesanan-saya/${p.id}` }, el('div', null, el('strong', null, tanggalPanjang(p.untuk_tanggal)), el('span', null, ringkas(p.isi)), el('span', { class: 'petunjuk' }, `Pesanan ${p.id}, ${rupiah(p.total)}`)), status(p)));
   await isiDengan(tempat, {
     kerangka: kerangkaBaris(), ambil: () => minta('GET', '/pesanan'), gagal: 'Daftar pesanan belum bisa dibuka',
     tampil: ({ pesanan }) => {
       if (!pesanan.length) return kosong('Belum ada pesanan', el('a', { class: 'tombol', href: '/' }, 'Lihat kue'));
-      const daftar = el('ul', { class: 'daftar' }, pesanan.map(baris));
-      return [daftar, muatLagi(daftar, pesanan, 20, '/pesanan', baris)];
+      const daftar = el('ul', { class: 'daftar' }, pesanan.map(barisPesanan));
+      return [daftar, muatLagi(daftar, pesanan, 20, '/pesanan', barisPesanan)];
     },
   });
 }

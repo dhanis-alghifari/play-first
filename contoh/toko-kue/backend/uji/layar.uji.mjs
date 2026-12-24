@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test, { after } from 'node:test';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
-import { HALAMAN } from '../sumber/halaman.mjs';
+import { HALAMAN, cariHalaman } from '../sumber/halaman.mjs';
 import { JUMAT, KAMIS, MINGGU, PASSWORD, SABTU, hitung, tokoUntukTes } from './bantuan.mjs';
 
 // Chrome yang sudah ada di komputer. Tidak ada browser yang diunduh. CHROME bisa diisi letaknya sendiri.
@@ -18,6 +18,7 @@ const uji = (nama, kerja) => test(nama, { skip: tanpa }, kerja);
 
 const pagi = '2026-12-24T03:00:00Z';
 const toko = await tokoUntukTes({ mulai: pagi, layar: true });
+const rancangan = (nama) => readFileSync(new URL(`../../rancangan/${nama}`, import.meta.url), 'utf8');
 const HP = { width: 390, height: 844 };
 const semuaGalat = [];
 
@@ -420,6 +421,84 @@ uji('jam HP dan zona waktu pembeli tidak menggeser tanggal', async (t) => {
   assert.equal(pesanan.untuk_tanggal > KAMIS, true);
 });
 
+// Kontras seperti yang benar-benar tampil: warna tulisan dibandingkan dengan semua lapisan di belakangnya.
+// Tombol mati yang dipudarkan tidak dihitung, tetapi tombol yang sedang menunggu tetap dihitung.
+const sulitDibaca = (p) => p.evaluate(() => {
+  const angka = (c) => { const [r, g, b, a = 1] = c.match(/[\d.]+/g).map(Number); return [r, g, b, a]; };
+  const campur = ([r, g, b, a], bawah) => [r, g, b].map((x, i) => x * a + bawah[i] * (1 - a));
+  const terang = (c) => { const [r, g, b] = c.map((x) => { const v = x / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const hasil = new Set();
+  const jalan = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (jalan.nextNode()) {
+    const e = jalan.currentNode.parentElement;
+    if (!jalan.currentNode.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest('noscript, .lompat, option')) continue;
+    const mati = e.closest(':disabled:not([aria-busy])');
+    if (mati && getComputedStyle(mati).opacity !== '1') continue;
+    const lapisan = [];
+    let pudar = 1;
+    for (let x = e; x; x = x.parentElement) { const s = getComputedStyle(x); lapisan.unshift(angka(s.backgroundColor)); pudar *= Number(s.opacity); }
+    const latar = lapisan.reduce((bawah, w) => campur(w, bawah), [255, 255, 255]);
+    const s = getComputedStyle(e);
+    const [r, g, b, a] = angka(s.color);
+    const [x, y] = [terang(campur([r, g, b, a * pudar], latar)), terang(latar)].sort((m, n) => n - m);
+    const nilai = (x + 0.05) / (y + 0.05);
+    const besar = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && Number(s.fontWeight) >= 700);
+    if (nilai < (besar ? 3 : 4.5)) hasil.add(`"${jalan.currentNode.data.trim().slice(0, 30)}" kontrasnya ${nilai.toFixed(2)}`);
+  }
+  return [...hasil];
+});
+
+uji('lembar komponen: isinya sama dengan rancangan, mudah dibaca, dan muat di HP', async (t) => {
+  const p = await hp(t, { ukuran: { width: 320, height: 800 } });
+  await p.ke('/layar/komponen.html');
+  await p.locator('[data-komponen]').first().waitFor();
+  const lembar = await p.evaluate(() => [...document.querySelectorAll('[data-komponen]')].map((k) => [k.dataset.komponen, ...[...k.querySelectorAll('[data-keadaan]')].map((x) => x.dataset.keadaan)]));
+  const tabel = rancangan('design-system.md').split('| Komponen |')[1].split('\n').slice(2).filter((b) => b.startsWith('|')).map((b) => { const [, nama, , keadaan] = b.split('|').map((x) => x.trim()); return [nama, ...keadaan.split(', ')]; });
+  assert.deepEqual(lembar, tabel);
+  assert.deepEqual(await sulitDibaca(p), []);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'melebar');
+  await p.tekan('Buka contohnya');
+  await p.lihat('Batalkan pesanan ini?');
+  assert.deepEqual(await sulitDibaca(p), []);
+});
+uji('ditekan, fokus, menunggu, dan mati terlihat berbeda dari biasa', async (t) => {
+  const p = await hp(t);
+  await p.ke('/layar/komponen.html');
+  await p.locator('[data-komponen]').first().waitFor();
+  const sama = await p.evaluate(() => [...document.querySelectorAll('[data-komponen]')].flatMap((k) => {
+    const rupa = (keadaan) => {
+      const e = k.querySelector(`[data-keadaan="${keadaan}"] :is(button, input)`);
+      if (!e) return null;
+      const s = getComputedStyle(e);
+      return [s.backgroundColor, s.color, s.borderColor, s.opacity, s.outlineStyle, s.outlineWidth].join();
+    };
+    const biasa = rupa('biasa') ?? rupa('kosong');
+    return ['ditekan', 'fokus', 'menunggu', 'mati', 'dipilih', 'penuh', 'libur', 'salah'].filter((n) => rupa(n) && rupa(n) === biasa).map((n) => `${k.dataset.komponen}: ${n}`);
+  }));
+  assert.deepEqual(sama, []);
+  // Yang ditekan jari sungguhan juga berubah, bukan hanya gambarnya di lembar.
+  const tombolnya = p.locator('[data-komponen="Tombol utama"] [data-keadaan="biasa"] button');
+  const warna = () => tombolnya.evaluate((e) => getComputedStyle(e).backgroundColor);
+  const sebelum = await warna();
+  await tombolnya.scrollIntoViewIfNeeded();
+  const k = await tombolnya.boundingBox();
+  await p.mouse.move(k.x + 9, k.y + 9);
+  await p.mouse.down();
+  await p.waitForFunction(([e, w]) => getComputedStyle(e).backgroundColor !== w, [await tombolnya.elementHandle(), sebelum]);
+  await p.mouse.up();
+});
+test('warna di ikon dan bilah browser sama dengan warna toko, dan lembar komponen tertutup di toko sungguhan', () => {
+  const utama = JSON.parse(rancangan('tokens.json')).color.utama.$value;
+  const layar = (nama) => readFileSync(new URL(`../../layar/${nama}`, import.meta.url), 'utf8');
+  assert.deepEqual(new Set(layar('ikon.svg').match(/#[0-9a-f]{6}/g)), new Set([utama]));
+  assert.match(layar('index.html'), new RegExp(`theme-color" content="${utama}"`));
+  for (const nama of ['komponen.html', 'komponen.js', 'komponen.css']) {
+    const minta = { method: 'GET', url: `/layar/${nama}`, headers: {} };
+    assert.equal(cariHalaman(minta), null);
+    assert.equal(cariHalaman(minta, { latihan: true }).status, 200);
+  }
+});
+
 uji('semua halaman muat di HP kecil, HP biasa, dan laptop, dengan tombol yang cukup besar', async (t) => {
   const ani = await pembeli('Anindita Putri Kusumawardhani');
   const pesanan = await toko.pesan(ani, SABTU, { alamat: `Jalan ${'Panjang'.repeat(30)}` });
@@ -445,6 +524,7 @@ uji('semua halaman muat di HP kecil, HP biasa, dan laptop, dengan tombol yang cu
         for (const e of document.querySelectorAll('input, select, textarea')) if (!e.labels?.length && !e.getAttribute('aria-label')) daftar.push(`${e.name} tanpa nama`);
         return daftar;
       });
+      if (lebar === 390) masalah.push(...await sulitDibaca(p));
       assert.deepEqual(masalah, [], `${a} di lebar ${lebar}`);
     }
   })));

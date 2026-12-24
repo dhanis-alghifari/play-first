@@ -14,8 +14,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { kontras } from './kontras.mjs';
-import { cekBentukToken } from './token.mjs';
+import { cekBentukToken, cekKontras, warnaToken } from './token.mjs';
 import { MINIMAL_ORANG, cekOrang } from './orang.mjs';
 import { bacaToko, daftarId } from './model.mjs';
 import { belumDicatat, keputusan, wajibSekarang } from './saran.mjs';
@@ -135,31 +134,20 @@ function cekTampilan({ folder, spec }) {
   return [...masalah, ...tanpaTautan.map((sel) => `${nama}: referensi "${sel[0]}" belum punya tautan`), ...cekGaleri(folder, spec)];
 }
 
-function warnaToken(token) {
-  const nilai = token?.$value;
-  const hex = typeof nilai === 'string' ? nilai : nilai?.hex;
-  return /^#[0-9a-f]{6}$/i.test(hex ?? '') ? hex.toLowerCase() : null;
-}
 function cekDesignSystem({ folder, spec }) {
   const masalah = cekTabel(baca(folder, 'rancangan/design-system.md'), 'rancangan/design-system.md', 'Komponen', { baris: 5, kolom: 3 });
   const teks = baca(folder, 'rancangan/tokens.json');
   if (teks === null) return [...masalah, 'rancangan/tokens.json belum ada'];
   let token;
   try { token = JSON.parse(teks); } catch (error) { return [...masalah, `rancangan/tokens.json tidak bisa dibaca: ${error.message}`]; }
-  const warna = (nama) => warnaToken(token.color?.[nama]);
+  const warna = (nama) => warnaToken(token, nama);
   for (const nama of ['utama', 'tulisan-di-utama', 'tulisan', 'latar']) {
     if (!warna(nama)) masalah.push(`tokens.json: color.${nama} harus ada dan berbentuk "#rrggbb"`);
-  }
-  for (const [atas, bawah] of [['tulisan-di-utama', 'utama'], ['tulisan', 'latar']]) {
-    if (warna(atas) && warna(bawah)) {
-      const nilai = kontras(warna(atas), warna(bawah));
-      if (nilai < 4.5) masalah.push(`tokens.json: ${atas} di atas ${bawah} kontrasnya ${nilai.toFixed(1)}, minimal 4.5`);
-    }
   }
   for (const grup of ['font', 'spacing', 'radius']) if (!token[grup]) masalah.push(`tokens.json: grup "${grup}" belum ada`);
   const dipilih = keputusan(spec).get('warna-utama')?.match(/#[0-9a-f]{6}/i)?.[0].toLowerCase();
   if (dipilih && warna('utama') && dipilih !== warna('utama')) masalah.push(`tokens.json: color.utama ${warna('utama')} berbeda dari keputusan warna-utama ${dipilih}`);
-  return [...masalah, ...cekBentukToken(token), ...cekKeadaan(folder, spec)];
+  return [...masalah, ...cekKontras(token), ...cekBentukToken(token), ...cekKeadaan(folder, spec)];
 }
 
 const namaTabelSql = (sql) => new Set([...(sql ?? '').matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?(?:\w+\.)?"?(\w+)"?/gi)].map((c) => c[1].toLowerCase()));
@@ -422,6 +410,8 @@ function jalurCepat(bahan) {
   };
   catat('Kejadian yang dimainkan', cekKejadian(folder, 'cepat'));
   for (const [nama, periksa] of PERIKSA_CEPAT) catat(nama, periksa(bahan));
+  // Tidak wajib sebelum membangun, tetapi kalau sudah ditulis harus benar.
+  if (existsSync(join(folder, 'rancangan/tokens.json'))) catat('Design system', cekDesignSystem(bahan));
   const uji = cekUji(bahan, false);
   if (!uji.ada) laporan.push('BELUM Uji kebutuhan (rancangan/uji.md)');
   else if (uji.masalah.length) catat('Uji kebutuhan', uji.masalah);

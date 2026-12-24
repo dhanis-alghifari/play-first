@@ -1,0 +1,42 @@
+/* Dibuat dari rancangan/tokens.json oleh gaya.mjs. Jangan diubah di sini. Ubah tokens.json, lalu jalankan gaya.mjs tulis. */
+:root {
+  --warna-utama: #8a2f2b; /* Tombol utama, tautan, dan angka penting */
+  --warna-utama-ditekan: #6a211e; /* Tombol utama saat ditekan atau menunggu */
+  --warna-utama-lembut: #f8eceb; /* Tombol kedua saat ditekan atau menunggu */
+  --warna-tulisan-di-utama: #ffffff;
+  --warna-tulisan: #231d1c;
+  --warna-tulisan-redup: #675d5b; /* Keterangan, bukan isi utama */
+  --warna-latar: #ffffff;
+  --warna-latar-lembut: #f4f1f1; /* Kotak memuat, belakang foto, dan tanggal yang tidak bisa dipilih */
+  --warna-garis: #ddd5d4; /* Pemisah dan pinggir kartu */
+  --warna-garis-isian: #8d8280; /* Pinggir kolom isian, harus terlihat jelas */
+  --warna-berhasil: #17663f;
+  --warna-berhasil-lembut: #e6f3ec;
+  --warna-gagal: #a8281b; /* Pesan gagal dan tombol yang menghapus */
+  --warna-gagal-ditekan: #841c12;
+  --warna-gagal-lembut: #fdeeec;
+  --warna-tulisan-di-gagal: #ffffff;
+  --warna-tunggu: #7a4b00; /* Menunggu bayar, dan hari yang penuh */
+  --warna-tunggu-lembut: #fdf2dc;
+  --warna-info: #2b4a7a; /* Keterangan, dikirim, dan garis fokus */
+  --warna-info-lembut: #eaf0f9;
+  --huruf-utama: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* Huruf bawaan HP, jadi tidak ada yang diunduh */
+  --huruf-kecil: 0.8125rem;
+  --huruf-keterangan: 0.9375rem;
+  --huruf-isi: 1rem;
+  --huruf-sedang: 1.125rem;
+  --huruf-bagian: 1.25rem;
+  --huruf-judul: 1.75rem;
+  --huruf-angka-besar: 2.25rem; /* Jumlah kue yang harus dibuat, dibaca dari jauh di dapur */
+  --jarak-tipis: 4px;
+  --jarak-kecil: 8px;
+  --jarak-rapat: 12px;
+  --jarak-sedang: 16px;
+  --jarak-besar: 24px;
+  --jarak-bagian: 40px;
+  --sudut-kecil: 8px; /* Label status dan kotak kalender */
+  --sudut-tombol: 12px;
+  --sudut-kartu: 12px;
+  --sudut-kotak: 16px; /* Kotak pertanyaan */
+  --sudut-penuh: 999px; /* Tombol kategori dan angka keranjang */
+}

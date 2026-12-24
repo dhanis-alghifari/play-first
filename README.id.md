@@ -202,6 +202,8 @@ Tesnya membuka halaman itu di browser dan menekan tombolnya. Di salah satu tesny
 | 5 kejadian | 5 | 0 | 0 |
 | 16 pengaman | 13 | 3 | 0 |
 
+Semua warna dan ukuran halamannya datang dari [design system](contoh/toko-kue/rancangan/design-system.md). Ganti satu warna di satu file, dan seluruh toko ikut berubah. Sebuah skrip mencari warna yang tidak ada di design system, dan tulisan yang sulit dibaca.
+
 [Hasil lengkapnya](contoh/toko-kue/rancangan/hasil-uji.md) bisa dibaca per kasus. Dua kasus yang belum diuji membutuhkan orang sungguhan. Pembayaran dan emailnya masih latihan.
 
 ## Apa bedanya

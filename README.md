@@ -157,6 +157,8 @@ The tests open the pages in a browser and click the buttons. In one test, 100 cu
 | 5 incidents | 5 | 0 | 0 |
 | 16 safeguards | 13 | 3 | 0 |
 
+The pages get all their colors and sizes from the [design system](contoh/toko-kue/rancangan/design-system.md). If you change one color in one file, the full shop changes. A script finds colors that are not in the design system. It also finds text that is difficult to read.
+
 The two cases that are not tested need real people. The [full result](contoh/toko-kue/rancangan/hasil-uji.md) and the pages are in Indonesian. The payments and the email are for practice only.
 
 ## The stages

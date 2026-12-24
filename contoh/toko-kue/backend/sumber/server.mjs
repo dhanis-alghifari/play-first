@@ -66,7 +66,7 @@ export function buatServer(app) {
       jawaban.writeHead(status, { ...KEPALA, 'content-type': 'application/json; charset=utf-8', 'content-length': badan.length, ...kepala }).end(badan);
     };
     try {
-      const halaman = cariHalaman(permintaan);
+      const halaman = cariHalaman(permintaan, { latihan: app.tanpaHttps });
       if (halaman) { jawaban.writeHead(halaman.status, { ...KEPALA, ...halaman.kepala }).end(halaman.isi); return; }
       const { hasil, simpan } = await layani(app, permintaan);
       if (hasil.berkas) { kirim(200, hasil.berkas, { 'content-type': hasil.jenis, 'cache-control': simpan }); return; }

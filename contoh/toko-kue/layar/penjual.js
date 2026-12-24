@@ -47,6 +47,10 @@ export async function yangDibuat({ wadah, kueri }) {
   });
 }
 
+// Satu hari di kalender penjual.
+export const kotakHari = (j, { lewat, dipilih, saatTekan }) => el('button', { type: 'button', class: `hari-jadwal${j.libur ? ' libur' : j.terisi >= j.batas ? ' penuh' : ''}`, disabled: lewat, 'aria-pressed': String(dipilih), 'data-tanggal': j.tanggal, 'aria-label': `${tanggalPanjang(j.tanggal)}, ${j.libur ? 'libur' : `${j.terisi} dari ${j.batas} pesanan`}`, onclick: saatTekan },
+  el('strong', null, angkaTanggal(j.tanggal)), el('span', null, j.libur ? 'Libur' : `${j.terisi}/${j.batas}`));
+
 export async function aturJadwal({ wadah, kueri }) {
   const kini = hariIniDiToko();
   const bulan = /^20\d\d-(0[1-9]|1[0-2])$/.test(kueri.get('bulan') ?? '') ? kueri.get('bulan') : kini.slice(0, 7);
@@ -61,11 +65,7 @@ export async function aturJadwal({ wadah, kueri }) {
       const kalender = el('div', { class: 'kalender' });
       const gambar = (dipilih) => {
         const awal = (new Date(`${jadwal[0].tanggal}T00:00:00Z`).getUTCDay() + 6) % 7;
-        kalender.replaceChildren(...['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((h) => el('span', { class: 'nama-hari', 'aria-hidden': 'true' }, h)), ...Array.from({ length: awal }, () => el('span')), ...jadwal.map((j) => {
-          const penuh = j.terisi >= j.batas;
-          return el('button', { type: 'button', class: `hari-jadwal${j.libur ? ' libur' : penuh ? ' penuh' : ''}`, disabled: j.tanggal < kini, 'aria-pressed': String(j.tanggal === dipilih), 'data-tanggal': j.tanggal, 'aria-label': `${tanggalPanjang(j.tanggal)}, ${j.libur ? 'libur' : `${j.terisi} dari ${j.batas} pesanan`}`, onclick: () => { gambar(j.tanggal); atur(j); } },
-            el('strong', null, angkaTanggal(j.tanggal)), el('span', null, j.libur ? 'Libur' : `${j.terisi}/${j.batas}`));
-        }));
+        kalender.replaceChildren(...['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((h) => el('span', { class: 'nama-hari', 'aria-hidden': 'true' }, h)), ...Array.from({ length: awal }, () => el('span')), ...jadwal.map((j) => kotakHari(j, { lewat: j.tanggal < kini, dipilih: j.tanggal === dipilih, saatTekan: () => { gambar(j.tanggal); atur(j); } })));
       };
       const atur = (j, pesan) => {
         const batas = kolom('batas', 'Batas pesanan', { jenis: 'number', min: 0, max: 1000, inputmode: 'numeric', isi: String(j.batas), petunjuk: `Sudah terisi ${j.terisi} pesanan.` });

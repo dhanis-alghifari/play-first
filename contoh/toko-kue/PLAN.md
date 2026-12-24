@@ -9,7 +9,7 @@ Contoh aplikasinya sudah dibangun dari rancangan ini. Pembayaran dan emailnya ma
 - **Database:** buku catatan toko. Saran: PostgreSQL yang diurus penyedia layanan.
 - **Layanan pembayaran:** pihak luar yang menarik dan mengembalikan uang.
 
-Tampilan tidak pernah mengubah database langsung. Rinciannya ada di [tampilan](rancangan/tampilan.md), [frontend](rancangan/frontend.md), [backend](rancangan/backend.md), [keamanan](rancangan/keamanan.md), dan [uji kebutuhan](rancangan/uji.md).
+Tampilan tidak pernah mengubah database langsung. Rinciannya ada di [tampilan](rancangan/tampilan.md), [design system](rancangan/design-system.md), [frontend](rancangan/frontend.md), [backend](rancangan/backend.md), [keamanan](rancangan/keamanan.md), dan [uji kebutuhan](rancangan/uji.md).
 
 ## Desain database
 

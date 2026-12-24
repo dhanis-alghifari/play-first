@@ -80,9 +80,10 @@ export function tombol(teks, { tunggu = 'Sebentar...', kelas = '', jenis = 'butt
   b.kerjakan = async (...isi) => {
     if (b.disabled) return;
     b.disabled = true;
+    b.setAttribute('aria-busy', 'true');
     const lama = [...b.childNodes];
     b.replaceChildren(tunggu);
-    try { return await kerja(...isi); } finally { b.replaceChildren(...lama); b.disabled = false; }
+    try { return await kerja(...isi); } finally { b.replaceChildren(...lama); b.removeAttribute('aria-busy'); b.disabled = false; }
   };
   if (jenis === 'button') b.addEventListener('click', () => b.kerjakan());
   return b;

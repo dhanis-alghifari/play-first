@@ -36,6 +36,8 @@ Kerjakan tanpa bertanya lagi:
 
 Lalu tanya: setuju mulai membangun, ganti salah satu, atau belajar pelan-pelan dulu?
 
+Design system belum ditulis di jalur ini. Saat membangun, tulis dari keputusannya sebelum membuat halaman pertama, sesuai [membangun.md](membangun.md).
+
 Saat membangun, setiap baris di `rancangan/uji.md` dan setiap kejadian menjadi tes. Pengguna belum memainkannya, jadi tunjukkan hasil tesnya sebelum bilang selesai.
 
 ## Pindah jalur

@@ -143,6 +143,8 @@ Kalau DITOLAK, perbaiki sesuai alasannya. Jangan menghapus kejadian, mengarang k
 ## Setelah semua tahap
 Kalau hasilnya DITERIMA, tunjukkan ringkasan satu layar: apa yang akan dibuat dulu, apa yang ditunda, dan apa yang belum diputuskan. Katakan bahwa yang lulus adalah rancangannya, belum aplikasinya. Lalu tanya apakah pengguna setuju mulai membangun. Kalau setuju, ikuti [membangun.md](references/membangun.md) dan urutan di PLAN.md, satu bagian kecil setiap kali, dengan aturan di CLAUDE.md proyek.
 
+Warna dan ukuran di aplikasi asli diambil dari `rancangan/tokens.json` lewat `scripts/gaya.mjs`, bukan diketik ulang. Caranya ada di [membangun.md](references/membangun.md).
+
 Setelah ada tes di aplikasi asli, cocokkan hasilnya dengan rancangan, lalu tunjukkan apa yang LULUS, BARU SEBAGIAN, BELUM DIUJI, dan GAGAL:
 ```sh
 node "${CLAUDE_SKILL_DIR}/scripts/hasil-uji.mjs" <folder proyek> <file hasil tes TAP atau JUnit XML>

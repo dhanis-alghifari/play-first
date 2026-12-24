@@ -2,6 +2,8 @@
 // tokens.json memakai bentuk pendek ("16px", "#27408b"). FigCraft membaca bentuk itu langsung.
 // Impor bawaan Figma meminta bentuk panjang: ukuran { value, unit } dan warna dengan angka RGB.
 
+import { kontras } from './kontras.mjs';
+
 export function daftarToken(isi, jalan = [], jenis) {
   const hasil = [];
   const jenisGrup = isi?.$type ?? jenis;
@@ -70,3 +72,29 @@ export function bandingkan(asli, dariFigma) {
     baru: [...b.keys()].filter((nama) => !a.has(nama)),
   };
 }
+
+const hexToken = (token) => {
+  const nilai = token?.$value;
+  const hex = typeof nilai === 'string' ? nilai : nilai?.hex;
+  return /^#[0-9a-f]{6}$/i.test(hex ?? '') ? hex.toLowerCase() : null;
+};
+export const warnaToken = (isi, nama) => hexToken(isi?.color?.[nama]);
+// Pasangan yang pasti bertemu di layar, dibaca dari namanya. "tulisan-di-utama" selalu ada di atas "utama",
+// dan "gagal" selalu ada di atas "gagal-lembut". Batas 4,5 untuk tulisan dan 3 untuk pinggir kolom isian.
+export function pasanganKontras(isi) {
+  const nama = Object.keys(isi?.color ?? {}).filter((n) => !n.startsWith('$'));
+  const ada = new Set(nama);
+  const pasangan = [];
+  for (const latar of ['latar', 'latar-lembut']) for (const atas of ['tulisan', 'tulisan-redup']) pasangan.push([atas, latar, 4.5]);
+  for (const atas of ['utama', 'berhasil', 'gagal']) pasangan.push([atas, 'latar', 4.5]);
+  for (const n of nama) {
+    if (n.startsWith('tulisan-di-')) for (const akhir of ['', '-ditekan']) pasangan.push([n, n.slice(11) + akhir, 4.5]);
+    if (n.endsWith('-lembut') && n !== 'latar-lembut') pasangan.push([n.slice(0, -7), n, 4.5]);
+  }
+  pasangan.push(['garis-isian', 'latar', 3]);
+  return pasangan.filter(([a, b]) => ada.has(a) && ada.has(b) && warnaToken(isi, a) && warnaToken(isi, b))
+    .map(([atas, bawah, batas]) => ({ atas, bawah, batas, nilai: kontras(warnaToken(isi, atas), warnaToken(isi, bawah)) }));
+}
+// Dibulatkan ke bawah, supaya 4,48 tidak tertulis 4,5 lalu tetap ditolak.
+export const cekKontras = (isi) => pasanganKontras(isi).filter((p) => p.nilai < p.batas)
+  .map((p) => `tokens.json: ${p.atas} di atas ${p.bawah} kontrasnya ${(Math.floor(p.nilai * 10) / 10).toFixed(1)}, minimal ${p.batas}`);

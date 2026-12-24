@@ -26,6 +26,8 @@ npm run latihan -- hp
 
 Buka alamat yang muncul di terminal. Selama perintah itu berjalan, semua orang di Wi-Fi yang sama bisa membuka toko latihan ini, jadi pakai Wi-Fi rumah dan data karangan.
 
+Semua tombol, kartu, dan pesan toko bisa dilihat sekaligus di `http://localhost:4000/layar/komponen.html`. Lembar ini hanya ada di toko latihan.
+
 Isi toko latihan tersimpan di folder `.latihan`. Hapus folder itu untuk mulai dari awal. Email yang "terkirim" ada di `.latihan/email`.
 
 ## Jalankan tesnya
@@ -48,7 +50,7 @@ Baca hasil terakhirnya di [rancangan/hasil-uji.md](../rancangan/hasil-uji.md).
 
 | Bagian | Tugasnya |
 |---|---|
-| `../layar/` | Halaman yang dilihat pembeli dan penjual. Warna dan jaraknya di `gaya.css` |
+| `../layar/` | Halaman yang dilihat pembeli dan penjual. Warna dan jaraknya datang dari [tokens.json](../rancangan/tokens.json) |
 | `sumber/halaman.mjs` | Alamat halaman, dan aturan bahwa hanya kode toko ini yang boleh berjalan |
 | `sumber/pintu.mjs` | Daftar semua pintu dan siapa yang boleh |
 | `sumber/server.mjs` | Memeriksa siapa yang meminta, lalu meneruskan ke pintunya |

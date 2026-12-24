@@ -1,6 +1,24 @@
 // Rak toko: pilih tanggal kirim, lalu kue.
 import { MAKS_JUMLAH, bacaKeranjang, el, foto, isiDengan, jumlahKeranjang, kosong, minta, pergi, pilihTanggal, rupiah, simpanKeranjang, tanggalPanjang, tanggalPendek, tombol, totalKeranjang } from './alat.js';
 
+// Satu kue di rak. jumlah() membaca keranjang, dan ubah(selisih) mengubahnya.
+export function kartuKue(b, { segera, jumlah, ubah }) {
+  const tempat = el('div', { class: 'atur-jumlah' });
+  const tekan = (selisih) => {
+    ubah(selisih);
+    gambar();
+    tempat.querySelector(selisih < 0 ? 'button' : 'button:last-of-type')?.focus();
+  };
+  const gambar = () => {
+    const ada = jumlah();
+    tempat.replaceChildren(...(ada
+      ? [el('button', { type: 'button', class: 'bulat', 'aria-label': `Kurangi ${b.nama}`, onclick: () => tekan(-1) }, '−'), el('span', { 'aria-live': 'polite' }, String(ada)), el('button', { type: 'button', class: 'bulat', 'aria-label': `Tambah ${b.nama}`, disabled: ada >= MAKS_JUMLAH, onclick: () => tekan(1) }, '+')]
+      : [el('button', { type: 'button', class: 'kedua', 'aria-label': `Tambah ${b.nama} ke keranjang`, onclick: () => tekan(1) }, 'Tambah')]));
+  };
+  gambar();
+  return el('li', { class: 'kartu' }, foto(b.foto_url, b.nama, { segera }), el('div', { class: 'kartu-isi' }, el('h3', null, b.nama), b.keterangan && el('p', { class: 'petunjuk' }, b.keterangan), el('p', { class: 'harga' }, rupiah(b.harga)), tempat));
+}
+
 export async function rak({ wadah, bawah, kueri, masihDiSini }) {
   const [cari, kategori] = [kueri.get('cari') ?? '', kueri.get('kategori') ?? ''];
   const tempatTanggal = el('section', { class: 'kapan', 'aria-labelledby': 'judul-kapan' });
@@ -27,27 +45,18 @@ export async function rak({ wadah, bawah, kueri, masihDiSini }) {
     tulisBatas(masih ? k.tanggal : null);
     return [el('h1', { id: 'judul-kapan' }, 'Mau dikirim kapan?'), pilihTanggal(tanggal, masih ? k.tanggal : null, (t) => { simpanKeranjang({ ...bacaKeranjang(), tanggal: t }); tulisBatas(t); gambarBawah(); }), batas];
   }
-  const kartu = (b, i) => {
-    const tempat = el('div', { class: 'atur-jumlah' });
-    const ubah = (selisih) => {
+  const kartu = (b, i) => kartuKue(b, {
+    segera: i < 4,
+    jumlah: () => bacaKeranjang().isi.find((x) => x.id === b.id)?.jumlah ?? 0,
+    ubah: (selisih) => {
       const k = bacaKeranjang();
       const ada = k.isi.find((x) => x.id === b.id);
       if (ada) ada.jumlah += selisih; else k.isi.push({ id: b.id, nama: b.nama, harga: b.harga, foto_url: b.foto_url, jumlah: 1, permintaan: '' });
       k.isi = k.isi.filter((x) => x.jumlah > 0);
       simpanKeranjang(k);
       gambarBawah();
-      gambar();
-      tempat.querySelector(selisih < 0 ? 'button' : 'button:last-of-type')?.focus();
-    };
-    const gambar = () => {
-      const ada = bacaKeranjang().isi.find((x) => x.id === b.id);
-      tempat.replaceChildren(...(ada
-        ? [el('button', { type: 'button', class: 'bulat', 'aria-label': `Kurangi ${b.nama}`, onclick: () => ubah(-1) }, '−'), el('span', { 'aria-live': 'polite' }, String(ada.jumlah)), el('button', { type: 'button', class: 'bulat', 'aria-label': `Tambah ${b.nama}`, disabled: ada.jumlah >= MAKS_JUMLAH, onclick: () => ubah(1) }, '+')]
-        : [el('button', { type: 'button', class: 'kedua', 'aria-label': `Tambah ${b.nama} ke keranjang`, onclick: () => ubah(1) }, 'Tambah')]));
-    };
-    gambar();
-    return el('li', { class: 'kartu' }, foto(b.foto_url, b.nama, { segera: i < 4 }), el('div', { class: 'kartu-isi' }, el('h3', null, b.nama), b.keterangan && el('p', { class: 'petunjuk' }, b.keterangan), el('p', { class: 'harga' }, rupiah(b.harga)), tempat));
-  };
+    },
+  });
   const kueriKue = (sebelum) => new URLSearchParams(Object.entries({ cari, kategori, sebelum }).filter(([, v]) => v));
   function gambarKue(data) {
     tempatKategori.replaceChildren(...(data.kategori.length > 1 ? ['', ...data.kategori].map((n) => el('a', { class: 'pil', href: alamat({ kategori: n, cari: '' }), 'aria-current': n === kategori && !cari ? 'true' : null }, n || 'Semua')) : []));

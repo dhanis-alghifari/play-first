@@ -2,7 +2,7 @@
 
 Tanggal kirim ada paling atas, sebelum kuenya. Kue dibuat setelah dipesan, jadi pertanyaan pertama pembeli adalah apakah harinya masih bisa.
 
-Gayanya mengikuti keputusan di SPEC.md: banyak kue sekaligus, tombol kategori, tenang, sudut lembut, jarak lega, dan warna utama #8a2f2b. Semua warna dan jarak ada di bagian atas [gaya.css](../layar/gaya.css).
+Gayanya mengikuti keputusan di SPEC.md: banyak kue sekaligus, tombol kategori, tenang, sudut lembut, jarak lega, dan warna utama #8a2f2b. Semua warna dan jaraknya ada di [design-system.md](design-system.md).
 
 ## Halaman
 

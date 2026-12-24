@@ -1,6 +1,6 @@
 # Hasil uji aplikasi asli
 
-Ditulis oleh play-first dari `hasil.tap`, hasil tes 2026-12-24 pukul 23.41 WIB. Jangan diubah dengan tangan. Jalankan tesnya lagi, lalu buat ulang file ini.
+Ditulis oleh play-first dari `hasil-tes.tap`, hasil tes 2026-12-25 pukul 06.38 WIB. Jangan diubah dengan tangan. Jalankan tesnya lagi, lalu buat ulang file ini.
 
 | | LULUS | BARU SEBAGIAN | BELUM DIUJI | GAGAL |
 |---|---|---|---|---|

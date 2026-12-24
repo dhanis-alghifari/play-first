@@ -1,0 +1,15 @@
+/* Susunan lembar contoh. Rupa komponennya sendiri tetap dari gaya.css. */
+.contoh { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: var(--jarak-besar) var(--jarak-sedang); align-items: start; margin-top: var(--jarak-sedang); }
+.contoh.luas { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.contoh figure { margin: 0; min-width: 0; }
+.contoh figcaption { margin-bottom: var(--jarak-kecil); color: var(--warna-tulisan-redup); font-size: var(--huruf-kecil); }
+.contoh .kolom, .contoh .kabar { margin-block: 0; }
+.contoh .kosong { padding-block: 0; }
+.contoh .deret-tanggal { padding-inline: 0; margin-inline: 0; }
+.contoh .hari-jadwal { width: 56px; }
+.contoh .baris-abu { margin-top: 0; }
+.warna { height: 64px; border: 1px solid var(--warna-garis); border-radius: var(--sudut-kartu); }
+.warna + strong, .contoh code { display: block; margin-top: var(--jarak-tipis); font-size: var(--huruf-kecil); overflow-wrap: anywhere; }
+.contoh-huruf { line-height: 1.2; }
+.contoh-jarak { height: var(--jarak-sedang); background: var(--warna-utama); }
+.contoh-sudut { width: 64px; height: 64px; border: 2px solid var(--warna-utama); }

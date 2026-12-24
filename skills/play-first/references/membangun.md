@@ -43,6 +43,22 @@ Kerjakan setelah pintu backend-nya lulus. Isi halamannya dari `rancangan/tampila
 
 Coba juga yang tidak enak: internet putus setelah menekan Pesan, harga berubah saat keranjang terbuka, tanggal penuh saat membayar, waktu masuk habis, HP selebar 320 piksel, dan nama yang sangat panjang.
 
+## Design system di aplikasi jadi
+Kerjakan sebelum halaman pertama dibuat. Kalau `rancangan/tokens.json` belum ada, misalnya di jalur Cepat jadi, tulis dulu bersama `rancangan/design-system.md` dari keputusan `warna-utama`, `huruf`, `sudut`, `jarak`, dan `keadaan-*`. Bentuknya ada di [3-design-system.md](3-design-system.md).
+
+```sh
+node <folder skill>/scripts/gaya.mjs <folder proyek> tulis <folder tampilan>/token.css
+node <folder skill>/scripts/gaya.mjs <folder proyek> cek <folder tampilan>
+```
+
+- `tulis` mengubah tokens.json menjadi variabel CSS, contohnya `var(--warna-utama)`. File itu tidak diubah dengan tangan.
+- `cek` menolak warna, ukuran huruf, sudut, dan jarak yang diketik sendiri, nama variabel yang salah ketik, dan warna yang sulit dibaca. Jalankan setelah mengubah tampilan.
+- Kalau memang harus memakai warna luar, misalnya warna resmi layanan lain, tulis alasannya di baris yang sama: `/* di luar design system: warna resmi tombol WhatsApp */`. Alasannya ikut dilaporkan ke pengguna.
+- **Buat satu lembar contoh komponen** yang memakai kode halaman asli, bukan tiruannya. Isinya semua baris di tabel Komponen dengan semua keadaannya. Satu tes membandingkan keduanya. Tutup lembar ini di toko sungguhan.
+- **Ukur kontras di browser juga.** Pengecek hanya membaca nama warnanya. Tulisan yang dipudarkan atau ditumpuk di atas warna lain baru ketahuan setelah tampil.
+
+Yang sering terlewat: tombol yang tidak berubah saat ditekan di HP, dan tulisan "Sebentar..." yang ikut pudar seperti tombol mati padahal sedang dibaca.
+
 ## Pastikan tesnya peka
 Tes yang selalu lulus tidak membuktikan apa-apa. Setelah semuanya lulus, matikan satu aturan penting di salinan kode, misalnya pengecekan jatah, lalu jalankan tesnya. Harus ada yang gagal. Ulangi untuk aturan uang, hak akses, dan stok atau jatah. Kalau tidak ada yang gagal, perkuat tesnya.
 
