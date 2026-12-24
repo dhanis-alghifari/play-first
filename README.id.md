@@ -49,8 +49,8 @@ Mulainya dari kebutuhan. Claude menyarankan kartu mana yang perlu sekarang, teta
 | 1. Kebutuhan | Satu hari di toko, lalu memilah kartu kebutuhan | Apa yang harus bisa dilakukan, dan seberapa baik |
 | 2. Tampilan | Belanja di dua toko, lalu memeriksa semua halaman dari kebutuhanmu | Halaman, alur belanja, dan keadaan yang sering lupa |
 | 3. Design system | Ganti satu warna, lalu melengkapi keadaan tombol, kolom, dan kartu | Warna, huruf, dan komponen, lalu Figma kalau mau |
-| 4. Database | Rebutan stok, bayar dua kali, harga berubah | Apa yang dicatat dan bagaimana catatannya tetap benar |
-| 5. Backend dan keamanan | Menjadi orang iseng di toko sendiri | Hak akses, password, dan kabar pembayaran palsu |
+| 4. Database | Rebutan stok dan bayar dua kali, lalu membongkar nota menjadi catatan | Apa yang dicatat, bagaimana saling terhubung, dan bagaimana tetap benar |
+| 5. Backend dan keamanan | Menjadi orang iseng di toko sendiri, lalu menentukan siapa boleh apa | Hak akses, password, dan kabar pembayaran palsu |
 | 6. Desain sistem | Hari promo dan layanan yang mati | Tetap stabil saat ramai dan saat ada gangguan |
 | 7. Tech stack | Tiga paket melewati satu tahun yang sama | Memilih teknologi dengan alasan |
 | 8. Struktur kode dan aturan AI | Mengubah ongkir dan mengawasi AI | Susunan folder dan cara bekerja dengan AI |
@@ -62,6 +62,16 @@ Dua tahap tambahan, hanya kalau perlu:
 | --- | --- | --- |
 | 10. Kasir, gudang, dan tim | Satu akun dipakai bertiga, stok diketik ulang, internet mati saat antre | Siapa boleh apa, stok yang bisa dilacak, dan bukti kerja |
 | 11. Asisten AI | AI menebak stok, dibujuk memberi diskon, memegang uang, dan gagal tanpa kabar | Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang |
+
+## Merancang database dan backend
+
+Kamu tidak perlu tahu SQL. Kamu mulai dari satu nota belanja, lalu menaruh setiap tulisannya di catatan yang tepat: pembeli, barang, pesanan, atau isi pesanan. Setelah itu kamu melihat peta catatan tokomu. Tekan satu kebutuhan, dan catatan yang dipakainya menyala.
+
+![Peta catatan. Kotak yang menyala adalah catatan yang dipakai untuk memesan dan membayar](docs/id/catatan.png)
+
+Untuk backend, kamu menentukan siapa yang boleh membuka setiap pintu, lalu semua orang mencobanya. Kalau pintunya terlalu longgar, kamu langsung melihat akibatnya.
+
+![Pintu yang terlalu longgar. Pembeli lain bisa membuka pesanan Ani](docs/id/izin.png)
 
 ## Tahap desain
 

@@ -3,7 +3,7 @@
 //
 // Isi toko dibaca dari <folder proyek>/play/toko.json. Untuk setiap tahap ditulis
 // index.html (mesin, selalu diperbarui) dan model.js (isi toko, tidak pernah ditimpa).
-// Tahap yang punya bagian kedua juga mendapat halamannya: pilah (kebutuhan) atau desain (tampilan dan design system).
+// Tahap yang punya bagian kedua juga mendapat halamannya: pilah (kebutuhan) desain (tampilan dan design system), atau rancang (database dan backend).
 // cepat membuat play/cepat/, satu halaman berisi lima kejadian untuk jalur "Cepat jadi".
 // saran menulis di layar semua keputusan yang belum ada di SPEC.md, diisi dengan saran. Tidak mengubah file.
 // uji membuat play/uji/ dari SPEC.md dan rancangan/uji.md, ditulis ulang setiap kali.
@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { ASET, Salah, bacaModel, bacaToko, buatModel, buatModelCepat, daftarId } from './model.mjs';
 import { saranBelumDicatat } from './saran.mjs';
-import { TAHAP, folderTahap } from './tahap.mjs';
+import { NAMA_LANJUTAN, TAHAP, folderTahap } from './tahap.mjs';
 import { JENIS, bacaKasus, cekKasus, daftarKebutuhan, kodeKebutuhan } from './uji.mjs';
 
 // model.js yang sudah ada tidak ditulis ulang. Yang boleh berubah hanya daftar HANYA,
@@ -48,7 +48,7 @@ function siapkanTahap(folder, toko, tahap, hanya) {
   if (tahap.lanjutan) {
     copyFileSync(join(ASET, `${tahap.lanjutan}.html`), join(tujuan, `${tahap.lanjutan}.html`));
     const isi = join(tujuan, `${tahap.lanjutan}.js`);
-    if (!existsSync(isi)) writeFileSync(isi, buatModel(toko, tahap, { isi: tahap.isiLanjutan ?? tahap.lanjutan, nama: tahap.lanjutan === 'pilah' ? 'PlayPilah' : 'PlayDesain' }));
+    if (!existsSync(isi)) writeFileSync(isi, buatModel(toko, tahap, { isi: tahap.isiLanjutan ?? tahap.lanjutan, nama: NAMA_LANJUTAN[tahap.lanjutan] }));
   }
   if (hanya && tahap.mesin !== 'index.html') throw new Salah(`--hanya tidak berlaku untuk tahap ${tahap.id}`);
   if (existsSync(model)) return tambahKejadian(model, tahap, hanya);
@@ -143,7 +143,7 @@ function tulisPeta(folder, toko) {
       alamat: t.id === 'database' ? 'index.html' : `${t.id}/index.html`,
       kejadian: t.mesin === 'index.html',
       id: ada ? daftarId(bacaModel(model)) : null,
-      lanjutan: ada && lanjutan && existsSync(lanjutan) ? { alamat: `${t.id}/${t.lanjutan}.html`, id: daftarId(bacaModel(lanjutan)) } : null,
+      lanjutan: ada && lanjutan && existsSync(lanjutan) ? { alamat: `${t.id === 'database' ? '' : `${t.id}/`}${t.lanjutan}.html`, id: daftarId(bacaModel(lanjutan)) } : null,
     };
   });
   const cepat = join(folder, 'play', 'cepat', 'model.js');

@@ -150,8 +150,8 @@ Start with the requirements. Claude suggests which cards you need now, but you c
 | 1. Requirements | One day in the shop, then you sort the requirement cards | What the app must do, and how well |
 | 2. Screens | Shopping in two different shops, then a check of your own pages | Pages, the shopping flow, and pages that are empty or do not load |
 | 3. Design system | One color change, then the states of each component | Colors, type, and components |
-| 4. Database | Last item, double payment, price change | How to keep records correct |
-| 5. Backend and security | A person who tries to break your shop | Access, passwords, and false payment messages |
+| 4. Database | Last item and double payment, then a receipt that you take apart | What to record, how records connect, and how to keep them correct |
+| 5. Backend and security | A person who tries to break your shop, then who can do what | Access, passwords, and false payment messages |
 | 6. System design | A busy sale day | How to keep the app stable |
 | 7. Tech stack | Three options during the same year | How to select technology |
 | 8. Code and AI rules | One change to the delivery fee | Folder structure and safe work with AI |
@@ -163,6 +163,16 @@ Use these two stages only if you need them:
 | --- | --- | --- |
 | 10. Operations | Three people use one account | Staff roles, stock records, and proof of work |
 | 11. AI assistant | A customer asks the AI for a large discount | What the AI can do, and what a person must approve |
+
+## Design the database and the backend
+
+You do not need to know SQL. You start with one receipt. You put each piece of text into the correct record: customer, item, order, or order lines. Then you see the record map of your shop. Click a requirement to see the records that it uses.
+
+![The record map. The marked boxes are the records for an order and a payment](docs/en/catatan.png)
+
+For the backend, you decide who can open each door. Then everyone tries the door. If the door is too open, you see the result immediately.
+
+![A door that is too open. A different customer can open the order of Ani](docs/en/izin.png)
 
 ## The design stages
 

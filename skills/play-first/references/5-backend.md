@@ -10,6 +10,12 @@ node <folder skill>/scripts/siapkan.mjs <folder proyek> backend
 ```
 Kejadiannya: harga diubah dari browser, password ditebak, catatan pengguna dicuri, pembeli membuka halaman penjual, ulasan berisi kode, kabar bayar palsu. Semuanya aturan wajib. Yang boleh dipilih hanya sisi bisnisnya.
 
+**Bagian 2, siapa boleh apa** (`rancang.html`). Pengguna mengatur lima pintu untuk tamu, pemilik pesanan, pembeli lain, dan penjual, lalu melihat semua orang mencobanya. Setelah itu: perpindahan status pesanan, pembatalan setelah lunas, server yang mati di tengah pekerjaan, dan pesanan yang terkirim dua kali. Di akhir ada daftar pintu dari kebutuhan "Wajib sekarang", jadi siapkan juga tahap `kebutuhan`.
+
+- Baris `izin-...` menentukan kolom "Siapa yang boleh". Jangan membuka pintu lebih lebar dari itu.
+- `berhasil-semua` berarti langkahnya berada dalam satu transaksi. `pesan-ulang` berarti permintaannya membawa kunci idempoten.
+- `status-batal-lunas` menentukan urutan status di PLAN.md. Kalau pilihannya butuh halaman baru, tambahkan ke FR dan peta kebutuhan.
+
 Permainan ini simulasi. Jangan memberi pengguna alat atau langkah untuk menyerang situs orang lain. Kalau mereka ingin menguji sungguhan, arahkan ke aplikasi mereka sendiri di laptop atau toko latihan.
 
 ## Tulis: rancangan/backend.md

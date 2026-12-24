@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import { ASET, buatModel } from './model.mjs';
-import { TAHAP, folderTahap, idHalaman } from './tahap.mjs';
+import { NAMA_LANJUTAN, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
 
 const POLA = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib|chosen by the user|recommendation used|mandatory rule)(?!\w)(.*)$/gim;
 export function keputusan(spec) {
@@ -22,7 +22,7 @@ function model(folder, toko, tahap, berkas, pilihan) {
   const lokasi = join(folder, folderTahap(tahap.id), berkas);
   const konteks = vm.createContext({});
   vm.runInContext(existsSync(lokasi) ? readFileSync(lokasi, 'utf8') : buatModel(toko, tahap, pilihan), konteks, { filename: lokasi, timeout: 5000 });
-  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayPilah ?? konteks.PlayDesain;
+  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayPilah ?? konteks.PlayDesain ?? konteks.PlayRancang;
 }
 
 // Setiap baris berisi [cara, kalimat]. T menerjemahkan potongannya, sama seperti di halaman permainan.
@@ -52,11 +52,13 @@ function semuaSaran(folder, toko, tercatat) {
     utama.pertanyaan?.forEach((p) => tambah(p.id, barisPertanyaan(p, T, jawaban, tercatat)));
     if (!tahap.lanjutan) continue;
     const isi = tahap.isiLanjutan ?? tahap.lanjutan;
-    const dua = model(folder, toko, tahap, `${tahap.lanjutan}.js`, { isi, nama: isi === 'pilah' ? 'PlayPilah' : 'PlayDesain' });
+    const dua = model(folder, toko, tahap, `${tahap.lanjutan}.js`, { isi, nama: NAMA_LANJUTAN[tahap.lanjutan] });
     if (isi === 'pilah') {
       ({ kartu } = dua);
       for (const k of kartu) tambah(k.id, [k.pokok ? 'aturan wajib' : 'ikut saran', `${T(TEMPAT[k.pokok ? 'wajib' : k.saran])}. ${T(k.oleh)}: ${T(k.judul)}.`]);
       for (const u of dua.ukuran) tambah(u.id, [u.wajib ? 'aturan wajib' : 'ikut saran', `${T(u.wajib ? u.kalimat : disarankan(u.opsi).kalimat)}.`]);
+    } else if (dua.langkah) {
+      dua.langkah.filter((l) => l.id).forEach((l) => tambah(l.id, barisKejadian(l, T)));
     } else if (isi === 'galeri') {
       // Kartu yang belum tercatat mengikuti sarannya, jadi halamannya juga.
       const perlu = kartu.filter((k) => (tercatat.has(k.id) ? wajibSekarang(k, tercatat) : k.pokok || k.saran === 'wajib'));

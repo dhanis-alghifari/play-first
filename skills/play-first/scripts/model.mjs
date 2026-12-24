@@ -58,11 +58,12 @@ export function bacaToko(folder) {
 export function bacaModel(lokasi) {
   const konteks = vm.createContext({});
   vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi });
-  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayPilah ?? konteks.PlayDesain;
+  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayPilah ?? konteks.PlayDesain ?? konteks.PlayRancang;
 }
 export function daftarId(model) {
   // Isi galeri bergantung pada kartu yang dipilih pengguna, jadi yang dihitung hanya selesai atau belum.
   if (model.papan === 'galeri') return ['galeri-selesai'];
+  if (model.langkah) return model.langkah.filter((l) => l.id).map((l) => l.id);
   return (model.kejadian ?? model.pertanyaan ?? [...model.kartu, ...model.ukuran]).map((x) => x.id);
 }
 

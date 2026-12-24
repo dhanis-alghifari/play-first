@@ -66,8 +66,8 @@ Baca panduan tahapnya tepat sebelum memulai tahap itu, jangan semuanya sekaligus
 | 1 `kebutuhan` | Satu hari di toko, lalu memilah kebutuhan dan memberi ukuran | [1-kebutuhan.md](references/1-kebutuhan.md) |
 | 2 `tampilan` | Belanja di dua toko, lalu memeriksa semua halaman dari kebutuhan sendiri | [2-tampilan.md](references/2-tampilan.md) |
 | 3 `design-system` | Ganti satu warna, lalu melengkapi keadaan komponen. Figma hanya kalau mau | [3-design-system.md](references/3-design-system.md) |
-| 4 `database` | Rebutan stok, bayar dua kali, harga berubah | [4-database.md](references/4-database.md) |
-| 5 `backend` | Menjadi orang iseng di toko sendiri | [5-backend.md](references/5-backend.md) dan [keamanan.md](references/keamanan.md) |
+| 4 `database` | Rebutan stok dan bayar dua kali, lalu membongkar nota menjadi catatan dan petanya | [4-database.md](references/4-database.md) |
+| 5 `backend` | Menjadi orang iseng di toko sendiri, lalu menentukan siapa boleh apa | [5-backend.md](references/5-backend.md) dan [keamanan.md](references/keamanan.md) |
 | 6 `sistem` | Hari promo dan layanan yang mati | [6-sistem.md](references/6-sistem.md) |
 | 7 `tech-stack` | Tiga paket melewati satu tahun yang sama | [7-tech-stack.md](references/7-tech-stack.md) |
 | 8 `kode` | Mengubah ongkir dan mengawasi AI | [8-kode.md](references/8-kode.md) |
@@ -96,7 +96,7 @@ Setelah tahap 2 dan 3, tawarkan toko yang bisa diklik untuk dicoba orang lain ta
    ```sh
    node "${CLAUDE_SKILL_DIR}/scripts/siapkan.mjs" <folder proyek> <tahap>
    ```
-   Skrip ini membaca `play/toko.json`, menyalin mesin permainan, dan menulis `play/peta.html` berisi semua tahap. Jangan membuat mesin sendiri dan jangan mengubah index.html. Minta pengguna membuka `play/peta.html`, bermain sampai selesai (tahap 1, 2, dan 3 punya dua bagian), mengisi satu kalimat dengan kata sendiri, menekan **Salin keputusan saya** (**Copy my decisions**), lalu menempelkannya di chat. Tunggu hasilnya; jangan menebak.
+   Skrip ini membaca `play/toko.json`, menyalin mesin permainan, dan menulis `play/peta.html` berisi semua tahap. Jangan membuat mesin sendiri dan jangan mengubah index.html. Minta pengguna membuka `play/peta.html`, bermain sampai selesai (tahap 1 sampai 5 punya dua bagian), mengisi satu kalimat dengan kata sendiri, menekan **Salin keputusan saya** (**Copy my decisions**), lalu menempelkannya di chat. Tunggu hasilnya; jangan menebak.
 3. **Putuskan.** Salin baris keputusannya ke SPEC.md apa adanya.
 4. **Pahami.** Jawab pertanyaan dengan perumpamaan dari kejadian yang baru dimainkan.
 5. **Ceritakan balik.** Baca "Kata saya sendiri". Kalau sudah tepat, bilang bagian mana yang tepat. Kalau ada yang keliru, betulkan satu hal saja dengan contoh dari permainan. Jangan memberi nilai. Kalau pengguna melewatinya, boleh.

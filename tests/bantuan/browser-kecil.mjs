@@ -69,7 +69,7 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
     if (existsSync(bahasa)) vm.runInContext(readFileSync(bahasa, 'utf8'), konteks);
   }
   // Isi halamannya: satu file di folder yang sama, dan kartu kebutuhan untuk galeri.
-  for (const [, alamat] of html.matchAll(/<script src="((?:model|pilah|uji|desain|orang|\.\.\/kebutuhan\/pilah)\.js)">/g)) {
+  for (const [, alamat] of html.matchAll(/<script src="((?:model|pilah|uji|desain|orang|rancang|(?:\.\.\/)?kebutuhan\/pilah)\.js)">/g)) {
     const isian = join(folder, alamat);
     if (existsSync(isian)) vm.runInContext(readFileSync(isian, 'utf8'), konteks);
   }

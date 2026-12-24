@@ -12,6 +12,7 @@
   globalThis.PlayModel = {
     toko: { nama: TOKO.nama, warna: TOKO.warna },
     tahap: 'Database',
+    berikutnya: { alamat: 'rancang.html', teks: 'Lanjut ke bagian 2', cerita: 'Masih ada satu bagian: membongkar satu nota menjadi catatan toko, lalu melihat petanya.' },
     ceritakan: 'Kenapa stok harus dicek lagi tepat saat pembeli membayar, bukan hanya saat melihat barangnya?',
 
     belanjaNormal: {

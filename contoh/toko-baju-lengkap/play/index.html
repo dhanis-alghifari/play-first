@@ -489,6 +489,10 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     }).join('\n') + (cerita && cerita.trim() ? '\n\n' + T('Kata saya sendiri: ') + cerita.trim().replace(/\s+/g, ' ') : '');
   }
 
+  function bagianCerita(cerita) {
+    return [el('p', 'keterangan', M.ceritakan), el('p', 'cerita', 'Tidak ada jawaban yang salah. Kalau masih bingung, tulis bagian mana yang bingung.'), cerita, el('p', 'keterangan', 'Yang akan disalin')];
+  }
+
   function salinTeks(kotak) {
     function selesai(ok) {
       petunjuk(ok ? ['Sudah disalin. Tempel ke chat supaya rancangannya bisa disusun.']
@@ -542,6 +546,11 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       kotak.value = catatanKeputusan();
       kotak.rows = Math.min(16, 3 + n * (innerWidth < 760 ? 4 : 2));
       kotak.setAttribute('aria-label', T('Keputusan saya'));
+      // Tahap yang punya bagian 2: keputusan dari halaman ini dititipkan supaya tersalin sekalian di sana.
+      function titipSalinan() {
+        if (!M.berikutnya) return;
+        try { localStorage.setItem(KUNCI + ':salinan', kotak.value); } catch (e) { /* salin dari halaman ini */ }
+      }
       // Tahap yang punya pertanyaan "ceritakan" meminta pengguna menjelaskan dengan kata sendiri.
       var cerita = null;
       if (M.ceritakan) {
@@ -552,16 +561,17 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
         cerita.oninput = function () {
           simpanCerita(cerita.value);
           kotak.value = catatanKeputusan(cerita.value);
+          titipSalinan();
         };
         kotak.value = catatanKeputusan(cerita.value);
       }
-      // Tahap kebutuhan punya bagian 2. Keputusan dari halaman ini dititipkan supaya tersalin sekalian di sana.
       if (M.berikutnya) {
-        try { localStorage.setItem(KUNCI + ':salinan', kotak.value); } catch (e) { /* salin dari halaman ini */ }
+        titipSalinan();
         petunjuk(['Keputusan ini ikut tersalin di akhir bagian 2. Tekan ', tebal(M.berikutnya.teks), '.']);
         tombolLanjut(M.berikutnya.teks, function () { location.href = M.berikutnya.alamat; });
         var bagian = el('div', 'sempit');
         bagian.append.apply(bagian, kepala('Bagian 1 selesai', 'Ini keputusan untuk toko Anda', M.berikutnya.cerita));
+        if (cerita) bagian.append.apply(bagian, bagianCerita(cerita));
         bagian.append(kotak, tombol('Salin bagian ini saja', 'tombol polos sela', function () { salinTeks(kotak); }));
         return [bagian];
       }
@@ -570,7 +580,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       var akhir = el('div', 'sempit');
       akhir.append.apply(akhir, kepala('Selesai', 'Ini keputusan untuk toko Anda',
         'Kalau ada yang ingin diganti, tekan Kembali sampai ke kejadiannya.'));
-      if (cerita) akhir.append(el('p', 'keterangan', M.ceritakan), el('p', 'cerita', 'Tidak ada jawaban yang salah. Kalau masih bingung, tulis bagian mana yang bingung.'), cerita, el('p', 'keterangan', 'Yang akan disalin'));
+      if (cerita) akhir.append.apply(akhir, bagianCerita(cerita));
       akhir.append(kotak);
       if (M.setelahnya) akhir.append(el('p', 'cerita', M.setelahnya));
       return [akhir];

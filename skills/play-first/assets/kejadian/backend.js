@@ -5,6 +5,7 @@
   globalThis.PlayModel = {
     toko: { nama: TOKO.nama, warna: TOKO.warna },
     tahap: 'Backend',
+    berikutnya: { alamat: 'rancang.html', teks: 'Lanjut ke bagian 2', cerita: 'Masih ada satu bagian: menentukan siapa boleh membuka pintu yang mana.' },
     papan: { kiri: 'Layar', kanan: 'Catatan backend' },
     pemanasan: { jejak: 'Hari biasa', lanjut: 'Kalau semua orang jujur, toko aman. Sekarang Anda menjadi orang iseng.' },
     label: { dicatat: 'Yang disiapkan di backend', dicek: 'Cara mengujinya' },

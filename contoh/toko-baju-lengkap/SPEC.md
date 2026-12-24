@@ -135,6 +135,11 @@ Memilah kebutuhan:
 - harga-berubah: dipilih pengguna. Harga dikunci saat pesanan dibuat.
 - produk-dihapus: dipilih pengguna. Pesanan lama tetap dikirim.
 - pesanan-orang-lain: aturan wajib. Pesanan hanya bisa dibuka oleh pembelinya dan penjual.
+- catatan-nomor: aturan wajib. Setiap catatan punya nomor unik, dan catatan lain menunjuk nomornya, bukan namanya.
+- catatan-jenis: ikut saran. Satu angka untuk setiap jenis.
+- catatan-alamat: ikut saran. Di setiap pesanan.
+- catatan-riwayat: ikut saran. Setiap perubahannya.
+- catatan-hapus-akun: ikut saran. Nama dan alamatnya dihapus, angkanya tetap.
 
 **Backend dan keamanan**
 - harga-dari-browser: aturan wajib. Harga dan total selalu dihitung backend dari database.
@@ -143,6 +148,14 @@ Memilah kebutuhan:
 - pembeli-jadi-penjual: aturan wajib. Peran dicek backend di setiap permintaan, bukan hanya dengan menyembunyikan tombol.
 - ulasan-berisi-kode: aturan wajib. Tulisan dari pengguna selalu diperlakukan sebagai teks, tidak pernah dijalankan.
 - kabar-bayar-palsu: aturan wajib. Kabar pembayaran hanya dipercaya kalau tanda tangannya cocok dan jumlahnya sama. Pilihan: Tolak, lalu tanya langsung ke layanan pembayaran (ikut saran).
+- izin-lihat-barang: ikut saran. Semua orang.
+- izin-lihat-pesanan: aturan wajib. Pesanan hanya bisa dibuka pemiliknya dan penjual, dan dicek setiap kali dibuka.
+- izin-ubah-harga: aturan wajib. Harga, stok, dan barang hanya bisa diubah penjual, walaupun permintaannya dikirim tanpa lewat tombol.
+- izin-batalkan: ikut saran. Hanya pemilik pesanan.
+- izin-tandai-kirim: aturan wajib. Status kirim hanya bisa diubah oleh yang mengirim, yaitu penjual atau orang yang ditugaskan.
+- status-batal-lunas: ikut saran. Tidak bisa sendiri, harus menghubungi penjual.
+- berhasil-semua: aturan wajib. Langkah yang saling bergantung berhasil semuanya atau batal semuanya.
+- pesan-ulang: aturan wajib. Permintaan yang sama membawa tanda yang sama, dan hanya dikerjakan sekali.
 
 **Desain sistem**
 - pembeli-serentak: ikut saran. Simpan salinan daftar barang selama 1 menit.
@@ -208,6 +221,9 @@ Ada dua pemeriksaan.
 | pembeli-jadi-penjual | Pembeli memanggil semua pintu penjual | Semuanya ditolak, harga dan stok tidak berubah |
 | ulasan-berisi-kode | Catatan pesanan diisi potongan kode | Muncul sebagai tulisan biasa, tidak dijalankan |
 | kabar-bayar-palsu | Kabar lunas dengan tanda tangan salah, lalu dengan jumlah berbeda | Dua-duanya ditolak dan pesanan tetap belum lunas |
+| izin-lihat-pesanan | Pesanan 101 dibuka sebagai tamu, pemilik, pembeli lain, dan penjual | Hanya pemilik dan penjual yang bisa |
+| berhasil-semua | Server dimatikan di antara menandai lunas dan mengurangi stok | Dua-duanya batal, tidak ada pesanan lunas dengan stok yang belum berkurang |
+| pesan-ulang | Permintaan membuat pesanan dikirim dua kali dengan tanda yang sama | Tepat satu pesanan |
 | email-lambat | Layanan email dimatikan saat pesanan lunas | Pembeli tetap melihat "Lunas", email dikirim ulang nanti |
 | pembayaran-mati | Layanan pembayaran tidak menjawab | Pesanan tersimpan, pembeli diberi tahu, status ditanyakan dulu sebelum diulang |
 | kabar-tidak-sampai | Uang masuk tanpa kabar | Paling lambat 10 menit kemudian pesanan menjadi lunas |

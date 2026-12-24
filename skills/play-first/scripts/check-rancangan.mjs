@@ -109,6 +109,7 @@ function cekBagianDua(folder, spec, tahap, berkas, nama, daftarId) {
 }
 const cekPilah = (folder, spec) => cekBagianDua(folder, spec, 'kebutuhan', 'pilah.js', 'PlayPilah', (isi) => [...isi.kartu, ...isi.ukuran].map((x) => x.id));
 const cekKeadaan = (folder, spec) => cekBagianDua(folder, spec, 'design-system', 'desain.js', 'PlayDesain', (isi) => isi.kejadian.map((x) => x.id));
+const cekRancang = (folder, spec, tahap) => cekBagianDua(folder, spec, folderTahap(tahap).replace(/^play\/?/, ''), 'rancang.js', 'PlayRancang', (isi) => isi.langkah.filter((l) => l.id).map((l) => l.id));
 // Setiap halaman yang berasal dari kartu wajib harus sudah dilihat di galeri.
 const cekGaleri = (folder, spec) => cekBagianDua(folder, spec, 'tampilan', 'desain.js', 'PlayDesain', (_, tercatat) => (bacaBagianDua(folder, 'kebutuhan', 'pilah.js', 'PlayPilah')?.kartu ?? [])
   .filter((k) => wajibSekarang(k, tercatat))
@@ -162,10 +163,23 @@ function cekDesignSystem({ folder, spec }) {
 }
 
 const namaTabelSql = (sql) => new Set([...(sql ?? '').matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?(?:\w+\.)?"?(\w+)"?/gi)].map((c) => c[1].toLowerCase()));
-function cekDatabase({ folder, plan, sql }) {
-  const masalah = [];
+// Catatan yang ditunjuk harus ada, supaya petanya tidak punya garis yang menuntun ke mana-mana.
+function cekPetaCatatan(plan) {
+  const baris = tabel(plan, 'Catatan');
+  const nama = 'PLAN.md, bagian Desain database';
+  if (baris.length < 3) return [`${nama}: tabel "Catatan | Isinya | Terhubung ke" perlu minimal 3 baris`];
+  const ada = new Set(baris.map(([catatan]) => catatan.replace(/[*`]/g, '').toLowerCase()));
+  return baris.flatMap(([catatan, , ke]) => {
+    if (kosong(ke)) return [`${nama}: ${catatan} belum menyebut terhubung ke catatan mana. Kalau memang berdiri sendiri, tulis "tidak ada"`];
+    if (/^(?:tidak ada|none)\b/i.test(ke)) return [];
+    return ke.split(',').map((x) => x.replace(/[*`]/g, '').trim()).filter((x) => !ada.has(x.toLowerCase())).map((x) => `${nama}: ${catatan} terhubung ke "${x}", tetapi catatan itu tidak ada`);
+  });
+}
+function cekDatabase({ folder, spec, plan, sql }) {
+  const masalah = cekRancang(folder, spec, 'database');
   if (plan === null) masalah.push('PLAN.md belum ada');
   else if (!/^##\s+.*database/im.test(plan)) masalah.push('PLAN.md: bagian Desain database belum ada');
+  else masalah.push(...cekPetaCatatan(plan));
   if (sql === null) return [...masalah, 'schema.sql belum ada'];
   if (!namaTabelSql(sql).size) masalah.push('schema.sql belum berisi catatan apa pun');
   if (/\b(?:password|sandi|kata_sandi)\s+(?:text|varchar|char)/i.test(sql)) masalah.push('schema.sql: password harus disimpan sebagai hash, misalnya kolom sandi_hash');
@@ -179,7 +193,7 @@ function pintuBackend(folder) {
 function cekBackend({ folder, spec, plan, sql }) {
   const nama = 'rancangan/backend.md';
   const masalah = cekTabel(baca(folder, nama), nama, 'Pintu', { baris: 5, kolom: 4 });
-  return [...masalah, ...cekKeamanan(folder), ...cekPeta({ folder, spec, plan, sql })];
+  return [...cekRancang(folder, spec, 'backend'), ...masalah, ...cekKeamanan(folder), ...cekPeta({ folder, spec, plan, sql })];
 }
 
 function cekKeamanan(folder) {

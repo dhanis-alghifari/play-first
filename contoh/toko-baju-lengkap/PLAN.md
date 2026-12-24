@@ -24,33 +24,33 @@ Pembeli / Penjual -> Tampilan -> Backend -> Database
 
 ## Desain database
 
-| Catatan | Isinya |
-|---|---|
-| Pengguna | Nama, email, dan peran: pembeli atau penjual |
-| Produk | Nama, foto, harga sekarang, dan tanda kalau sudah dihapus |
-| Ukuran | Ukuran tiap produk dan sisa stoknya |
-| Pesanan | Pemilik, alamat, catatan pembeli, status, total, dan batas waktu bayar |
-| Isi pesanan | Salinan nama baju, ukuran, dan harga saat dipesan, serta jumlahnya |
-| Pembayaran | Pesanan yang dibayar, jumlah uang, dan statusnya |
-| Pengembalian uang | Pembayaran yang dikembalikan dan statusnya |
-| Kabar pembayaran | Kabar yang sudah diterima, supaya kabar yang sama tidak diproses dua kali |
-| Daftar tunggu | Siapa menunggu ukuran apa, dan apakah sudah dikabari |
-| Tarif ongkir | Wilayah dan ongkirnya, bisa diubah penjual |
-| Pengaturan toko | Batas waktu bayar |
-| Permintaan tukar | Barang yang ingin ditukar, alasannya, dan jawabannya |
-| Sesi | Siapa sedang masuk dan sampai kapan |
-| Percobaan masuk | Hitungan password salah, untuk membatasi penebak |
-| Tautan sekali pakai | Tautan lupa password, hanya sidiknya yang disimpan |
-| Tugas belakang | Email dan pengecekan yang dikerjakan belakangan |
-| Catatan kejadian | Siapa mengubah harga, stok, ongkir, dan refund |
-| Staf | Nama, PIN dalam bentuk hash, dan perannya: kasir, kepala kios, atau kurir |
-| Penjualan kios | Nomor dari tablet, siapa kasirnya, cara bayar, dan alasan kalau batal |
-| Isi penjualan kios | Baju, ukuran, harga, dan jumlahnya |
-| Mutasi stok | Setiap barang masuk, terjual, rusak, dan koreksi, dengan orang dan buktinya |
-| Pengantaran | Kurir, foto, lokasi, dan jam sampai |
-| Percakapan dan isi chat | Siapa yang sedang memegang percakapan: asisten atau penjual |
-| Usulan asisten | Yang disiapkan asisten, dan siapa yang menyetujui atau menolaknya |
-| Tugas terjadwal | Tugas apa, untuk tanggal berapa, dan hasilnya |
+| Catatan | Isinya | Terhubung ke |
+|---|---|---|
+| Pengguna | Nama, email, dan peran: pembeli atau penjual | tidak ada |
+| Produk | Nama, foto, harga sekarang, dan tanda kalau sudah dihapus | tidak ada |
+| Ukuran | Ukuran tiap produk dan sisa stoknya | Produk |
+| Pesanan | Pemilik, alamat, catatan pembeli, status, total, dan batas waktu bayar | Pengguna |
+| Isi pesanan | Salinan nama baju, ukuran, dan harga saat dipesan, serta jumlahnya | Pesanan, Ukuran |
+| Pembayaran | Pesanan yang dibayar, jumlah uang, dan statusnya | Pesanan |
+| Pengembalian uang | Pembayaran yang dikembalikan dan statusnya | Pembayaran |
+| Kabar pembayaran | Kabar yang sudah diterima, supaya kabar yang sama tidak diproses dua kali | Pembayaran |
+| Daftar tunggu | Siapa menunggu ukuran apa, dan apakah sudah dikabari | Pengguna, Ukuran |
+| Tarif ongkir | Wilayah dan ongkirnya, bisa diubah penjual | tidak ada |
+| Pengaturan toko | Batas waktu bayar | tidak ada |
+| Permintaan tukar | Barang yang ingin ditukar, alasannya, dan jawabannya | Isi pesanan |
+| Sesi | Siapa sedang masuk dan sampai kapan | Pengguna |
+| Percobaan masuk | Hitungan password salah, untuk membatasi penebak | tidak ada |
+| Tautan sekali pakai | Tautan lupa password, hanya sidiknya yang disimpan | Pengguna |
+| Tugas belakang | Email dan pengecekan yang dikerjakan belakangan | tidak ada |
+| Catatan kejadian | Siapa mengubah harga, stok, ongkir, dan refund | Pengguna |
+| Staf | Nama, PIN dalam bentuk hash, dan perannya: kasir, kepala kios, atau kurir | tidak ada |
+| Penjualan kios | Nomor dari tablet, siapa kasirnya, cara bayar, dan alasan kalau batal | Staf |
+| Isi penjualan kios | Baju, ukuran, harga, dan jumlahnya | Penjualan kios, Ukuran |
+| Mutasi stok | Setiap barang masuk, terjual, rusak, dan koreksi, dengan orang dan buktinya | Ukuran, Staf, Pengguna |
+| Pengantaran | Kurir, foto, lokasi, dan jam sampai | Pesanan, Staf |
+| Percakapan dan isi chat | Siapa yang sedang memegang percakapan: asisten atau penjual | Pengguna |
+| Usulan asisten | Yang disiapkan asisten, dan siapa yang menyetujui atau menolaknya | Percakapan dan isi chat, Pengguna |
+| Tugas terjadwal | Tugas apa, untuk tanggal berapa, dan hasilnya | tidak ada |
 
 Keranjang disimpan di browser pembeli sampai ia membuat pesanan.
 
@@ -58,6 +58,8 @@ Database juga menjaga sebagian aturan sebagai pengaman terakhir:
 - sisa stok tidak bisa kurang dari 0
 - satu pesanan hanya bisa punya satu pembayaran yang sedang berjalan atau berhasil
 - satu pembayaran hanya bisa dikembalikan sekali
+
+Kalau pembeli minta akunnya dihapus, nama, email, dan alamatnya disamarkan. Pesanan dan angkanya tetap ada supaya laporan tidak berubah.
 
 Bentuk teknisnya ada di schema.sql.
 

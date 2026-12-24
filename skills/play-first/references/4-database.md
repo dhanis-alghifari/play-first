@@ -13,8 +13,23 @@ Untuk menambah kejadian yang tersedia, jalankan lagi perintah yang sama dengan d
 
 Untuk kejadian buatan sendiri, tulis di akhir daftar `kejadian` ([menulis-model.md](menulis-model.md)). Jangan mengubah ID kejadian dan pilihan yang lama, dan jangan memindahkan folder play, karena keputusan pengguna tersimpan di browser menurut lokasi dan ID itu.
 
+**Bagian 2, merancang catatan** (`rancang.html`). Pengguna membongkar satu nota menjadi empat catatan, menentukan hubungannya, lalu memutuskan lima hal: nomor unik, stok per jenis, alamat kirim, riwayat stok, dan penghapusan akun. Peta catatannya dibuat dari kartu "Wajib sekarang" di tahap 1, jadi siapkan juga tahap `kebutuhan`. Istilah tabel, kunci, dan relasi baru dijelaskan sesudahnya.
+
+- Salinannya berisi baris `Catatan di peta: ...`. Itu daftar minimal catatan yang harus ada di rancanganmu. Tambahkan yang diperlukan aturan lain, misalnya sesi masuk, dan jelaskan alasannya dalam satu kalimat.
+- Kalau ada kebutuhan yang ditandai "belum punya catatan", tentukan catatannya bersama pengguna.
+- Pengguna yang sudah menyelesaikan bagian 1 dari versi lama cukup membuka bagian 2 dari peta.
+
 ## Tulis
-**PLAN.md, bagian Desain database.** Tabel dengan bahasa sehari-hari: catatan apa, isinya apa. Tulis juga status pesanan dan urutannya, serta aturan yang dijaga database sebagai pengaman terakhir. Jangan tunjukkan SQL ke pengguna.
+**PLAN.md, bagian Desain database.** Tabel dengan bahasa sehari-hari:
+
+```markdown
+| Catatan | Isinya | Terhubung ke |
+|---|---|---|
+| Pembeli | Nama dan email | tidak ada |
+| Pesanan | Alamat kirim, status, dan total | Pembeli |
+| Isi pesanan | Jumlah dan harga saat dibeli | Pesanan, Barang |
+```
+Yang ditulis di "Terhubung ke" harus nama catatan yang ada di tabel itu, dan setiap hubungan menjadi relasi di schema.sql. Tulis juga status pesanan dan urutannya, serta aturan yang dijaga database sebagai pengaman terakhir. Jangan tunjukkan SQL ke pengguna.
 
 **schema.sql**, untuk dibaca AI. Yang wajib ada:
 - Uang disimpan sebagai bilangan bulat dalam rupiah.
@@ -31,4 +46,4 @@ Untuk kejadian buatan sendiri, tulis di akhir daftar `kejadian` ([menulis-model.
 Untuk pertumbuhan data, tulis perkiraan jumlah barang dan pesanan dalam satu tahun menurut pengguna. Jangan merancang untuk jutaan pembeli kalau tokonya baru mulai; cukup pastikan tidak ada yang harus dibongkar ulang.
 
 ## Selesai kalau
-Pengecek menerima semua kejadian, dan pengguna bisa menjelaskan kenapa stok dicek lagi saat membayar.
+Pengecek menerima semua kejadian dan peta catatannya, dan pengguna bisa menjelaskan kenapa stok dicek lagi saat membayar.
