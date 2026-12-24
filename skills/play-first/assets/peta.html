@@ -115,6 +115,22 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
       } else li.append(el('span', 'nanti', t.tambahan ? 'Kalau perlu' : 'Belum disiapkan'));
       ambil('daftar').append(li);
     });
+    // Desain dicoba orang lain. Selesai kalau targetnya tercapai, bukan hanya kalau orangnya sudah cukup.
+    var hasilOrang = DATA.orang ? simpanan('orang/index.html') : {};
+    var jumlahOrang = (hasilOrang.orang || []).filter(function (o) { return o.baru && o.putaran === hasilOrang.putaran; }).length;
+    var coba = el('li', hasilOrang.tercapai ? 'selesai' : '');
+    var isiCoba = el('div');
+    isiCoba.append(el('h2', '', 'Uji desain dengan orang'), el('p', '', 'Main: orang lain mencoba toko Anda tanpa dibantu.'),
+      el('p', '', DATA.orang ? jumlahOrang + ' dari 5 orang baru sudah mencoba.' : 'Belajar: di mana orang bingung.'));
+    coba.append(el('span', 'nomor', hasilOrang.tercapai ? '✓' : '5×'), isiCoba);
+    if (DATA.orang) {
+      var kataCoba = jumlahOrang ? 'Lanjutkan' : 'Mulai';
+      var keCoba = el('a', '', kataCoba);
+      keCoba.href = 'orang/index.html';
+      keCoba.setAttribute('aria-label', T(kataCoba) + ': ' + T('Uji desain dengan orang'));
+      coba.append(keCoba);
+    } else coba.append(el('span', 'nanti', 'Belum disiapkan'));
+    ambil('daftar').append(coba);
     var uji = el('li', ujiSelesai ? 'selesai' : DATA.uji && kini < 0 ? 'kini' : '');
     var isiUji = el('div');
     isiUji.append(el('h2', '', 'Uji semua kebutuhan'), el('p', '', 'Main: tiga kasus untuk setiap kebutuhan, yaitu positif, negatif, dan batas.'),

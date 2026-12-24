@@ -43,5 +43,8 @@ Bagian `## Komponen` berisi tabel `| Komponen | Dipakai di | Keadaan |`. Mulai d
 ## Ke Figma (kalau pengguna mau)
 Rancangannya sudah lengkap tanpa Figma. Tanya satu hal: "Mau dirapikan di Figma, atau lanjut ke database?" Sarankan lanjut kalau pengguna bekerja sendiri dan belum pernah memakai Figma. Kalau mau, ikuti [figma.md](figma.md).
 
+## Tawarkan uji desain
+Desainnya sudah lengkap, tetapi baru dinilai pemiliknya. Tawarkan [uji desain dengan orang](uji-orang.md) sekarang atau sebelum toko dibuka.
+
 ## Selesai kalau
 tokens.json lolos pengecek, komponen utama terdaftar dengan keadaannya, dan pengguna bisa menjelaskan kenapa warna diberi nama.

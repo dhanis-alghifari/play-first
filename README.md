@@ -158,6 +158,21 @@ The screens come from your requirements. Each requirement that you mark as "Must
 
 After that, you play seven small incidents with buttons, fields, and cards. For example, a customer clicks **Pay** and nothing happens. You select what the customer must see.
 
+### Test the design with people
+
+You know where each button is, because you made the shop. A new customer does not. For this reason, the skill makes a small shop that people can click.
+
+![An example of a test result with made-up data. Three of five people bought an item without help](docs/en/orang.png)
+
+1. Give the screen to a person who never saw your shop. Do not help.
+2. The person looks at one page for 5 seconds, does four tasks, and tells you what three texts mean.
+3. The page records each success, the time, and each wrong press. It does not record names, and it sends no data.
+4. If less than 4 of 5 new people can buy an item, you select an improvement. The shop changes, and you test again.
+
+This test can wait until you find five people. Until then, the design shows "not tested".
+
+### Figma
+
 Figma is optional. If you use it, the skill does these tasks:
 
 - It prepares a file for the Figma variable import. [FigCraft](https://github.com/DivikWu/figcraft) can read the original file.
@@ -191,6 +206,7 @@ See a [complete example](contoh/toko-baju-lengkap).
 - The ready-made games are about shops that sell products with stock. For a different business, Claude writes new incidents from your story. This function is less mature.
 - The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
+- The design test uses an example shop on one screen. It shows where people are confused. It does not measure the speed or the errors of the real app.
 - The gallery shows simple drawings. It is not a finished visual design.
 - The Figma steps need a Figma account. The variable import needs a paid or Education plan. We tested the file formats, but not the full procedure in the Figma app.
 

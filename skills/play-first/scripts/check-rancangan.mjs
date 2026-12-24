@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { kontras } from './kontras.mjs';
 import { cekBentukToken } from './token.mjs';
+import { MINIMAL_ORANG, cekOrang } from './orang.mjs';
 import { COBA_DULU, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
 import { bacaKasus, belumDimainkan, cekKasus, daftarKebutuhan, kosong, tabel } from './uji.mjs';
 
@@ -373,6 +374,15 @@ function utama(argumen) {
   if (!uji.ada) laporan.push('BELUM Uji kebutuhan (rancangan/uji.md)');
   else if (uji.masalah.length) laporan.push(...uji.masalah.map((m) => `DITOLAK Uji kebutuhan: ${m}`));
   else laporan.push(`OK Uji kebutuhan: ${uji.jumlah} kasus untuk ${uji.kebutuhan} kebutuhan, semuanya sudah dimainkan`);
+  // Orang untuk mencoba belum tentu ada saat merancang, jadi yang belum diuji disebutkan dan tidak dianggap lulus.
+  if (!jalur) {
+    const orang = cekOrang(baca(folder, 'rancangan/uji-orang.md'), keputusan(bahan.spec).get('nfr-mudah'));
+    ditolak += orang.masalah.length;
+    if (orang.keadaan === 'belum') laporan.push('BELUM DIUJI Uji desain dengan orang. Boleh menyusul, tetapi lakukan sebelum toko dibuka');
+    else if (orang.keadaan === 'kurang') laporan.push(`BELUM CUKUP Uji desain dengan orang: baru ${orang.orang} orang, perlu minimal ${MINIMAL_ORANG}`);
+    else if (orang.masalah.length) laporan.push(...orang.masalah.map((m) => `DITOLAK Uji desain dengan orang: ${m}`));
+    else laporan.push(`OK Uji desain dengan orang: ${orang.lolos} dari ${orang.orang} orang baru berhasil (putaran ${orang.putaran})`);
+  }
   const rahasia = cekRahasia(folder);
   laporan.push(...rahasia);
   ditolak += rahasia.length;

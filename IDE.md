@@ -57,3 +57,4 @@ Versi pertama hanya memainkan database dan backend. Versi 2 memakai prinsip yang
 10. Setiap FR dan NFR punya kasus positif, negatif, dan batas di rancangan/uji.md. Semuanya dimainkan di play/uji sebelum membangun, dan pengecek menolak yang kurang.
 11. Tampilan dan design system punya bagian 2 di desain.html. Halamannya berasal dari kartu kebutuhan yang wajib, bukan dari contoh umum, dan setiap komponen dilihat juga saat memuat, habis, salah, atau kosong.
 12. Figma tidak wajib. tokens.json tetap sumber utamanya, figma.mjs hanya mengirim dan membandingkan, dan pengguna yang memutuskan perubahan mana yang dibawa pulang.
+13. Desain diuji orang yang belum pernah melihatnya, di play/orang. Targetnya dari nfr-mudah. Yang dibantu tidak dihitung berhasil, desain yang berubah memulai putaran baru, dan yang belum diuji ditulis belum diuji.

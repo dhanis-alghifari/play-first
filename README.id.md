@@ -57,6 +57,21 @@ Halamannya berasal dari kebutuhanmu sendiri. Setiap kebutuhan yang kamu tandai "
 
 Lalu ada tujuh kejadian kecil dengan tombol, kolom, dan kartu. Misalnya pembeli menekan **Bayar** dan tidak terjadi apa-apa. Kamu yang memilih apa yang harus terlihat.
 
+### Uji desain dengan orang
+
+Kamu tahu letak semua tombol karena kamu yang membuat tokonya. Pembeli baru tidak tahu. Karena itu, skill ini membuat toko kecil yang bisa diklik orang lain.
+
+![Contoh hasil uji dengan data karangan. Tiga dari lima orang berhasil belanja tanpa dibantu](docs/id/orang.png)
+
+1. Berikan layarnya ke orang yang belum pernah melihat tokomu. Jangan dibantu.
+2. Orang itu melihat satu halaman selama 5 detik, mengerjakan empat tugas, lalu menebak arti tiga tulisan.
+3. Halamannya mencatat berhasil atau tidak, waktunya, dan salah tekannya. Nama tidak dicatat, dan tidak ada data yang dikirim.
+4. Kalau yang berhasil belanja kurang dari 4 dari 5 orang baru, kamu memilih perbaikannya. Tokonya langsung berubah, lalu diuji lagi.
+
+Uji ini boleh menyusul sampai kamu menemukan lima orang. Selama itu, rancangannya ditulis "belum diuji".
+
+### Figma
+
 Figma tidak wajib. Kalau kamu memakainya, skill ini:
 
 - menyiapkan file untuk impor variabel Figma. [FigCraft](https://github.com/DivikWu/figcraft) bisa membaca file aslinya;
@@ -148,6 +163,7 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 - Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
+- Uji desain memakai toko contoh di satu layar. Gunanya menunjukkan di mana orang bingung, bukan mengukur kecepatan atau kesalahan aplikasi asli.
 - Galerinya berupa gambar kasar, bukan desain visual yang sudah jadi.
 - Langkah Figma perlu akun Figma, dan impor variabelnya perlu paket berbayar atau Education. Yang sudah diuji adalah bentuk filenya, belum seluruh langkahnya di aplikasi Figma. Tanpa Figma, design system tetap selesai dalam bentuk file.
 

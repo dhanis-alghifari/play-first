@@ -71,6 +71,9 @@ Tahap tambahan, setelah tahap 5:
 ## Uji semua kebutuhan
 Setelah tahap yang dipilih pengguna selesai, dan sebelum membangun: setiap FR dan NFR diberi tiga kasus, yaitu positif, negatif, dan batas (edge case), lalu semuanya dimainkan. Ikuti [uji.md](references/uji.md). Rancangan tanpa ini belum DITERIMA.
 
+## Uji desain dengan orang
+Setelah tahap 2 dan 3, tawarkan toko yang bisa diklik untuk dicoba orang lain tanpa dibantu. Ikuti [uji-orang.md](references/uji-orang.md). Boleh menyusul kalau orangnya belum ada, tetapi tulis "belum diuji". Jangan mengarang hasil orang.
+
 ## Pola setiap tahap
 1. **Cerita.** Satu kalimat tentang apa yang akan dimainkan dan kenapa. Tanya hanya yang belum terjawab.
 2. **Mainkan.** Siapkan halamannya:
@@ -114,9 +117,9 @@ node "${CLAUDE_SKILL_DIR}/scripts/check-rancangan.mjs" <folder proyek>
 ```
 Yang pertama menjalankan setiap kejadian dua kali: tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Sebelum pengguna memutuskan, satu-satunya penolakan yang wajar adalah "keputusan tidak tercatat di SPEC.md".
 
-Yang kedua memeriksa seluruh rancangan: setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada; setiap kebutuhan punya kasus positif, negatif, dan batas yang sudah dimainkan; enam belas pengaman lengkap; kontras warna cukup; semua halaman dan keadaan komponen sudah diputuskan; dan tidak ada kunci rahasia yang tercecer. Untuk asisten AI, setiap alatnya harus lewat pintu backend yang ada, dan yang mengubah data harus menyebut siapa yang menyetujui. Tambahkan `--jalur coba-dulu` untuk jalur pendek.
+Yang kedua memeriksa seluruh rancangan: setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada; setiap kebutuhan punya kasus positif, negatif, dan batas yang sudah dimainkan; enam belas pengaman lengkap; kontras warna cukup; semua halaman dan keadaan komponen sudah diputuskan; hasil uji desain, kalau ada, mencapai targetnya; dan tidak ada kunci rahasia yang tercecer. Untuk asisten AI, setiap alatnya harus lewat pintu backend yang ada, dan yang mengubah data harus menyebut siapa yang menyetujui. Tambahkan `--jalur coba-dulu` untuk jalur pendek.
 
-Kalau DITOLAK, perbaiki sesuai alasannya. Jangan menghapus kejadian, mengarang keputusan atau baris uji, atau menulis status LULUS hanya supaya diterima.
+Kalau DITOLAK, perbaiki sesuai alasannya. Jangan menghapus kejadian, mengarang keputusan, baris uji, atau hasil orang yang mencoba, atau menulis status LULUS hanya supaya diterima.
 
 ## Setelah semua tahap
 Kalau hasilnya DITERIMA, tunjukkan ringkasan satu layar: apa yang akan dibuat dulu, apa yang ditunda, dan apa yang belum diputuskan. Katakan bahwa yang lulus adalah rancangannya, belum aplikasinya. Lalu tanya apakah pengguna setuju mulai membangun. Kalau setuju, ikuti urutan di PLAN.md, satu bagian kecil setiap kali, dengan aturan di CLAUDE.md proyek.
