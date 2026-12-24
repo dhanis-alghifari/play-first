@@ -123,4 +123,4 @@ node --test
 node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap
 ```
 
-Sebagian aturan kerja AI disarikan dari [docs-ai](https://github.com/frandika06/docs-ai) oleh frandika (MIT). Dibuat oleh Dhanis Al Ghifari bersama Claude Code. Lisensi [MIT](LICENSE).
+Dibuat oleh Dhanis Al Ghifari bersama Claude Code. Lisensi [MIT](LICENSE).

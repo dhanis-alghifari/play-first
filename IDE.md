@@ -51,6 +51,6 @@ Versi pertama hanya memainkan database dan backend. Versi 2 memakai prinsip yang
 4. Di akhir setiap tahap, pengguna menceritakan balik dengan satu kalimat. Tidak dinilai, dan boleh dilewati.
 5. Database tetap di folder play, supaya permainan dari versi pertama bisa dilanjutkan.
 6. check-rancangan.mjs memeriksa hubungan antar dokumen, enam belas pengaman, kontras warna, dan kunci rahasia yang tercecer.
-7. Aturan AI untuk proyek pengguna disarikan dari docs-ai (MIT): ukuran ubahan, izin, dan bukti sebelum selesai.
+7. Aturan AI untuk proyek pengguna: ukuran ubahan, izin, dan bukti sebelum selesai.
 8. Dua tahap tambahan ditawarkan hanya kalau perlu: kasir, gudang, dan tim, lalu asisten AI. Pengecek melewatinya kalau tidak dipakai. Yang dirancang di tahap asisten adalah batasnya, bukan kepintarannya: apa yang dikerjakan sendiri, apa yang disetujui orang, dan siapa yang tahu kalau gagal.
 9. Untuk usaha selain toko berstok ada references/usaha-lain.md. Kejadiannya ditulis dari cerita pengguna dan diperiksa pengecek yang sama.

@@ -174,6 +174,6 @@ node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap
 
 ## Credits
 
-Dhanis Al Ghifari made this skill with Claude Code. Some of the AI work rules come from [docs-ai](https://github.com/frandika06/docs-ai) by frandika (MIT).
+Dhanis Al Ghifari made this skill with Claude Code.
 
 License: [MIT](LICENSE)

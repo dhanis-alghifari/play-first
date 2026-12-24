@@ -51,5 +51,3 @@ Sebelum mengusulkan paket, buka halaman resminya: namanya tepat, pembuatnya jela
 - Jelaskan istilah baru sekali, dalam satu kalimat, lalu tambahkan ke `BELAJAR.md`.
 - Setelah mengerjakan bagian penting, tanyakan satu hal supaya pemilik bisa menceritakannya kembali. Jangan menguji berlebihan.
 - Kebutuhan baru dimainkan dulu dengan `/play-first`, dicatat di SPEC.md, baru dibangun.
-
-Sebagian aturan ini disarikan dari [docs-ai](https://github.com/frandika06/docs-ai) (MIT) oleh frandika.
