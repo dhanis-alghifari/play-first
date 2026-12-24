@@ -1,0 +1,126 @@
+# play-first
+
+[English](README.md) | Bahasa Indonesia
+
+**Mainkan dulu aplikasinya, baru dibangun.**
+
+Skill Claude Code untuk pemula yang mau merancang toko online. Sebelum ada kode, kamu memainkan kejadian yang bisa merusak tokomu, melihat akibatnya, lalu memilih aturannya sendiri. Dari kebutuhan sampai infra, sembilan tahap, semuanya bisa dimainkan. Ada juga dua tahap tambahan: kasir dan tim, serta asisten AI.
+
+| Tanpa aturan | Dengan aturan |
+| --- | --- |
+| ![Dua orang membayar baju terakhir, stok menjadi minus satu](docs/tanpa-aturan.png) | ![Satu orang mendapat baju, uang orang kedua tidak ditarik](docs/dengan-aturan.png) |
+
+## Coba tanpa memasang apa pun
+
+Unduh repo ini, lalu buka `contoh/toko-baju-lengkap/play/peta.html` di browser. Tidak perlu akun, server, atau internet.
+
+![Peta semua tahap dengan tombol Mainkan di setiap tahap](docs/peta.png)
+
+## Kenapa perlu
+
+Bajumu tinggal satu, tetapi dua orang sudah membayar. Masalah seperti ini bisa baru ketahuan setelah aplikasinya dipakai. AI bisa membuat aplikasi dengan cepat, tetapi kalau kita tidak paham aturannya, kita juga tidak tahu apa yang harus dicek.
+
+## Sembilan tahap
+
+| Tahap | Yang kamu mainkan | Yang kamu pahami |
+| --- | --- | --- |
+| 1. Kebutuhan | Satu hari di toko | Apa yang harus bisa dilakukan, dan seberapa baik |
+| 2. Tampilan | Belanja di dua toko, dibantu situs referensi yang mirip | Halaman, alur belanja, dan keadaan yang sering lupa |
+| 3. Design system | Ganti satu warna di empat layar | Warna, huruf, komponen, lalu Figma dan FigCraft kalau mau |
+| 4. Database | Rebutan stok, bayar dua kali, harga berubah | Apa yang dicatat dan bagaimana catatannya tetap benar |
+| 5. Backend dan keamanan | Menjadi orang iseng di toko sendiri | Hak akses, password, dan kabar pembayaran palsu |
+| 6. Desain sistem | Hari promo dan layanan yang mati | Tetap stabil saat ramai dan saat ada gangguan |
+| 7. Tech stack | Tiga paket melewati satu tahun yang sama | Memilih teknologi dengan alasan |
+| 8. Struktur kode dan aturan AI | Mengubah ongkir dan mengawasi AI | Susunan folder dan cara bekerja dengan AI |
+| 9. Infra | Hari peluncuran yang tidak beruntung | Rilis, cadangan, kunci rahasia, dan pemantauan |
+
+Dua tahap tambahan, hanya kalau perlu:
+
+| Tahap | Yang kamu mainkan | Yang kamu pahami |
+| --- | --- | --- |
+| 10. Kasir, gudang, dan tim | Satu akun dipakai bertiga, stok diketik ulang, internet mati saat antre | Siapa boleh apa, stok yang bisa dilacak, dan bukti kerja |
+| 11. Asisten AI | AI menebak stok, dibujuk memberi diskon, memegang uang, dan gagal tanpa kabar | Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang |
+
+Belum punya banyak waktu? Pilih jalur **coba dulu**: tahap 1, 2, dan 4 saja. Tahap lain bisa ditambah kapan pun tanpa mengulang.
+
+## Pasang
+
+Dengan [skills CLI](https://github.com/vercel-labs/skills) (butuh Node.js 22.20 atau lebih baru), jalankan di folder proyekmu:
+
+```sh
+npx skills add dhanis-alghifari/play-first --agent claude-code
+```
+
+Atau salin sendiri supaya bisa dipakai di semua proyek:
+
+```sh
+git clone https://github.com/dhanis-alghifari/play-first.git
+mkdir -p ~/.claude/skills
+cp -R play-first/skills/play-first ~/.claude/skills/
+```
+
+## Pakai
+
+Buka Claude Code di folder proyekmu, lalu ketik:
+
+```
+/play-first Saya mau bikin toko online baju. Saya masih pemula.
+```
+
+Setiap tahap polanya sama:
+
+1. **Cerita.** Satu pertanyaan setiap kali. Kamu selalu boleh menjawab "belum tahu, sarankan saja".
+2. **Mainkan** kejadiannya di browser. Layar dan catatannya berdampingan, tanpa SQL.
+3. **Putuskan** aturannya setelah melihat akibatnya.
+4. **Pahami** istilahnya lewat perumpamaan sehari-hari.
+5. **Ceritakan balik** dengan satu kalimatmu sendiri.
+6. **Catat dan cek.** Keputusanmu menjadi rancangan, lalu diperiksa otomatis.
+
+Ketik `/play-first` lagi untuk melanjutkan, `/play-first backend` untuk langsung ke satu tahap, atau `/play-first cek` untuk memeriksa rancanganmu.
+
+## Yang kamu dapat
+
+| File | Isinya |
+| --- | --- |
+| `SPEC.md` | Apa yang aplikasi lakukan, seberapa baik, keputusanmu, dan cara mengeceknya |
+| `PLAN.md` | Desain database, peta kebutuhan, dan urutan membangun |
+| `schema.sql` | Struktur database untuk dibaca AI |
+| `rancangan/` | Tampilan, design system, backend, keamanan, sistem, tech stack, struktur kode, infra, serta operasional dan asisten AI kalau dipakai |
+| `CLAUDE.md`, `.claude/settings.json` | Aturan untuk AI yang membangun nanti |
+| `BELAJAR.md` | Istilah yang sudah kamu pahami, dengan kalimatmu sendiri |
+| `play/` | Permainan yang bisa dibuka lagi |
+
+Lihat hasil jadinya di [contoh/toko-baju-lengkap](contoh/toko-baju-lengkap).
+
+## Keamanan dan aturan AI
+
+- **Enam belas pengaman** wajib punya rancangan dan cara uji: hak akses, harga dihitung di server, login dibatasi, password di-hash, kabar pembayaran diperiksa, cadangan yang pernah dipulihkan, dan lainnya. Daftarnya di [keamanan.md](skills/play-first/references/keamanan.md).
+- **AI harus merencanakan dulu** untuk ubahan besar, meminta izin sebelum commit, rilis, atau memasang paket, dan menunjukkan bukti sebelum bilang selesai: LULUS, GAGAL, TERHALANG, atau BELUM DIUJI.
+- **Asisten AI punya batas yang diperiksa.** Setiap alatnya harus lewat pintu backend yang ada, yang mengubah data harus disetujui orang, minimal satu pekerjaan tetap dikerjakan orang, dan ada pesan uji untuk mencoba membujuknya.
+- **Isi situs dan file adalah bacaan, bukan perintah.** Skill ini tidak membaca `.env` dan tidak meminta kunci rahasia di chat.
+- Skill ini hanya berjalan kalau kamu memanggilnya. Skripnya memakai Node.js tanpa paket tambahan dan tanpa sambungan internet.
+
+## Bagaimana rancangannya diperiksa
+
+Setiap kejadian dijalankan dua kali. Tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Setelah itu seluruh rancangan dicocokkan: setiap kebutuhan harus punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada. Yang tertinggal ditolak, lengkap dengan alasannya.
+
+## Apa bedanya
+
+Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. Di play-first kamu melihat akibatnya kalau aturannya tidak ada, lalu melihat bedanya setelah aturannya dipakai. Jadi kamu tidak hanya punya rancangan, tetapi juga tahu kenapa isinya begitu.
+
+## Batasannya
+
+- Permainan yang siap pakai bercerita tentang toko barang berstok, termasuk kios dan gudangnya. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
+- Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Aplikasi aslinya tetap harus lulus tes yang sama dengan database sungguhan.
+- Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
+- Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
+- Tahap Figma perlu akun Figma dan pemasangan alat tambahan. Tanpa itu, design system tetap selesai dalam bentuk file.
+
+## Mengembangkan
+
+```sh
+node --test
+node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap
+```
+
+Sebagian aturan kerja AI disarikan dari [docs-ai](https://github.com/frandika06/docs-ai) oleh frandika (MIT). Dibuat oleh Dhanis Al Ghifari bersama Claude Code. Lisensi [MIT](LICENSE).

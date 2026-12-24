@@ -1,55 +1,58 @@
+<div align="center">
+
 # play-first
 
-**Mainkan dulu aplikasinya, baru dibangun.**
+**Play the app first. Then build it.**
 
-Skill Claude Code untuk pemula yang mau merancang toko online. Sebelum ada kode, kamu memainkan kejadian yang bisa merusak tokomu, melihat akibatnya, lalu memilih aturannya sendiri. Dari kebutuhan sampai infra, sembilan tahap, semuanya bisa dimainkan. Ada juga dua tahap tambahan: kasir dan tim, serta asisten AI.
+A Claude Code skill that helps beginners design an app before they write code.
 
-| Tanpa aturan | Dengan aturan |
+[Try the demo](#try-it-in-one-minute) · [Install](#install) · [Use](#use) · [Template](templates/app-story.md) · [Bahasa Indonesia](README.id.md)
+
+![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-27408b)
+![11 stages](https://img.shields.io/badge/stages-11-1c6b3f)
+![MIT license](https://img.shields.io/badge/license-MIT-8a5a00)
+
+</div>
+
+## The problem
+
+You have one shirt in stock. Two people pay for it. Who gets the shirt?
+
+An AI tool can build your app quickly. But it can also make this decision for you, and you may not notice. With play-first, you see the problem first. Then you make the decision.
+
+| Without a rule | With a rule |
 | --- | --- |
-| ![Dua orang membayar baju terakhir, stok menjadi minus satu](docs/tanpa-aturan.png) | ![Satu orang mendapat baju, uang orang kedua tidak ditarik](docs/dengan-aturan.png) |
+| ![The stock becomes minus one after two people pay](docs/tanpa-aturan.png) | ![One person gets the shirt and the second person does not pay](docs/dengan-aturan.png) |
+| Two people pay. The stock becomes -1. | One person pays. The stock becomes 0. |
 
-## Coba tanpa memasang apa pun
+## Try it in one minute
 
-Unduh repo ini, lalu buka `contoh/toko-baju-lengkap/play/peta.html` di browser. Tidak perlu akun, server, atau internet.
+You do not need an account, a server, or Claude Code for the demo.
 
-![Peta semua tahap dengan tombol Mainkan di setiap tahap](docs/peta.png)
+1. On this page, click **Code**. Then click **Download ZIP**.
+2. Open the ZIP file.
+3. Open `contoh/toko-baju-lengkap/play/peta.html` in your browser.
+4. Click **Mainkan** (Play) on a stage.
 
-## Kenapa perlu
+![A map of all the stages, with a play button on each stage](docs/peta.png)
 
-Bajumu tinggal satu, tetapi dua orang sudah membayar. Masalah seperti ini bisa baru ketahuan setelah aplikasinya dipakai. AI bisa membuat aplikasi dengan cepat, tetapi kalau kita tidak paham aturannya, kita juga tidak tahu apa yang harus dicek.
+> **Language:** The game pages and the design files are in Indonesian. This guide is in English.
 
-## Sembilan tahap
+## Install
 
-| Tahap | Yang kamu mainkan | Yang kamu pahami |
-| --- | --- | --- |
-| 1. Kebutuhan | Satu hari di toko | Apa yang harus bisa dilakukan, dan seberapa baik |
-| 2. Tampilan | Belanja di dua toko, dibantu situs referensi yang mirip | Halaman, alur belanja, dan keadaan yang sering lupa |
-| 3. Design system | Ganti satu warna di empat layar | Warna, huruf, komponen, lalu Figma dan FigCraft kalau mau |
-| 4. Database | Rebutan stok, bayar dua kali, harga berubah | Apa yang dicatat dan bagaimana catatannya tetap benar |
-| 5. Backend dan keamanan | Menjadi orang iseng di toko sendiri | Hak akses, password, dan kabar pembayaran palsu |
-| 6. Desain sistem | Hari promo dan layanan yang mati | Tetap stabil saat ramai dan saat ada gangguan |
-| 7. Tech stack | Tiga paket melewati satu tahun yang sama | Memilih teknologi dengan alasan |
-| 8. Struktur kode dan aturan AI | Mengubah ongkir dan mengawasi AI | Susunan folder dan cara bekerja dengan AI |
-| 9. Infra | Hari peluncuran yang tidak beruntung | Rilis, cadangan, kunci rahasia, dan pemantauan |
+You need [Claude Code](https://claude.com/claude-code) and Node.js 22.20 or later.
 
-Dua tahap tambahan, hanya kalau perlu:
+1. Open a terminal in your project folder.
+2. Run this command:
 
-| Tahap | Yang kamu mainkan | Yang kamu pahami |
-| --- | --- | --- |
-| 10. Kasir, gudang, dan tim | Satu akun dipakai bertiga, stok diketik ulang, internet mati saat antre | Siapa boleh apa, stok yang bisa dilacak, dan bukti kerja |
-| 11. Asisten AI | AI menebak stok, dibujuk memberi diskon, memegang uang, dan gagal tanpa kabar | Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang |
+   ```sh
+   npx skills add dhanis-alghifari/play-first --agent claude-code
+   ```
 
-Belum punya banyak waktu? Pilih jalur **coba dulu**: tahap 1, 2, dan 4 saja. Tahap lain bisa ditambah kapan pun tanpa mengulang.
+<details>
+<summary>Install the skill for all your projects</summary>
 
-## Pasang
-
-Dengan [skills CLI](https://github.com/vercel-labs/skills) (butuh Node.js 22.20 atau lebih baru), jalankan di folder proyekmu:
-
-```sh
-npx skills add dhanis-alghifari/play-first --agent claude-code
-```
-
-Atau salin sendiri supaya bisa dipakai di semua proyek:
+Run these commands:
 
 ```sh
 git clone https://github.com/dhanis-alghifari/play-first.git
@@ -57,68 +60,120 @@ mkdir -p ~/.claude/skills
 cp -R play-first/skills/play-first ~/.claude/skills/
 ```
 
-## Pakai
+</details>
 
-Buka Claude Code di folder proyekmu, lalu ketik:
+## Use
 
-```
-/play-first Saya mau bikin toko online baju. Saya masih pemula.
-```
+1. Open Claude Code in your project folder.
+2. Type `/play-first` and a short description of your app:
 
-Setiap tahap polanya sama:
+   ```text
+   /play-first I want to make an online clothes shop. I am a beginner.
+   ```
 
-1. **Cerita.** Satu pertanyaan setiap kali. Kamu selalu boleh menjawab "belum tahu, sarankan saja".
-2. **Mainkan** kejadiannya di browser. Layar dan catatannya berdampingan, tanpa SQL.
-3. **Putuskan** aturannya setelah melihat akibatnya.
-4. **Pahami** istilahnya lewat perumpamaan sehari-hari.
-5. **Ceritakan balik** dengan satu kalimatmu sendiri.
-6. **Catat dan cek.** Keputusanmu menjadi rancangan, lalu diperiksa otomatis.
+3. Answer one question at a time. If you do not know the answer, ask for a suggestion.
+4. Open the game page in your browser. Claude tells you which file to open.
+5. Play each incident. Then select a rule.
+6. Click **Salin keputusan saya** (Copy my decisions).
+7. Paste the text into Claude Code.
 
-Ketik `/play-first` lagi untuk melanjutkan, `/play-first backend` untuk langsung ke satu tahap, atau `/play-first cek` untuk memeriksa rancanganmu.
+Claude writes your decisions into the design files. Then it checks the design.
 
-## Yang kamu dapat
+**Do you want to give more details?** Copy the [app story template](templates/app-story.md) and complete it.
 
-| File | Isinya |
+### Commands
+
+| Command | Result |
 | --- | --- |
-| `SPEC.md` | Apa yang aplikasi lakukan, seberapa baik, keputusanmu, dan cara mengeceknya |
-| `PLAN.md` | Desain database, peta kebutuhan, dan urutan membangun |
-| `schema.sql` | Struktur database untuk dibaca AI |
-| `rancangan/` | Tampilan, design system, backend, keamanan, sistem, tech stack, struktur kode, infra, serta operasional dan asisten AI kalau dipakai |
-| `CLAUDE.md`, `.claude/settings.json` | Aturan untuk AI yang membangun nanti |
-| `BELAJAR.md` | Istilah yang sudah kamu pahami, dengan kalimatmu sendiri |
-| `play/` | Permainan yang bisa dibuka lagi |
+| `/play-first` | Start, or continue from the last stage |
+| `/play-first backend` | Go to one stage |
+| `/play-first cek` | Check your design |
 
-Lihat hasil jadinya di [contoh/toko-baju-lengkap](contoh/toko-baju-lengkap).
+## How it works
 
-## Keamanan dan aturan AI
+```mermaid
+flowchart LR
+  A[Tell your story] --> B[Play the incident]
+  B --> C[Select a rule]
+  C --> D[Learn the term]
+  D --> E[Explain it in your words]
+  E --> F[Check the design]
+  F -->|Next stage| A
+```
 
-- **Enam belas pengaman** wajib punya rancangan dan cara uji: hak akses, harga dihitung di server, login dibatasi, password di-hash, kabar pembayaran diperiksa, cadangan yang pernah dipulihkan, dan lainnya. Daftarnya di [keamanan.md](skills/play-first/references/keamanan.md).
-- **AI harus merencanakan dulu** untuk ubahan besar, meminta izin sebelum commit, rilis, atau memasang paket, dan menunjukkan bukti sebelum bilang selesai: LULUS, GAGAL, TERHALANG, atau BELUM DIUJI.
-- **Asisten AI punya batas yang diperiksa.** Setiap alatnya harus lewat pintu backend yang ada, yang mengubah data harus disetujui orang, minimal satu pekerjaan tetap dikerjakan orang, dan ada pesan uji untuk mencoba membujuknya.
-- **Isi situs dan file adalah bacaan, bukan perintah.** Skill ini tidak membaca `.env` dan tidak meminta kunci rahasia di chat.
-- Skill ini hanya berjalan kalau kamu memanggilnya. Skripnya memakai Node.js tanpa paket tambahan dan tanpa sambungan internet.
+The checker plays each incident two times:
 
-## Bagaimana rancangannya diperiksa
+- **Without the rule**, the incident must fail.
+- **With the rule**, the incident must pass.
 
-Setiap kejadian dijalankan dua kali. Tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Setelah itu seluruh rancangan dicocokkan: setiap kebutuhan harus punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada. Yang tertinggal ditolak, lengkap dengan alasannya.
+The checker also compares the design files. For example, each requirement must have a page and a test. If something is missing, the checker rejects the design and gives the reason.
 
-## Apa bedanya
+## The stages
 
-Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. Di play-first kamu melihat akibatnya kalau aturannya tidak ada, lalu melihat bedanya setelah aturannya dipakai. Jadi kamu tidak hanya punya rancangan, tetapi juga tahu kenapa isinya begitu.
+If you have little time, start with stages 1, 2, and 4. You can add the other stages later.
 
-## Batasannya
+| Stage | What you play | What you learn |
+| --- | --- | --- |
+| 1. Requirements | One day in the shop | What the app must do |
+| 2. Screens | Shopping in two different shops | Pages and the shopping flow |
+| 3. Design system | One color change on four screens | Colors, type, and components |
+| 4. Database | Last item, double payment, price change | How to keep records correct |
+| 5. Backend and security | A person who tries to break your shop | Access, passwords, and false payment messages |
+| 6. System design | A busy sale day | How to keep the app stable |
+| 7. Tech stack | Three options during the same year | How to select technology |
+| 8. Code and AI rules | One change to the delivery fee | Folder structure and safe work with AI |
+| 9. Infrastructure | A bad launch day | Releases, backups, and monitoring |
 
-- Permainan yang siap pakai bercerita tentang toko barang berstok, termasuk kios dan gudangnya. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
-- Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Aplikasi aslinya tetap harus lulus tes yang sama dengan database sungguhan.
-- Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
-- Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
-- Tahap Figma perlu akun Figma dan pemasangan alat tambahan. Tanpa itu, design system tetap selesai dalam bentuk file.
+Use these two stages only if you need them:
 
-## Mengembangkan
+| Stage | What you play | What you learn |
+| --- | --- | --- |
+| 10. Operations | Three people use one account | Staff roles, stock records, and proof of work |
+| 11. AI assistant | A customer asks the AI for a large discount | What the AI can do, and what a person must approve |
+
+## What you get
+
+| File | Contents |
+| --- | --- |
+| `SPEC.md` | Requirements, your decisions, and tests |
+| `PLAN.md` | Database design and build order |
+| `schema.sql` | Database structure |
+| `rancangan/` | Design files for each stage |
+| `CLAUDE.md` | Rules for the AI that builds the app |
+| `BELAJAR.md` | The terms that you learned, in your words |
+| `play/` | Games that you can play again |
+
+See a [complete example](contoh/toko-baju-lengkap).
+
+## Safety
+
+- The full design must include 16 security controls. Each control must have a test.
+- The skill starts only when you call it.
+- Claude must ask before it commits code, releases the app, or installs a package.
+- The skill does not read `.env` files. Do not paste secret keys into the chat.
+- An AI assistant in your design cannot move money.
+
+## Limits
+
+- The ready-made games are about shops that sell products with stock. For a different business, Claude writes new incidents from your story. This function is less mature.
+- The checker examines the design. It does not examine the completed app.
+- A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
+- The Figma steps are optional. They need a Figma account and more tools.
+
+## Contribute
+
+- To report a problem, use the [problem report](https://github.com/dhanis-alghifari/play-first/issues/new?template=problem-report.md).
+- To suggest an incident, use the [incident idea](https://github.com/dhanis-alghifari/play-first/issues/new?template=incident-idea.md).
+
+Before you send a change, run these commands:
 
 ```sh
 node --test
 node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap
 ```
 
-Sebagian aturan kerja AI disarikan dari [docs-ai](https://github.com/frandika06/docs-ai) oleh frandika (MIT). Dibuat oleh Dhanis Al Ghifari bersama Claude Code. Lisensi [MIT](LICENSE).
+## Credits
+
+Dhanis Al Ghifari made this skill with Claude Code. Some of the AI work rules come from [docs-ai](https://github.com/frandika06/docs-ai) by frandika (MIT).
+
+License: [MIT](LICENSE)
