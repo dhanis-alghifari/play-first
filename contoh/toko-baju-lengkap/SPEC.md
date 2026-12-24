@@ -107,12 +107,26 @@ Memilah kebutuhan:
 - cara-mencari: ikut saran. Tombol kategori.
 - tombol-beli: ikut saran. Selalu menempel di bawah layar.
 - suasana: ikut saran. Tenang, barang yang menonjol.
+- galeri-rak-toko: dipilih pengguna. Rak toko: sudah cocok.
+- galeri-keranjang-dan-bayar: dipilih pengguna. Keranjang dan bayar: sudah cocok.
+- galeri-pesanan-saya: dipilih pengguna. Pesanan saya: ubah, statusnya ditaruh paling atas.
+- galeri-daftar-dan-masuk: dipilih pengguna. Daftar dan masuk: sudah cocok.
+- galeri-atur-barang: dipilih pengguna. Atur barang: sudah cocok.
+- galeri-semua-pesanan: dipilih pengguna. Semua pesanan: sudah cocok.
+- galeri-email-nota: dipilih pengguna. Email nota: sudah cocok.
 
 **Design system**
 - warna-utama: ikut saran. Warna toko sekarang (#27408b).
 - huruf: ikut saran. Bersih.
 - sudut: ikut saran. Lembut.
 - jarak: ikut saran. Lega.
+- keadaan-tombol: ikut saran. Tombol: Tulisannya berubah dan tombolnya mati.
+- keadaan-habis: ikut saran. Pilihan ukuran: Dicoret dan tidak bisa ditekan.
+- keadaan-salah: ikut saran. Kolom isian: Kolomnya ditandai, alasannya di bawahnya.
+- keadaan-kosong: ikut saran. Daftar: Kalimat pendek dan tombol ke langkah berikutnya.
+- keadaan-memuat: ikut saran. Kartu barang: Kotak abu-abu seukuran kartu.
+- keadaan-gagal: ikut saran. Pesan: Penjelasan singkat dan tombol Coba lagi.
+- keadaan-status: ikut saran. Penanda status: Warna dan tulisan.
 
 **Database**
 - stok-terakhir: aturan wajib. Stok dicek lagi saat membayar dan tidak pernah minus. Pilihan: Kabari kalau ada lagi (dipilih pengguna).

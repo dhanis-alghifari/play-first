@@ -134,8 +134,8 @@ If you have little time, start with stages 1, 2, and 4. You can add the other st
 | Stage | What you play | What you learn |
 | --- | --- | --- |
 | 1. Requirements | One day in the shop, then you sort the requirement cards | What the app must do, and how well |
-| 2. Screens | Shopping in two different shops | Pages and the shopping flow |
-| 3. Design system | One color change on four screens | Colors, type, and components |
+| 2. Screens | Shopping in two different shops, then a check of your own pages | Pages, the shopping flow, and pages that are empty or do not load |
+| 3. Design system | One color change, then the states of each component | Colors, type, and components |
 | 4. Database | Last item, double payment, price change | How to keep records correct |
 | 5. Backend and security | A person who tries to break your shop | Access, passwords, and false payment messages |
 | 6. System design | A busy sale day | How to keep the app stable |
@@ -149,6 +149,20 @@ Use these two stages only if you need them:
 | --- | --- | --- |
 | 10. Operations | Three people use one account | Staff roles, stock records, and proof of work |
 | 11. AI assistant | A customer asks the AI for a large discount | What the AI can do, and what a person must approve |
+
+## The design stages
+
+The screens come from your requirements. Each requirement that you mark as "Must have now" gets a place on a page. You then see each page in four states: with content, empty, loading, and failed.
+
+![The gallery. Seven pages come from the requirements of the shop](docs/en/galeri.png)
+
+After that, you play seven small incidents with buttons, fields, and cards. For example, a customer clicks **Pay** and nothing happens. You select what the customer must see.
+
+Figma is optional. If you use it, the skill does these tasks:
+
+- It prepares a file for the Figma variable import. [FigCraft](https://github.com/DivikWu/figcraft) can read the original file.
+- It compares the export from Figma with your design file, and shows each difference.
+- It asks you which changes to keep. It does not change your design file without your approval.
 
 ## What you get
 
@@ -177,7 +191,8 @@ See a [complete example](contoh/toko-baju-lengkap).
 - The ready-made games are about shops that sell products with stock. For a different business, Claude writes new incidents from your story. This function is less mature.
 - The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
-- The Figma steps are optional. They need a Figma account and more tools.
+- The gallery shows simple drawings. It is not a finished visual design.
+- The Figma steps need a Figma account. The variable import needs a paid or Education plan. We tested the file formats, but not the full procedure in the Figma app.
 
 ## Contribute
 

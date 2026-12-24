@@ -3,8 +3,8 @@
 
 export const TAHAP = [
   { id: 'kebutuhan', nama: 'Kebutuhan', mesin: 'index.html', lanjutan: 'pilah', main: 'Satu hari di toko, lalu memilah kebutuhan', belajar: 'Apa yang harus bisa dilakukan, dan seberapa baik' },
-  { id: 'tampilan', nama: 'Tampilan', mesin: 'pilihan.html', main: 'Belanja di dua toko yang susunannya berbeda', belajar: 'Halaman, alur belanja, dan cara memilih referensi' },
-  { id: 'design-system', nama: 'Design system', mesin: 'pilihan.html', main: 'Ganti satu warna di empat layar', belajar: 'Warna, huruf, dan komponen yang dipakai bersama' },
+  { id: 'tampilan', nama: 'Tampilan', mesin: 'pilihan.html', lanjutan: 'desain', isiLanjutan: 'galeri', main: 'Belanja di dua toko, lalu memeriksa semua halaman', belajar: 'Halaman, alur belanja, dan cara memilih referensi' },
+  { id: 'design-system', nama: 'Design system', mesin: 'pilihan.html', lanjutan: 'desain', isiLanjutan: 'keadaan', main: 'Ganti satu warna, lalu melengkapi keadaan komponen', belajar: 'Warna, huruf, dan komponen yang dipakai bersama' },
   { id: 'database', nama: 'Database', mesin: 'index.html', main: 'Rebutan stok, bayar dua kali, harga berubah', belajar: 'Apa yang dicatat dan bagaimana catatan tetap benar' },
   { id: 'backend', nama: 'Backend dan keamanan', mesin: 'index.html', main: 'Menjadi orang iseng di toko sendiri', belajar: 'Pengecekan, hak akses, password, dan kabar pembayaran' },
   { id: 'sistem', nama: 'Desain sistem', mesin: 'index.html', main: 'Hari promo dan layanan yang mati', belajar: 'Tetap stabil saat ramai dan saat ada gangguan' },
@@ -16,9 +16,15 @@ export const TAHAP = [
 ];
 
 // lanjutan: bagian kedua sebuah tahap, yaitu <nama>.html dan <nama>.js di folder yang sama.
+// isiLanjutan: nama file di assets/kejadian kalau berbeda dari nama halamannya.
 export const COBA_DULU = ['kebutuhan', 'tampilan', 'database'];
 
 // Tahap database tetap di play/ supaya permainan dari versi pertama masih bisa dilanjutkan.
 export function folderTahap(id) {
   return id === 'database' ? 'play' : `play/${id}`;
+}
+
+// Halaman galeri di SPEC.md, misalnya "Rak toko" menjadi galeri-rak-toko. Cara hitungnya sama dengan di desain.html.
+export function idHalaman(nama) {
+  return `galeri-${nama.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 }

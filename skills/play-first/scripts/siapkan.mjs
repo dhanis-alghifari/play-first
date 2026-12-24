@@ -3,7 +3,7 @@
 //
 // Isi toko dibaca dari <folder proyek>/play/toko.json. Untuk setiap tahap ditulis
 // index.html (mesin, selalu diperbarui) dan model.js (isi toko, tidak pernah ditimpa).
-// Tahap yang punya bagian kedua (kebutuhan) juga mendapat pilah.html dan pilah.js.
+// Tahap yang punya bagian kedua juga mendapat halamannya: pilah (kebutuhan) atau desain (tampilan dan design system).
 // uji membuat play/uji/ dari SPEC.md dan rancangan/uji.md, ditulis ulang setiap kali.
 // --hanya memilih sebagian kejadian. Menjalankannya lagi hanya bisa menambah kejadian.
 // play/peta.html (daftar semua tahap) dan play/bahasa.js (Indonesia dan Inggris) ditulis ulang setiap kali.
@@ -68,9 +68,11 @@ function bacaToko(folder) {
 function bacaModel(lokasi) {
   const konteks = vm.createContext({});
   vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi });
-  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayPilah;
+  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayPilah ?? konteks.PlayDesain;
 }
 function daftarId(model) {
+  // Isi galeri bergantung pada kartu yang dipilih pengguna, jadi yang dihitung hanya selesai atau belum.
+  if (model.papan === 'galeri') return ['galeri-selesai'];
   return (model.kejadian ?? model.pertanyaan ?? [...model.kartu, ...model.ukuran]).map((x) => x.id);
 }
 
@@ -121,7 +123,7 @@ function siapkanTahap(folder, toko, tahap, hanya) {
   if (tahap.lanjutan) {
     copyFileSync(join(ASET, `${tahap.lanjutan}.html`), join(tujuan, `${tahap.lanjutan}.html`));
     const isi = join(tujuan, `${tahap.lanjutan}.js`);
-    if (!existsSync(isi)) writeFileSync(isi, buatModel(toko, tahap, { isi: tahap.lanjutan, nama: 'PlayPilah' }));
+    if (!existsSync(isi)) writeFileSync(isi, buatModel(toko, tahap, { isi: tahap.isiLanjutan ?? tahap.lanjutan, nama: tahap.lanjutan === 'pilah' ? 'PlayPilah' : 'PlayDesain' }));
   }
   if (hanya && tahap.mesin !== 'index.html') throw new Salah(`--hanya tidak berlaku untuk tahap ${tahap.id}`);
   if (existsSync(model)) return tambahKejadian(model, tahap, hanya);

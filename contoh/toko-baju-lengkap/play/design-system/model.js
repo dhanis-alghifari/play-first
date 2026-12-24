@@ -60,6 +60,7 @@
     toko: { nama: TOKO.nama, warna: TOKO.warna },
     tahap: 'Design system',
     papan: 'design-system',
+    berikutnya: { alamat: 'desain.html', teks: 'Lanjut ke bagian 2', cerita: 'Masih ada satu bagian: melihat tombol, kolom, dan kartu Anda saat memuat, habis, salah, atau kosong.' },
     barang: RAK,
     coba: { judul: 'Penjual minta warna tombol diganti', cerita: 'Tokonya punya empat layar. Coba ganti warnanya dengan dua cara, lalu bandingkan.' },
     pertanyaan: [

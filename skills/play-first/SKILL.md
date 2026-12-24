@@ -48,8 +48,8 @@ Baca panduan tahapnya tepat sebelum memulai tahap itu, jangan semuanya sekaligus
 | Tahap | Yang dimainkan | Panduan |
 |---|---|---|
 | 1 `kebutuhan` | Satu hari di toko, lalu memilah kebutuhan dan memberi ukuran | [1-kebutuhan.md](references/1-kebutuhan.md) |
-| 2 `tampilan` | Belanja di dua toko, dibantu situs referensi | [2-tampilan.md](references/2-tampilan.md) |
-| 3 `design-system` | Ganti satu warna di empat layar, lalu Figma dan FigCraft kalau mau | [3-design-system.md](references/3-design-system.md) |
+| 2 `tampilan` | Belanja di dua toko, lalu memeriksa semua halaman dari kebutuhan sendiri | [2-tampilan.md](references/2-tampilan.md) |
+| 3 `design-system` | Ganti satu warna, lalu melengkapi keadaan komponen. Figma hanya kalau mau | [3-design-system.md](references/3-design-system.md) |
 | 4 `database` | Rebutan stok, bayar dua kali, harga berubah | [4-database.md](references/4-database.md) |
 | 5 `backend` | Menjadi orang iseng di toko sendiri | [5-backend.md](references/5-backend.md) dan [keamanan.md](references/keamanan.md) |
 | 6 `sistem` | Hari promo dan layanan yang mati | [6-sistem.md](references/6-sistem.md) |
@@ -77,7 +77,7 @@ Setelah tahap yang dipilih pengguna selesai, dan sebelum membangun: setiap FR da
    ```sh
    node "${CLAUDE_SKILL_DIR}/scripts/siapkan.mjs" <folder proyek> <tahap>
    ```
-   Skrip ini membaca `play/toko.json`, menyalin mesin permainan, dan menulis `play/peta.html` berisi semua tahap. Jangan membuat mesin sendiri dan jangan mengubah index.html. Minta pengguna membuka `play/peta.html`, bermain sampai selesai, mengisi satu kalimat dengan kata sendiri, menekan **Salin keputusan saya** (**Copy my decisions**), lalu menempelkannya di chat. Tunggu hasilnya; jangan menebak.
+   Skrip ini membaca `play/toko.json`, menyalin mesin permainan, dan menulis `play/peta.html` berisi semua tahap. Jangan membuat mesin sendiri dan jangan mengubah index.html. Minta pengguna membuka `play/peta.html`, bermain sampai selesai (tahap 1, 2, dan 3 punya dua bagian), mengisi satu kalimat dengan kata sendiri, menekan **Salin keputusan saya** (**Copy my decisions**), lalu menempelkannya di chat. Tunggu hasilnya; jangan menebak.
 3. **Putuskan.** Salin baris keputusannya ke SPEC.md apa adanya.
 4. **Pahami.** Jawab pertanyaan dengan perumpamaan dari kejadian yang baru dimainkan.
 5. **Ceritakan balik.** Baca "Kata saya sendiri". Kalau sudah tepat, bilang bagian mana yang tepat. Kalau ada yang keliru, betulkan satu hal saja dengan contoh dari permainan. Jangan memberi nilai. Kalau pengguna melewatinya, boleh.
@@ -114,7 +114,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/check-rancangan.mjs" <folder proyek>
 ```
 Yang pertama menjalankan setiap kejadian dua kali: tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Sebelum pengguna memutuskan, satu-satunya penolakan yang wajar adalah "keputusan tidak tercatat di SPEC.md".
 
-Yang kedua memeriksa seluruh rancangan: setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada; setiap kebutuhan punya kasus positif, negatif, dan batas yang sudah dimainkan; enam belas pengaman lengkap; kontras warna cukup; dan tidak ada kunci rahasia yang tercecer. Untuk asisten AI, setiap alatnya harus lewat pintu backend yang ada, dan yang mengubah data harus menyebut siapa yang menyetujui. Tambahkan `--jalur coba-dulu` untuk jalur pendek.
+Yang kedua memeriksa seluruh rancangan: setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada; setiap kebutuhan punya kasus positif, negatif, dan batas yang sudah dimainkan; enam belas pengaman lengkap; kontras warna cukup; semua halaman dan keadaan komponen sudah diputuskan; dan tidak ada kunci rahasia yang tercecer. Untuk asisten AI, setiap alatnya harus lewat pintu backend yang ada, dan yang mengubah data harus menyebut siapa yang menyetujui. Tambahkan `--jalur coba-dulu` untuk jalur pendek.
 
 Kalau DITOLAK, perbaiki sesuai alasannya. Jangan menghapus kejadian, mengarang keputusan atau baris uji, atau menulis status LULUS hanya supaya diterima.
 

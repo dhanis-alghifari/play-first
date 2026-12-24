@@ -1,0 +1,210 @@
+{
+  "color": {
+    "utama": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1529,
+          0.251,
+          0.5451
+        ],
+        "alpha": 1,
+        "hex": "#27408b"
+      },
+      "$description": "Tombol utama dan tautan"
+    },
+    "utama-ditekan": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1137,
+          0.1882,
+          0.4392
+        ],
+        "alpha": 1,
+        "hex": "#1d3070"
+      }
+    },
+    "tulisan-di-utama": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "tulisan": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.1333,
+          0.1882
+        ],
+        "alpha": 1,
+        "hex": "#1a2230"
+      }
+    },
+    "tulisan-redup": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3333,
+          0.3765,
+          0.4784
+        ],
+        "alpha": 1,
+        "hex": "#55607a"
+      },
+      "$description": "Keterangan, bukan isi utama"
+    },
+    "latar": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      }
+    },
+    "latar-lembut": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9333,
+          0.949,
+          0.9725
+        ],
+        "alpha": 1,
+        "hex": "#eef2f8"
+      },
+      "$description": "Belakang foto dan kotak memuat"
+    },
+    "garis": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8275,
+          0.8549,
+          0.8941
+        ],
+        "alpha": 1,
+        "hex": "#d3dae4"
+      }
+    },
+    "berhasil": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.4,
+          0.2471
+        ],
+        "alpha": 1,
+        "hex": "#17663f"
+      }
+    },
+    "gagal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.702,
+          0.149,
+          0.1176
+        ],
+        "alpha": 1,
+        "hex": "#b3261e"
+      }
+    }
+  },
+  "font": {
+    "utama": {
+      "$type": "fontFamily",
+      "$value": "Inter"
+    },
+    "isi": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "judul": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "harga": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      }
+    }
+  },
+  "spacing": {
+    "kecil": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "sedang": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "besar": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "bagian": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "tombol": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "kartu": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    }
+  }
+}

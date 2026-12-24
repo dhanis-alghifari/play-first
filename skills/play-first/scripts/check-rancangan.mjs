@@ -13,7 +13,8 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { kontras } from './kontras.mjs';
-import { COBA_DULU, TAHAP, folderTahap } from './tahap.mjs';
+import { cekBentukToken } from './token.mjs';
+import { COBA_DULU, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
 import { bacaKasus, belumDimainkan, cekKasus, daftarKebutuhan, kosong, tabel } from './uji.mjs';
 
 const CHECK_PLAY = fileURLToPath(new URL('./check-play.mjs', import.meta.url));
@@ -84,21 +85,32 @@ function cekPermainan(folder, tahap, spec) {
 // ---------- Isi setiap tahap ----------
 // NFR harus bisa dicek: ada angkanya, atau ada batas yang tegas seperti "setiap", "hanya", dan "tidak".
 const TERUKUR = /\d|\b(?:setiap|semua|hanya|selalu|tidak|tanpa|every|each|all|only|always|never|not|no|without)\b/i;
-function cekPilah(folder, spec) {
-  const lokasi = join(folder, 'play', 'kebutuhan', 'pilah.js');
-  if (!existsSync(lokasi)) return [];
-  let isi;
-  try {
-    const konteks = vm.createContext({});
-    vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi, timeout: 5000 });
-    isi = [...konteks.PlayPilah.kartu, ...konteks.PlayPilah.ukuran];
-  } catch (error) {
-    return [`pilah.js tidak bisa dibaca: ${error?.message ?? error}`];
-  }
-  const tercatat = keputusan(spec);
-  const kurang = isi.filter((x) => !tercatat.has(x.id)).map((x) => x.id);
-  return kurang.length ? [`bagian 2 (pilah.html) belum tercatat di SPEC.md: ${kurang.join(', ')}`] : [];
+// Isi halaman bagian 2, atau null kalau halamannya belum disiapkan.
+function bacaBagianDua(folder, tahap, berkas, nama) {
+  const lokasi = join(folder, 'play', tahap, berkas);
+  if (!existsSync(lokasi)) return null;
+  const konteks = vm.createContext({});
+  vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi, timeout: 5000 });
+  return konteks[nama];
 }
+// daftarId menerima keputusan yang tercatat dan mengembalikan ID yang wajib ada di SPEC.md.
+function cekBagianDua(folder, spec, tahap, berkas, nama, daftarId) {
+  try {
+    const isi = bacaBagianDua(folder, tahap, berkas, nama);
+    if (!isi) return [];
+    const tercatat = keputusan(spec);
+    const kurang = [...new Set(daftarId(isi, tercatat))].filter((id) => !tercatat.has(id));
+    return kurang.length ? [`bagian 2 (${berkas.replace('.js', '.html')}) belum tercatat di SPEC.md: ${kurang.join(', ')}`] : [];
+  } catch (error) {
+    return [`${berkas} tidak bisa dibaca: ${error?.message ?? error}`];
+  }
+}
+const cekPilah = (folder, spec) => cekBagianDua(folder, spec, 'kebutuhan', 'pilah.js', 'PlayPilah', (isi) => [...isi.kartu, ...isi.ukuran].map((x) => x.id));
+const cekKeadaan = (folder, spec) => cekBagianDua(folder, spec, 'design-system', 'desain.js', 'PlayDesain', (isi) => isi.kejadian.map((x) => x.id));
+// Setiap halaman yang berasal dari kartu wajib harus sudah dilihat di galeri.
+const cekGaleri = (folder, spec) => cekBagianDua(folder, spec, 'tampilan', 'desain.js', 'PlayDesain', (_, tercatat) => (bacaBagianDua(folder, 'kebutuhan', 'pilah.js', 'PlayPilah')?.kartu ?? [])
+  .filter((k) => k.pokok || /^\.?\s*(?:Wajib sekarang|Must have now)\b/i.test(tercatat.get(k.id) ?? ''))
+  .map((k) => idHalaman(k.halaman)));
 function cekKebutuhan({ folder, spec }) {
   if (spec === null) return ['SPEC.md belum ada'];
   const id = kebutuhan(spec);
@@ -112,12 +124,12 @@ function cekKebutuhan({ folder, spec }) {
   return [...masalah, ...cekPilah(folder, spec)];
 }
 
-function cekTampilan({ folder }) {
+function cekTampilan({ folder, spec }) {
   const nama = 'rancangan/tampilan.md';
   const teks = baca(folder, nama);
   const masalah = [...cekTabel(teks, nama, 'Situs', { baris: 3, kolom: 3 }), ...(teks === null ? [] : cekTabel(teks, nama, 'Halaman', { baris: 3, kolom: 6 }))];
   const tanpaTautan = tabel(teks, 'Situs').filter((sel) => !/https?:\/\/[^\s)]+/.test(sel.join(' ')));
-  return [...masalah, ...tanpaTautan.map((sel) => `${nama}: referensi "${sel[0]}" belum punya tautan`)];
+  return [...masalah, ...tanpaTautan.map((sel) => `${nama}: referensi "${sel[0]}" belum punya tautan`), ...cekGaleri(folder, spec)];
 }
 
 function warnaToken(token) {
@@ -144,7 +156,7 @@ function cekDesignSystem({ folder, spec }) {
   for (const grup of ['font', 'spacing', 'radius']) if (!token[grup]) masalah.push(`tokens.json: grup "${grup}" belum ada`);
   const dipilih = keputusan(spec).get('warna-utama')?.match(/#[0-9a-f]{6}/i)?.[0].toLowerCase();
   if (dipilih && warna('utama') && dipilih !== warna('utama')) masalah.push(`tokens.json: color.utama ${warna('utama')} berbeda dari keputusan warna-utama ${dipilih}`);
-  return masalah;
+  return [...masalah, ...cekBentukToken(token), ...cekKeadaan(folder, spec)];
 }
 
 const namaTabelSql = (sql) => new Set([...(sql ?? '').matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?(?:\w+\.)?"?(\w+)"?/gi)].map((c) => c[1].toLowerCase()));

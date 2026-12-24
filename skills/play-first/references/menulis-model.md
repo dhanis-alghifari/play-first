@@ -94,3 +94,5 @@ Di dalam hasil `layar`:
 
 ## Papan pilihan (tampilan, design system, tech stack)
 Tiga tahap ini memakai `PlayPilihan`, bukan kejadian. Yang boleh disesuaikan adalah teks, `opsi`, `akibat`, dan `saran`. Setiap `akibat` harus jujur menyebut kekurangannya. ID pertanyaan dan opsi yang sudah diputuskan jangan diganti.
+
+Bagian 2 tampilan dan design system memakai `PlayDesain` di `desain.js`, yang ditulis oleh siapkan.mjs. Halaman galeri mengikuti kartu di tahap kebutuhan, jadi untuk mengubah halamannya, ubah kartunya.

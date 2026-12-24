@@ -31,8 +31,8 @@ Mulainya dari kebutuhan. Claude menyarankan kartu mana yang perlu sekarang, teta
 | Tahap | Yang kamu mainkan | Yang kamu pahami |
 | --- | --- | --- |
 | 1. Kebutuhan | Satu hari di toko, lalu memilah kartu kebutuhan | Apa yang harus bisa dilakukan, dan seberapa baik |
-| 2. Tampilan | Belanja di dua toko, dibantu situs referensi yang mirip | Halaman, alur belanja, dan keadaan yang sering lupa |
-| 3. Design system | Ganti satu warna di empat layar | Warna, huruf, komponen, lalu Figma dan FigCraft kalau mau |
+| 2. Tampilan | Belanja di dua toko, lalu memeriksa semua halaman dari kebutuhanmu | Halaman, alur belanja, dan keadaan yang sering lupa |
+| 3. Design system | Ganti satu warna, lalu melengkapi keadaan tombol, kolom, dan kartu | Warna, huruf, dan komponen, lalu Figma kalau mau |
 | 4. Database | Rebutan stok, bayar dua kali, harga berubah | Apa yang dicatat dan bagaimana catatannya tetap benar |
 | 5. Backend dan keamanan | Menjadi orang iseng di toko sendiri | Hak akses, password, dan kabar pembayaran palsu |
 | 6. Desain sistem | Hari promo dan layanan yang mati | Tetap stabil saat ramai dan saat ada gangguan |
@@ -48,6 +48,20 @@ Dua tahap tambahan, hanya kalau perlu:
 | 11. Asisten AI | AI menebak stok, dibujuk memberi diskon, memegang uang, dan gagal tanpa kabar | Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang |
 
 Belum punya banyak waktu? Pilih jalur **coba dulu**: tahap 1, 2, dan 4 saja. Tahap lain bisa ditambah kapan pun tanpa mengulang.
+
+## Tahap desain
+
+Halamannya berasal dari kebutuhanmu sendiri. Setiap kebutuhan yang kamu tandai "Wajib sekarang" mendapat tempat di sebuah halaman. Setelah itu kamu melihat setiap halaman dalam empat keadaan: ada isinya, kosong, memuat, dan gagal.
+
+![Galeri. Tujuh halaman berasal dari kebutuhan toko](docs/id/galeri.png)
+
+Lalu ada tujuh kejadian kecil dengan tombol, kolom, dan kartu. Misalnya pembeli menekan **Bayar** dan tidak terjadi apa-apa. Kamu yang memilih apa yang harus terlihat.
+
+Figma tidak wajib. Kalau kamu memakainya, skill ini:
+
+- menyiapkan file untuk impor variabel Figma. [FigCraft](https://github.com/DivikWu/figcraft) bisa membaca file aslinya;
+- membandingkan hasil ekspor Figma dengan file rancanganmu, lalu menunjukkan setiap bedanya;
+- menanyakan perubahan mana yang mau disimpan. File rancanganmu tidak diubah tanpa persetujuanmu.
 
 ## Pasang
 
@@ -134,7 +148,8 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 - Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
-- Tahap Figma perlu akun Figma dan pemasangan alat tambahan. Tanpa itu, design system tetap selesai dalam bentuk file.
+- Galerinya berupa gambar kasar, bukan desain visual yang sudah jadi.
+- Langkah Figma perlu akun Figma, dan impor variabelnya perlu paket berbayar atau Education. Yang sudah diuji adalah bentuk filenya, belum seluruh langkahnya di aplikasi Figma. Tanpa Figma, design system tetap selesai dalam bentuk file.
 
 ## Mengembangkan
 

@@ -9,6 +9,7 @@ Semua ditulis di folder proyek pengguna. Tulis untuk dibaca pemiliknya, bukan un
 | `schema.sql` | Bentuk database | 4 |
 | `rancangan/*.md` | Satu file per tahap lainnya | 2, 3, 5 sampai 11 |
 | `rancangan/uji.md` | Tiga kasus uji untuk setiap FR dan NFR, dan catatan yang sudah dimainkan ([caranya](uji.md)) | sebelum membangun |
+| `rancangan/figma/` | Bahan untuk Figma dan hasil ekspornya, hanya kalau dipakai ([caranya](figma.md)) | 3 |
 | `BELAJAR.md` | Istilah yang sudah dipahami dan kata-kata pengguna sendiri | setiap tahap |
 | `CLAUDE.md` | Aturan untuk AI yang membangun | 8 |
 

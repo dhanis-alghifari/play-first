@@ -16,7 +16,13 @@ Yang ditiru adalah polanya: susunan, urutan langkah, letak tombol. Jangan menyal
 ```sh
 node <folder skill>/scripts/siapkan.mjs <folder proyek> tampilan
 ```
-Pengguna belanja di dua toko, lalu memilih susunan, cara mencari, letak tombol, dan suasana. Hubungkan pilihannya dengan referensi: "Ini mirip susunan di situs B."
+**Bagian 1.** Pengguna belanja di dua toko, lalu memilih susunan, cara mencari, letak tombol, dan suasana. Hubungkan pilihannya dengan referensi: "Ini mirip susunan di situs B."
+
+**Bagian 2, galeri halaman.** Halamannya dibuat dari kartu "Wajib sekarang" di tahap 1 dan memakai gaya yang baru dipilih, jadi siapkan juga tahap `kebutuhan`. Pengguna melihat setiap halaman saat ada isinya, kosong, memuat, dan gagal, lalu menilai "Sudah cocok" atau menulis yang mau diubah. Setelah itu pengguna mencari beberapa hal tanpa diberi tahu letaknya.
+
+- Baris `galeri-...: ubah, ...` harus terlihat di rancangan/tampilan.md. Sebutkan ke pengguna apa yang kamu ubah.
+- Baris di bawah "Saya mencarinya di halaman lain" adalah petunjuk letak yang membingungkan. Usulkan satu perbaikan, misalnya menambah tautan, lalu biarkan pengguna memilih. Jangan menyebutnya salah.
+- Galeri ini gambar kasar. Jelaskan bahwa isinya yang dinilai, belum kecantikannya.
 
 ## Tulis: rancangan/tampilan.md
 ```markdown
@@ -37,4 +43,4 @@ Kolom kosong, memuat, dan gagal wajib diisi. Pemula hampir selalu lupa ketiganya
 Aturan tampilan: nyaman di lebar 390 piksel dulu, tombol minimal 44 piksel, satu tombol utama per layar, tulisan minimal 16 piksel, warna bukan satu-satunya penanda, dan bisa dipakai dengan keyboard.
 
 ## Selesai kalau
-Ada minimal tiga referensi yang dibuka, setiap FR punya halaman, dan setiap halaman punya tiga keadaan itu.
+Ada minimal tiga referensi yang dibuka, setiap FR punya halaman, setiap halaman punya tiga keadaan itu, dan semua halaman di galeri sudah dinilai pengguna.

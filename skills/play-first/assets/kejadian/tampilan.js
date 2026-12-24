@@ -3,6 +3,7 @@
     toko: { nama: TOKO.nama, warna: TOKO.warna },
     tahap: 'Tampilan',
     papan: 'tampilan',
+    berikutnya: { alamat: 'desain.html', teks: 'Lanjut ke bagian 2', cerita: 'Masih ada satu bagian: melihat semua halaman toko yang berasal dari kebutuhan Anda, juga saat kosong, memuat, dan gagal.' },
     barang: RAK,
     coba: { judul: 'Belanja di dua toko', cerita: 'Barang dan harganya sama. Yang berbeda hanya susunannya. Beli satu barang di masing-masing toko.' },
     pertanyaan: [
