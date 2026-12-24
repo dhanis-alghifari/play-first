@@ -34,12 +34,24 @@ a { min-height: 44px; padding: 9px 16px; border-radius: 10px; border: 2px solid 
 .kini a { background: var(--aksen); color: #fff; }
 a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--latar); color: var(--redup); font-size: 13px; font-weight: 600; white-space: nowrap; }
+h2.bagian { font-size: 22px; margin-top: 34px; }
+.jalur { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+.jalur section { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; }
+.jalur section.saran { border: 2px solid var(--aksen); }
+.jalur h2 { font-size: 20px; }
+.jalur p { font-size: 15px; }
+.jalur .kurang { color: var(--redup); }
+.jalur .status { font-weight: 600; }
+.jalur .aksi { margin-top: auto; padding-top: 8px; }
+.jalur .aksi a { display: inline-block; }
+.jalur .saran a { background: var(--aksen); color: #fff; }
 .nanti { color: var(--redup); font-size: 14px; }
 @media (max-width: 620px) {
   main { padding: 24px 16px 40px; }
   h1 { font-size: 26px; }
   li { grid-template-columns: 36px minmax(0, 1fr); padding: 14px; }
-  li a, .nanti { grid-column: 2; justify-self: start; margin-top: 6px; }
+  .jalur { grid-template-columns: 1fr; }
+  li a, li .nanti { grid-column: 2; justify-self: start; margin-top: 6px; }
 }
 </style>
 </head>
@@ -47,7 +59,9 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
 <main>
   <div class="atas"><p class="merek" id="merek"></p><div class="bahasa" id="bahasa" role="group" aria-label="Bahasa / Language" hidden><button id="bahasa-id" type="button" lang="id" title="Bahasa Indonesia">ID</button><button id="bahasa-en" type="button" lang="en" title="English">EN</button></div></div>
   <h1 id="judul">Mainkan dulu, baru dibangun</h1>
-  <p class="cerita" id="cerita">Sembilan tahap, dari kebutuhan sampai toko online, dan dua tahap tambahan kalau Anda perlu. Setiap tahap dimainkan dulu, baru diputuskan. Boleh berhenti kapan saja dan melanjutkan lagi di browser yang sama.</p>
+  <p class="cerita" id="cerita">Ada dua cara. Pilih salah satu, dan pindah kapan saja tanpa mengulang yang sudah diputuskan.</p>
+  <div class="jalur" id="jalur"></div>
+  <h2 class="bagian" id="semua-tahap">Belajar pelan-pelan: semua tahap</h2>
   <p class="maju" id="maju"></p>
   <div class="garis"><i id="garis"></i></div>
   <ol id="daftar"></ol>
@@ -88,6 +102,41 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
   var sudahUji = DATA.uji ? simpanan('uji/index.html') : {};
   var jumlahUji = DATA.uji ? DATA.uji.kasus.filter(function (k) { return sudahUji[k[0]] && sudahUji[k[0]].kode === k[1]; }).length : 0;
   var ujiSelesai = Boolean(DATA.uji) && jumlahUji === DATA.uji.target;
+  // Dua jalur. Yang pertama disarankan, dan masing-masing menyebut untung dan kekurangannya.
+  function gambarJalur() {
+    var data = DATA.cepat ? simpanan('cepat/index.html') : {};
+    var beres = (DATA.cepat || []).filter(function (id) { return data[id] && data[id].paham; }).length;
+    var cepatSelesai = DATA.cepat && beres === DATA.cepat.length;
+    // Tahap yang sedang jalan didahulukan. Kalau semua yang siap sudah selesai, buka yang pertama siap.
+    var siap = DATA.tahap.findIndex(function (t) { return t.id; });
+    var t = DATA.tahap[kini >= 0 ? kini : siap];
+    var alamat = t && (kini >= 0 && semua[kini] === 'bagian2' ? t.lanjutan.alamat : t.alamat);
+    function jalur(kelas, nama, untuk, dapat, kurang, status, tautan, kata) {
+      var kotak = el('section', kelas);
+      var judul = el('h2', '', nama);
+      if (kelas) judul.append(el('span', 'tambahan', 'Disarankan'));
+      var aksi = el('div', 'aksi');
+      if (tautan) {
+        var a = el('a', '', kata);
+        a.href = tautan;
+        a.setAttribute('aria-label', T(kata) + ': ' + T(nama));
+        aksi.append(a);
+      } else aksi.append(el('span', 'nanti', 'Belum disiapkan. Minta Claude di chat.'));
+      kotak.append(judul, el('p', '', untuk), el('p', '', dapat), el('p', 'kurang', kurang), el('p', 'status', status), aksi);
+      return kotak;
+    }
+    ambil('jalur').replaceChildren(
+      jalur('saran', 'Cepat jadi', 'Untuk yang ingin segera punya aplikasi.',
+        'Mainkan lima kejadian yang paling berisiko, lalu salin sekali. Sisanya diisi Claude dengan saran.',
+        'Kekurangannya, Anda belum melihat alasan di balik keputusan yang diisi Claude.',
+        cepatSelesai ? 'Semua kejadian sudah dimainkan' : beres + ' dari ' + (DATA.cepat || [1, 2, 3, 4, 5]).length + ' kejadian sudah dimainkan',
+        DATA.cepat && 'cepat/index.html', cepatSelesai ? 'Lihat ringkasan' : beres ? 'Lanjutkan' : 'Mulai'),
+      jalur('', 'Belajar pelan-pelan', 'Untuk yang ingin paham semua sisinya.',
+        'Mainkan sembilan tahap dan semua kasus uji, lalu putuskan sendiri. Boleh dicicil.',
+        'Kekurangannya, jauh lebih panjang, dan Anda menyalin ke chat setiap selesai satu tahap.',
+        selesai + ' dari ' + dihitung.length + ' tahap sudah dimainkan',
+        alamat, selesai || semua.indexOf('jalan') >= 0 ? 'Lanjutkan' : 'Mulai'));
+  }
   document.documentElement.style.setProperty('--aksen', DATA.toko.warna);
   var JUDUL = ambil('judul').textContent;
   var CERITA = ambil('cerita').textContent;
@@ -96,6 +145,8 @@ h2 .tambahan { margin-left: 8px; padding: 2px 8px; border-radius: 6px; backgroun
     ambil('merek').textContent = DATA.toko.nama;
     ambil('judul').textContent = T(JUDUL);
     ambil('cerita').textContent = T(CERITA);
+    gambarJalur();
+    ambil('semua-tahap').textContent = T('Belajar pelan-pelan: semua tahap');
     ambil('maju').textContent = T(selesai + ' dari ' + dihitung.length + ' tahap selesai dimainkan');
     ambil('garis').style.width = selesai / dihitung.length * 100 + '%';
     ambil('daftar').replaceChildren();

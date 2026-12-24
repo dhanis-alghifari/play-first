@@ -24,6 +24,22 @@ Tekan **ID** untuk bahasa Indonesia atau **EN** untuk bahasa Inggris. Bahasanya 
 
 Bajumu tinggal satu, tetapi dua orang sudah membayar. Masalah seperti ini bisa baru ketahuan setelah aplikasinya dipakai. AI bisa membuat aplikasi dengan cepat, tetapi kalau kita tidak paham aturannya, kita juga tidak tahu apa yang harus dicek.
 
+## Dua jalur
+
+Di awal, Claude bertanya kamu mau yang mana.
+
+| | Cepat jadi | Belajar pelan-pelan |
+| --- | --- | --- |
+| Untuk siapa | Kamu ingin segera punya aplikasi | Kamu ingin paham semua sisinya |
+| Yang dimainkan | Lima kejadian paling berisiko, di satu halaman | Sembilan tahap dan semua kasus uji |
+| Salin ke chat | Sekali | Setiap selesai satu tahap |
+| Keputusan lain | Diisi Claude, ditandai "ikut saran" | Kamu pilih sendiri |
+| Kekurangannya | Kamu belum melihat alasan di balik sarannya | Jauh lebih panjang |
+
+Belum yakin? Mulai dari **Cepat jadi**. Kamu bisa pindah kapan saja, dan yang sudah diputuskan tidak ditanyakan lagi. Aturan pentingnya sama di kedua jalur: stok tidak boleh minus, satu pesanan tidak bisa dibayar dua kali, dan enam belas pengaman harus ada.
+
+![Lima kejadian dalam satu halaman di jalur Cepat jadi](docs/id/cepat.png)
+
 ## Sembilan tahap
 
 Mulainya dari kebutuhan. Claude menyarankan kartu mana yang perlu sekarang, tetapi kamu juga bisa memilahnya sendiri. Setelah itu kamu merasakan kenapa "cepat" dan "aman" harus punya ukuran. Desainnya hanya memakai kebutuhan yang sudah kamu setujui.
@@ -46,8 +62,6 @@ Dua tahap tambahan, hanya kalau perlu:
 | --- | --- | --- |
 | 10. Kasir, gudang, dan tim | Satu akun dipakai bertiga, stok diketik ulang, internet mati saat antre | Siapa boleh apa, stok yang bisa dilacak, dan bukti kerja |
 | 11. Asisten AI | AI menebak stok, dibujuk memberi diskon, memegang uang, dan gagal tanpa kabar | Apa yang boleh dikerjakan AI, dan apa yang tetap diputuskan orang |
-
-Belum punya banyak waktu? Pilih jalur **coba dulu**: tahap 1, 2, dan 4 saja. Tahap lain bisa ditambah kapan pun tanpa mengulang.
 
 ## Tahap desain
 
@@ -151,7 +165,7 @@ Sebelum aplikasinya dibangun, kamu memainkan tiga kasus untuk setiap kebutuhan, 
 
 ![Papan cakupan. Setiap kebutuhan punya kasus positif, negatif, dan batas](docs/id/uji.png)
 
-Contoh toko baju punya 36 kebutuhan dan 108 kasus, semuanya bisa dimainkan. Rancangannya ditolak kalau ada kebutuhan yang belum punya ketiga kasus itu, atau kasusnya belum dimainkan. Kalau satu kasus diubah, hanya kasus itu yang dimainkan lagi.
+Contoh toko baju punya 36 kebutuhan dan 108 kasus, semuanya bisa dimainkan. Rancangannya ditolak kalau ada kebutuhan yang belum punya ketiga kasus itu, atau kasusnya belum dimainkan. Di jalur Cepat jadi, kasusnya tetap ditulis, tetapi tidak harus kamu mainkan. Claude harus menjadikannya tes saat membangun. Kalau satu kasus diubah, hanya kasus itu yang dimainkan lagi.
 
 ## Apa bedanya
 

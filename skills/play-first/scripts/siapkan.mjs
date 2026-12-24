@@ -1,9 +1,11 @@
 // Menyiapkan halaman permainan untuk satu atau beberapa tahap.
-// Pakai: node siapkan.mjs <folder proyek> <tahap|uji|uji-orang|semua|aturan-ai> [--hanya id,id]
+// Pakai: node siapkan.mjs <folder proyek> <cepat|saran|tahap|uji|uji-orang|semua|aturan-ai> [--hanya id,id]
 //
 // Isi toko dibaca dari <folder proyek>/play/toko.json. Untuk setiap tahap ditulis
 // index.html (mesin, selalu diperbarui) dan model.js (isi toko, tidak pernah ditimpa).
 // Tahap yang punya bagian kedua juga mendapat halamannya: pilah (kebutuhan) atau desain (tampilan dan design system).
+// cepat membuat play/cepat/, satu halaman berisi lima kejadian untuk jalur "Cepat jadi".
+// saran menulis di layar semua keputusan yang belum ada di SPEC.md, diisi dengan saran. Tidak mengubah file.
 // uji membuat play/uji/ dari SPEC.md dan rancangan/uji.md, ditulis ulang setiap kali.
 // uji-orang membuat play/orang/, yaitu toko yang bisa diklik untuk dicoba orang lain.
 // --hanya memilih sebagian kejadian. Menjalankannya lagi hanya bisa menambah kejadian.
@@ -12,89 +14,11 @@
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { kontrasDenganPutih } from './kontras.mjs';
+import { ASET, Salah, bacaModel, bacaToko, buatModel, buatModelCepat, daftarId } from './model.mjs';
+import { saranBelumDicatat } from './saran.mjs';
 import { TAHAP, folderTahap } from './tahap.mjs';
 import { JENIS, bacaKasus, cekKasus, daftarKebutuhan, kodeKebutuhan } from './uji.mjs';
-
-const ASET = fileURLToPath(new URL('../assets/', import.meta.url));
-
-const CONTOH_TOKO = {
-  nama: 'Toko Benang',
-  warna: '#27408b',
-  produk: { nama: 'Kemeja Linen', varian: 'ukuran M', harga: 150000, gambar: 'baju' },
-  produkLain: [
-    { nama: 'Kaos Polos', harga: 75000, gambar: 'baju' },
-    { nama: 'Kemeja Flanel', harga: 185000, gambar: 'baju' },
-  ],
-};
-
-class Salah extends Error {}
-
-function cekBarang(barang, tempat) {
-  const salah = [];
-  if (typeof barang?.nama !== 'string' || !barang.nama.trim()) salah.push(`${tempat}.nama harus diisi`);
-  if (!Number.isInteger(barang?.harga) || barang.harga < 1000) salah.push(`${tempat}.harga harus angka bulat dalam rupiah, minimal 1000`);
-  // Gambar hanya boleh "baju" atau emoji pendek, supaya tidak ada kode yang ikut masuk ke halaman.
-  if (typeof barang?.gambar !== 'string' || !barang.gambar || barang.gambar.length > 12 || /[<>&]/.test(barang.gambar)) {
-    salah.push(`${tempat}.gambar harus "baju" atau satu emoji`);
-  }
-  return salah;
-}
-
-function bacaToko(folder) {
-  const lokasi = join(folder, 'play', 'toko.json');
-  if (!existsSync(lokasi)) {
-    throw new Salah(`play/toko.json belum ada. Tulis dulu sesuai cerita pengguna, dengan bentuk seperti ini:\n${JSON.stringify(CONTOH_TOKO, null, 2)}`);
-  }
-  let toko;
-  try {
-    toko = JSON.parse(readFileSync(lokasi, 'utf8'));
-  } catch (error) {
-    throw new Salah(`play/toko.json tidak bisa dibaca: ${error.message}`);
-  }
-  const salah = [...cekBarang(toko?.produk, 'produk')];
-  if (typeof toko?.nama !== 'string' || !toko.nama.trim()) salah.push('nama toko harus diisi');
-  if (!/^#[0-9a-f]{6}$/i.test(toko?.warna ?? '')) salah.push('warna harus seperti "#27408b"');
-  else if (kontrasDenganPutih(toko.warna) < 4.5) salah.push(`warna ${toko.warna} terlalu terang untuk tulisan putih, pilih yang lebih gelap`);
-  if (!Array.isArray(toko?.produkLain) || toko.produkLain.length < 2) salah.push('produkLain harus berisi minimal dua barang');
-  else toko.produkLain.forEach((b, i) => salah.push(...cekBarang(b, `produkLain[${i}]`)));
-  if (toko?.bahasa !== undefined && !['id', 'en'].includes(toko.bahasa)) salah.push('bahasa harus "id" atau "en"');
-  if (salah.length) throw new Salah(`play/toko.json perlu diperbaiki:\n- ${salah.join('\n- ')}`);
-  return { ...toko, warna: toko.warna.toLowerCase() };
-}
-
-// model.js adalah skrip biasa. Isinya dijalankan di ruang terpisah hanya untuk membaca ID.
-function bacaModel(lokasi) {
-  const konteks = vm.createContext({});
-  vm.runInContext(readFileSync(lokasi, 'utf8'), konteks, { filename: lokasi });
-  return konteks.PlayModel ?? konteks.PlayPilihan ?? konteks.PlayPilah ?? konteks.PlayDesain;
-}
-function daftarId(model) {
-  // Isi galeri bergantung pada kartu yang dipilih pengguna, jadi yang dihitung hanya selesai atau belum.
-  if (model.papan === 'galeri') return ['galeri-selesai'];
-  return (model.kejadian ?? model.pertanyaan ?? [...model.kartu, ...model.ukuran]).map((x) => x.id);
-}
-
-function buatModel(toko, tahap, { hanya, isi = tahap.id, nama = tahap.mesin === 'index.html' ? 'PlayModel' : 'PlayPilihan' } = {}) {
-  const aset = (nama) => readFileSync(join(ASET, 'kejadian', nama), 'utf8');
-  const peta = tahap.id === 'database' ? 'peta.html' : '../peta.html';
-  const saring = hanya
-    ? `\n  var HANYA = ${JSON.stringify(hanya)};\n  PlayModel.kejadian = PlayModel.kejadian.filter(function (k) { return HANYA.indexOf(k.id) >= 0; });\n`
-    : '';
-  return `// Tahap ${tahap.nama} untuk ${JSON.stringify(toko.nama)}. Dibuat oleh siapkan.mjs, boleh disesuaikan dengan cerita toko.
-// Jangan mengganti ID yang sudah pernah diputuskan pengguna.
-(function () {
-  'use strict';
-  var TOKO = ${JSON.stringify(toko, null, 2).replaceAll('\n', '\n  ')};
-
-${aset('alat.js')}
-${aset(`${isi}.js`)}${saring}
-  globalThis.${nama}.peta = '${peta}';
-})();
-`;
-}
 
 // model.js yang sudah ada tidak ditulis ulang. Yang boleh berubah hanya daftar HANYA,
 // dan hanya bertambah, supaya keputusan yang sudah dibuat tidak hilang.
@@ -137,6 +61,15 @@ function siapkanTahap(folder, toko, tahap, hanya) {
   }
   writeFileSync(model, buatModel(toko, tahap, { hanya }));
   return `${folderTahap(tahap.id)}/index.html siap dimainkan (${daftarId(bacaModel(model)).length} ${tahap.mesin === 'index.html' ? 'kejadian' : 'pilihan'})`;
+}
+
+function siapkanCepat(folder, toko) {
+  const tujuan = join(folder, 'play', 'cepat');
+  const model = join(tujuan, 'model.js');
+  mkdirSync(tujuan, { recursive: true });
+  copyFileSync(join(ASET, 'index.html'), join(tujuan, 'index.html'));
+  if (!existsSync(model)) writeFileSync(model, buatModelCepat(toko));
+  return `play/cepat/index.html siap dimainkan (${daftarId(bacaModel(model)).length} kejadian)`;
 }
 
 // Halaman uji. Kebutuhan yang kasusnya belum lengkap tetap ditampilkan, supaya terlihat mana yang kurang.
@@ -213,7 +146,8 @@ function tulisPeta(folder, toko) {
       lanjutan: ada && lanjutan && existsSync(lanjutan) ? { alamat: `${t.id}/${t.lanjutan}.html`, id: daftarId(bacaModel(lanjutan)) } : null,
     };
   });
-  const data = JSON.stringify({ toko: { nama: toko.nama, warna: toko.warna }, tahap: daftar, uji: ujiUntukPeta(folder), orang: existsSync(join(folder, 'play', 'orang', 'orang.js')) }).replaceAll('<', '\\u003c');
+  const cepat = join(folder, 'play', 'cepat', 'model.js');
+  const data = JSON.stringify({ toko: { nama: toko.nama, warna: toko.warna }, cepat: existsSync(cepat) ? daftarId(bacaModel(cepat)) : null, tahap: daftar, uji: ujiUntukPeta(folder), orang: existsSync(join(folder, 'play', 'orang', 'orang.js')) }).replaceAll('<', '\\u003c');
   const halaman = readFileSync(join(ASET, 'peta.html'), 'utf8').replace('/*DATA*/null', () => data);
   writeFileSync(join(folder, 'play', 'peta.html'), halaman);
   const bahasa = readFileSync(join(ASET, 'bahasa.js'), 'utf8');
@@ -239,7 +173,7 @@ function siapkanAturan(folder) {
 }
 
 function utama([folder, tujuan, ...sisa]) {
-  const pilihan = ['semua', 'uji', 'uji-orang', 'aturan-ai', ...TAHAP.map((t) => t.id)];
+  const pilihan = ['cepat', 'saran', 'semua', 'uji', 'uji-orang', 'aturan-ai', ...TAHAP.map((t) => t.id)];
   if (!folder || !pilihan.includes(tujuan)) {
     throw new Salah(`Pakai: node siapkan.mjs <folder proyek> <tahap> [--hanya id,id]\nTahap: ${pilihan.join(', ')}`);
   }
@@ -248,16 +182,18 @@ function utama([folder, tujuan, ...sisa]) {
   if (sisa.length && !hanya?.length) throw new Salah('--hanya harus diikuti ID kejadian, dipisah koma');
   if (tujuan === 'aturan-ai') return siapkanAturan(folder);
   const toko = bacaToko(folder);
-  if (tujuan === 'uji' || tujuan === 'uji-orang') {
-    if (hanya) throw new Salah(`--hanya tidak berlaku untuk ${tujuan}`);
-    const laporan = tujuan === 'uji' ? siapkanUji(folder, toko) : siapkanOrang(folder, toko);
+  const halaman = { cepat: siapkanCepat, uji: siapkanUji, 'uji-orang': siapkanOrang }[tujuan];
+  if (hanya && (halaman || tujuan === 'saran')) throw new Salah(`--hanya tidak berlaku untuk ${tujuan}`);
+  if (tujuan === 'saran') return saranBelumDicatat(folder, toko);
+  if (halaman) {
+    const laporan = halaman(folder, toko);
     tulisPeta(folder, toko);
     return [laporan, 'play/peta.html diperbarui'];
   }
   const tahap = TAHAP.filter((t) => tujuan === 'semua' || t.id === tujuan);
   if (hanya && tahap.length > 1) throw new Salah('--hanya dipakai untuk satu tahap');
   const laporan = tahap.map((t) => siapkanTahap(folder, toko, t, hanya));
-  if (tujuan === 'semua') laporan.push(siapkanOrang(folder, toko));
+  if (tujuan === 'semua') laporan.push(siapkanCepat(folder, toko), siapkanOrang(folder, toko));
   if (tujuan === 'semua' && existsSync(join(folder, 'rancangan', 'uji.md'))) laporan.push(siapkanUji(folder, toko));
   tulisPeta(folder, toko);
   return [...laporan, 'play/peta.html diperbarui'];

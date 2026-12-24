@@ -1,6 +1,6 @@
 # Uji kebutuhan: positif, negatif, dan batas
 
-Tujuan: setiap kebutuhan punya bukti, dan pengguna sudah melihat ketiga jenisnya sebelum aplikasinya dibangun. Lakukan setelah semua tahap yang dipilih pengguna selesai. Boleh juga lebih awal kalau pengguna mau.
+Tujuan: setiap kebutuhan punya bukti, dan pengguna sudah melihat ketiga jenisnya sebelum aplikasinya dibangun. Lakukan setelah semua tahap yang dipilih pengguna selesai. Boleh juga lebih awal kalau pengguna mau. Di jalur "Cepat jadi", kasusnya ditulis tetapi tidak harus dimainkan.
 
 | Jenis | Yang dibuktikan | Contoh untuk "tukar paling lambat 7 hari" |
 |---|---|---|

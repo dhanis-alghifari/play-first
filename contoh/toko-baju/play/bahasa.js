@@ -3020,6 +3020,24 @@
     "Main: orang lain mencoba toko Anda tanpa dibantu.": "Play: another person tries your shop without help.",
     "{0#} dari 5 orang baru sudah mencoba.": "{0} of 5 new people tried it.",
     "Belajar: di mana orang bingung.": "Learn: where people are confused.",
+
+    // Dua jalur: cepat jadi dan belajar pelan-pelan
+    "Ada dua cara. Pilih salah satu, dan pindah kapan saja tanpa mengulang yang sudah diputuskan.": "There are two ways. Select one. You can change at all times, and your decisions stay.",
+    "Belajar pelan-pelan: semua tahap": "Learn step by step: all stages",
+    "Belajar pelan-pelan": "Learn step by step",
+    "Cepat jadi": "Quick start",
+    "Untuk yang ingin segera punya aplikasi.": "For people who want an app soon.",
+    "Mainkan lima kejadian yang paling berisiko, lalu salin sekali. Sisanya diisi Claude dengan saran.": "Play the five incidents with the most risk. Then copy one time. Claude completes the other decisions with recommendations.",
+    "Kekurangannya, Anda belum melihat alasan di balik keputusan yang diisi Claude.": "The disadvantage: you do not see the reasons for the decisions that Claude completes.",
+    "Untuk yang ingin paham semua sisinya.": "For people who want to understand all the parts.",
+    "Mainkan sembilan tahap dan semua kasus uji, lalu putuskan sendiri. Boleh dicicil.": "Play nine stages and all the test cases, and make each decision yourself. You can stop and continue later.",
+    "Kekurangannya, jauh lebih panjang, dan Anda menyalin ke chat setiap selesai satu tahap.": "The disadvantage: it is much longer, and you copy to the chat after each stage.",
+    "Semua kejadian sudah dimainkan": "You played all the incidents",
+    "{0#} dari {1#} kejadian sudah dimainkan": "{0} of {1} incidents played",
+    "{0#} dari {1#} tahap sudah dimainkan": "{0} of {1} stages played",
+    "Belum disiapkan. Minta Claude di chat.": "Not ready. Ask Claude in the chat.",
+    "Setelah ditempel, Claude mengisi keputusan lain dengan saran dan menandainya \"ikut saran\". Semuanya masih bisa Anda ganti.": "After you paste this, Claude completes the other decisions and marks them \"recommendation used\". You can change all of them.",
+    "isi dan urutannya memakai saran": "the contents and the order use the recommendation",
   };
 
   var KUNCI = 'play-first:bahasa';

@@ -35,7 +35,7 @@ You do not need an account, a server, or Claude Code for the demo.
 2. Open the ZIP file.
 3. Open `contoh/toko-baju-lengkap/play/peta.html` in your browser.
 4. Click **EN** to use English, or **ID** to use Indonesian.
-5. Click **Play** on a stage.
+5. Click **Start** below **Quick start**, or click **Play** on a stage.
 
 ![A map of all the stages, with a play button on each stage](docs/en/peta.png)
 
@@ -92,6 +92,22 @@ Claude writes your decisions into the design files. Then it checks the design.
 | `/play-first backend` | Go to one stage |
 | `/play-first cek` | Check your design |
 
+## Two paths
+
+First, Claude asks you which path you want.
+
+| | Quick start | Learn step by step |
+| --- | --- | --- |
+| For | People who want an app soon | People who want to understand all the parts |
+| What you play | The five incidents with the most risk, on one page | Nine stages and all the test cases |
+| Copy to the chat | One time | After each stage |
+| Other decisions | Claude completes them and marks them "recommendation used" | You make them |
+| Disadvantage | You do not see the reasons for the recommendations | It is much longer |
+
+If you are not sure, start with **Quick start**. You can change the path at all times. Claude does not ask for the same decision again. The important rules are the same on the two paths. The stock never goes below zero, nobody pays two times, and the sixteen safeguards are necessary.
+
+![Quick start: five incidents on one page](docs/en/cepat.png)
+
 ## How it works
 
 ```mermaid
@@ -113,7 +129,7 @@ The checker also compares the design files. For example, each requirement must h
 
 ## Three tests for each requirement
 
-Before you build, you play three cases for each requirement. This includes the requirements about speed, security, and backups.
+Before you build, each requirement gets three cases. In "Learn step by step", you play all of them. In "Quick start", Claude writes them and must make them into tests when it builds the app. This includes the requirements about speed, security, and backups.
 
 | Case | What it proves | Example: "exchange in 7 days or less" |
 | --- | --- | --- |
@@ -128,8 +144,6 @@ The clothes shop example has 36 requirements and 108 cases. You can play all of 
 ## The stages
 
 Start with the requirements. Claude suggests which cards you need now, but you can also sort them yourself. Then you see why "fast" and "secure" need a measure. The design uses only the requirements that you accept.
-
-If you have little time, start with stages 1, 2, and 4. You can add the other stages later.
 
 | Stage | What you play | What you learn |
 | --- | --- | --- |

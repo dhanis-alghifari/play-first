@@ -22,6 +22,7 @@ Design that I like: [One or two website links]
 A problem that I fear: [For example, two people buy the last item]
 My experience: [Beginner, some experience, or developer]
 Language: [The language that Claude must use with me]
+Path: [Quick start, or learn step by step]
 ```
 
 ## Example
@@ -41,6 +42,7 @@ Design that I like: I do not know. Suggest an answer.
 A problem that I fear: Two people buy the last shirt.
 My experience: Beginner.
 Language: English for the chat.
+Path: Quick start.
 ```
 
 Do not write passwords, secret keys, or customer data in this template.

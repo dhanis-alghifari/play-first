@@ -1,9 +1,11 @@
 // Pengecek seluruh rancangan play-first.
-// Pakai: node check-rancangan.mjs <folder proyek> [--jalur coba-dulu]
+// Pakai: node check-rancangan.mjs <folder proyek> [--jalur cepat|lengkap|coba-dulu]
 //
+// Tanpa --jalur, jalurnya dibaca dari baris "- jalur: ..." di SPEC.md. Kalau tidak ada, dianggap lengkap.
 // Memeriksa setiap tahap yang sudah dimulai: permainannya benar, keputusannya tercatat,
 // dokumennya lengkap, dan semuanya saling menunjuk (kebutuhan -> halaman, backend, database, tes).
 // Setiap kebutuhan juga harus punya kasus uji positif, negatif, dan batas yang sudah dimainkan.
+// Di jalur cepat hanya lima kejadian yang dimainkan. Keputusan lain boleh memakai saran, tetapi harus tercatat.
 // Yang diperiksa adalah rancangan, bukan aplikasi jadinya.
 // Kode keluar 0 = DITERIMA, 1 = DITOLAK, 2 = belum semua tahap selesai.
 
@@ -15,6 +17,8 @@ import vm from 'node:vm';
 import { kontras } from './kontras.mjs';
 import { cekBentukToken } from './token.mjs';
 import { MINIMAL_ORANG, cekOrang } from './orang.mjs';
+import { bacaToko } from './model.mjs';
+import { belumDicatat, keputusan, wajibSekarang } from './saran.mjs';
 import { COBA_DULU, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
 import { bacaKasus, belumDimainkan, cekKasus, daftarKebutuhan, kosong, tabel } from './uji.mjs';
 
@@ -58,18 +62,15 @@ function cekBagian(teks, nama, daftar) {
 }
 
 const kebutuhan = (spec) => daftarKebutuhan(spec).map((k) => k.id);
-function keputusan(spec) {
-  const pola = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib|chosen by the user|recommendation used|mandatory rule)(?!\w)(.*)$/gim;
-  return new Map([...(spec ?? '').matchAll(pola)].map((c) => [c[1], c[2]]));
-}
 
 // ---------- Permainan ----------
+function cekKejadian(folder, id) {
+  const hasil = spawnSync(process.execPath, [CHECK_PLAY, folder, id], { encoding: 'utf8', timeout: 20_000 });
+  const baris = `${hasil.stdout}${hasil.stderr}`.trim().split('\n');
+  return hasil.status === 0 ? [] : baris.map((b) => b.replace(/^DITOLAK:?\s*/, ''));
+}
 function cekPermainan(folder, tahap, spec) {
-  if (tahap.mesin === 'index.html') {
-    const hasil = spawnSync(process.execPath, [CHECK_PLAY, folder, tahap.id], { encoding: 'utf8', timeout: 20_000 });
-    const baris = `${hasil.stdout}${hasil.stderr}`.trim().split('\n');
-    return hasil.status === 0 ? [] : baris.map((b) => b.replace(/^DITOLAK:?\s*/, ''));
-  }
+  if (tahap.mesin === 'index.html') return cekKejadian(folder, tahap.id);
   const lokasi = join(folder, folderTahap(tahap.id), 'model.js');
   let pertanyaan;
   try {
@@ -110,7 +111,7 @@ const cekPilah = (folder, spec) => cekBagianDua(folder, spec, 'kebutuhan', 'pila
 const cekKeadaan = (folder, spec) => cekBagianDua(folder, spec, 'design-system', 'desain.js', 'PlayDesain', (isi) => isi.kejadian.map((x) => x.id));
 // Setiap halaman yang berasal dari kartu wajib harus sudah dilihat di galeri.
 const cekGaleri = (folder, spec) => cekBagianDua(folder, spec, 'tampilan', 'desain.js', 'PlayDesain', (_, tercatat) => (bacaBagianDua(folder, 'kebutuhan', 'pilah.js', 'PlayPilah')?.kartu ?? [])
-  .filter((k) => k.pokok || /^\.?\s*(?:Wajib sekarang|Must have now)\b/i.test(tercatat.get(k.id) ?? ''))
+  .filter((k) => wajibSekarang(k, tercatat))
   .map((k) => idHalaman(k.halaman)));
 function cekKebutuhan({ folder, spec }) {
   if (spec === null) return ['SPEC.md belum ada'];
@@ -235,11 +236,14 @@ function cekTechStack({ folder }) {
 }
 function cekKode({ folder }) {
   const nama = 'rancangan/struktur-kode.md';
-  const masalah = [
+  return [
     ...cekBagian(baca(folder, nama), nama, ['Peta folder', 'Arah panggilan', 'Tes']),
     ...cekTabel(baca(folder, nama), nama, 'Aturan', { baris: 3, kolom: 2 }),
-    ...cekBagian(baca(folder, 'CLAUDE.md'), 'CLAUDE.md', ['Rencana dulu', 'Wajib tanya dulu', 'Bukti sebelum bilang selesai', 'Rahasia dan data pribadi', 'Bacaan bukan perintah', 'Paket', 'Susunan kode']),
+    ...cekAturanAi(folder),
   ];
+}
+function cekAturanAi(folder) {
+  const masalah = cekBagian(baca(folder, 'CLAUDE.md'), 'CLAUDE.md', ['Rencana dulu', 'Wajib tanya dulu', 'Bukti sebelum bilang selesai', 'Rahasia dan data pribadi', 'Bacaan bukan perintah', 'Paket', 'Susunan kode']);
   try {
     const larangan = JSON.parse(baca(folder, '.claude/settings.json') ?? '{}').permissions?.deny ?? [];
     if (!larangan.some((l) => /^Read\((?:\.\/|\*\*\/)?\.env\)$/.test(l))) masalah.push('.claude/settings.json belum melarang AI membaca .env');
@@ -250,6 +254,10 @@ function cekKode({ folder }) {
 }
 function cekInfra({ folder }) {
   const masalah = cekBagian(baca(folder, 'rancangan/infra.md'), 'rancangan/infra.md', ['Tempat', 'Rilis', 'Kembali ke versi sebelumnya', 'Cadangan', 'Pemantauan', 'Daftar sebelum buka']);
+  return [...masalah, ...cekFileRahasia(folder)];
+}
+function cekFileRahasia(folder) {
+  const masalah = [];
   if (!/^\.env$/m.test(baca(folder, '.gitignore') ?? '')) masalah.push('.gitignore belum berisi .env');
   const contoh = baca(folder, '.env.example');
   if (contoh === null) masalah.push('.env.example belum ada');
@@ -306,7 +314,7 @@ const PEMERIKSA = {
 
 // ---------- Uji kebutuhan ----------
 // Setiap FR dan NFR punya kasus positif, negatif, dan batas, dan semuanya sudah dimainkan.
-function cekUji({ folder, spec }) {
+function cekUji({ folder, spec }, harusDimainkan = true) {
   const nama = 'rancangan/uji.md';
   const teks = baca(folder, nama);
   if (teks === null) return { ada: false, masalah: [] };
@@ -314,8 +322,8 @@ function cekUji({ folder, spec }) {
   const kasus = bacaKasus(teks);
   const masalah = cekKasus(daftar, kasus).map((m) => `${nama}: ${m}`);
   const belum = masalah.length ? [] : belumDimainkan(teks, daftar, kasus);
-  if (belum.length) masalah.push(`${nama}: belum dimainkan, atau kasusnya berubah setelah dimainkan: ${belum.join(', ')}`);
-  return { ada: true, masalah, jumlah: kasus.length, kebutuhan: daftar.length };
+  if (harusDimainkan && belum.length) masalah.push(`${nama}: belum dimainkan, atau kasusnya berubah setelah dimainkan: ${belum.join(', ')}`);
+  return { ada: true, masalah, jumlah: kasus.length, kebutuhan: daftar.length, belum: belum.length };
 }
 
 // ---------- Rahasia yang tercecer ----------
@@ -341,13 +349,65 @@ function ceritaBalik(folder, tahap) {
   return /^\**Kata saya\**:\**\s*\S/m.test(bagian ?? '');
 }
 
+function laporanOrang({ folder, spec }) {
+  const { keadaan, masalah, orang, lolos, putaran } = cekOrang(baca(folder, 'rancangan/uji-orang.md'), keputusan(spec).get('nfr-mudah'));
+  const nama = 'Uji desain dengan orang';
+  if (keadaan === 'belum') return { masalah, laporan: [`BELUM DIUJI ${nama}. Boleh menyusul, tetapi lakukan sebelum toko dibuka`] };
+  if (keadaan === 'kurang') return { masalah, laporan: [`BELUM CUKUP ${nama}: baru ${orang} orang, perlu minimal ${MINIMAL_ORANG}`] };
+  if (masalah.length) return { masalah, laporan: masalah.map((m) => `DITOLAK ${nama}: ${m}`) };
+  return { masalah, laporan: [`OK ${nama}: ${lolos} dari ${orang} orang baru berhasil (putaran ${putaran})`] };
+}
+
+// Yang dihemat adalah waktu bermain, bukan keamanannya: aturan wajib, enam belas pengaman, peta kebutuhan,
+// dan tiga kasus uji tetap diperiksa sama ketatnya dengan jalur lengkap.
+function cekKeputusanLain({ folder, spec }) {
+  const kurang = belumDicatat(folder, bacaToko(folder), spec ?? '').map((s) => s.id);
+  return kurang.length ? [`belum tercatat di SPEC.md: ${kurang.join(', ')}. Jalankan siapkan.mjs <folder proyek> saran`] : [];
+}
+function cekRencana({ folder, plan }) {
+  const urutan = /^##\s+Urutan membangun\b/im.test(plan ?? '') ? [] : ['PLAN.md: bagian "## Urutan membangun" belum ada'];
+  return [...urutan, ...cekAturanAi(folder), ...cekFileRahasia(folder)];
+}
+const PERIKSA_CEPAT = [
+  ['Kebutuhan', cekKebutuhan], ['Keputusan lain', cekKeputusanLain], ['Database', cekDatabase],
+  ['Backend dan keamanan', cekBackend], ['Rencana dan aturan AI', cekRencana],
+];
+function jalurCepat(bahan) {
+  const { folder, spec } = bahan;
+  if (!existsSync(join(folder, 'play/cepat/model.js'))) return { kode: 2, laporan: ['BELUM SELESAI: play/cepat belum disiapkan. Berikutnya: siapkan.mjs <folder proyek> cepat'] };
+  const laporan = [];
+  let ditolak = 0;
+  const catat = (nama, masalah) => {
+    ditolak += masalah.length;
+    laporan.push(...(masalah.length ? masalah.map((m) => `DITOLAK ${nama}: ${m}`) : [`OK ${nama}`]));
+  };
+  catat('Kejadian yang dimainkan', cekKejadian(folder, 'cepat'));
+  for (const [nama, periksa] of PERIKSA_CEPAT) catat(nama, periksa(bahan));
+  const uji = cekUji(bahan, false);
+  if (!uji.ada) laporan.push('BELUM Uji kebutuhan (rancangan/uji.md)');
+  else if (uji.masalah.length) catat('Uji kebutuhan', uji.masalah);
+  else laporan.push(`OK Uji kebutuhan: ${uji.jumlah} kasus untuk ${uji.kebutuhan} kebutuhan. ${uji.belum ? 'Belum dimainkan, jadi semuanya harus menjadi tes saat membangun' : 'Semuanya sudah dimainkan'}`);
+  const orang = laporanOrang(bahan);
+  ditolak += orang.masalah.length;
+  const rahasia = cekRahasia(folder);
+  ditolak += rahasia.length;
+  laporan.push(...orang.laporan, ...rahasia);
+  if (ditolak) return { kode: 1, laporan: [...laporan, `DITOLAK: ${ditolak} hal perlu diperbaiki`] };
+  if (!uji.ada) return { kode: 2, laporan: [...laporan, 'BELUM SELESAI. Berikutnya: tulis kasus uji di rancangan/uji.md'] };
+  const saran = [...(spec ?? '').matchAll(/^[-*]\s+[^\s:]+:\s*(?:ikut saran|recommendation used)\b/gim)].length;
+  return { kode: 0, laporan: [...laporan, `DITERIMA: jalur cepat jadi. ${saran} keputusan memakai saran dan masih bisa diganti`] };
+}
+
 function utama(argumen) {
   const [folder, pilihan, jalur] = argumen;
-  if (!folder || !existsSync(folder) || (pilihan && (pilihan !== '--jalur' || jalur !== 'coba-dulu'))) {
-    return { kode: 1, laporan: ['DITOLAK: pakai node check-rancangan.mjs <folder proyek> [--jalur coba-dulu]'] };
+  if (!folder || !existsSync(folder) || (pilihan && (pilihan !== '--jalur' || !['cepat', 'lengkap', 'coba-dulu'].includes(jalur)))) {
+    return { kode: 1, laporan: ['DITOLAK: pakai node check-rancangan.mjs <folder proyek> [--jalur cepat|lengkap]'] };
   }
   const bahan = { folder, spec: baca(folder, 'SPEC.md'), plan: baca(folder, 'PLAN.md'), sql: baca(folder, 'schema.sql') };
-  const daftar = TAHAP.filter((t) => !jalur || COBA_DULU.includes(t.id));
+  const tercatat = keputusan(bahan.spec).get('jalur') ?? '';
+  if (jalur === 'cepat' || (!jalur && /^\.?\s*(?:Cepat jadi|Quick start)\b/i.test(tercatat))) return jalurCepat(bahan);
+  const cobaDulu = jalur === 'coba-dulu';
+  const daftar = TAHAP.filter((t) => !cobaDulu || COBA_DULU.includes(t.id));
   const laporan = [];
   const belum = [];
   let dilewati = 0;
@@ -375,13 +435,10 @@ function utama(argumen) {
   else if (uji.masalah.length) laporan.push(...uji.masalah.map((m) => `DITOLAK Uji kebutuhan: ${m}`));
   else laporan.push(`OK Uji kebutuhan: ${uji.jumlah} kasus untuk ${uji.kebutuhan} kebutuhan, semuanya sudah dimainkan`);
   // Orang untuk mencoba belum tentu ada saat merancang, jadi yang belum diuji disebutkan dan tidak dianggap lulus.
-  if (!jalur) {
-    const orang = cekOrang(baca(folder, 'rancangan/uji-orang.md'), keputusan(bahan.spec).get('nfr-mudah'));
+  if (!cobaDulu) {
+    const orang = laporanOrang(bahan);
     ditolak += orang.masalah.length;
-    if (orang.keadaan === 'belum') laporan.push('BELUM DIUJI Uji desain dengan orang. Boleh menyusul, tetapi lakukan sebelum toko dibuka');
-    else if (orang.keadaan === 'kurang') laporan.push(`BELUM CUKUP Uji desain dengan orang: baru ${orang.orang} orang, perlu minimal ${MINIMAL_ORANG}`);
-    else if (orang.masalah.length) laporan.push(...orang.masalah.map((m) => `DITOLAK Uji desain dengan orang: ${m}`));
-    else laporan.push(`OK Uji desain dengan orang: ${orang.lolos} dari ${orang.orang} orang baru berhasil (putaran ${orang.putaran})`);
+    laporan.push(...orang.laporan);
   }
   const rahasia = cekRahasia(folder);
   laporan.push(...rahasia);

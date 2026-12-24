@@ -223,7 +223,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   // Tahap: main, putuskan, hasil, pahami.
   var n = M.kejadian.length;
   var pemanasan = M.pemanasan || {};
-  var label = M.label || { dicatat: 'Yang dicatat di database', dicek: 'Yang dicek backend' };
+  var LABEL = { dicatat: 'Yang dicatat di database', dicek: 'Yang dicek backend' };
   var AWAL = { hal: 0, tahap: 'main', langkah: 0, keputusan: {} };
   var posisi = AWAL;
   var riwayat = [];
@@ -244,12 +244,38 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     tampilkan();
   }
 
+  // Kejadian yang sudah selesai di halaman lain (titipan) dilewati, supaya pindah jalur tidak mengulang.
+  function halBerikut(hal) {
+    for (var h = hal + 1; h <= n; h++) {
+      var kep = posisi.keputusan[M.kejadian[h - 1].id];
+      if (!kep || !kep.titipan || !kep.paham) return h;
+    }
+    return n + 1;
+  }
+
   // Keputusan disimpan di browser supaya tetap ada setelah halaman dimuat ulang.
   // Kuncinya memakai lokasi halaman, supaya keputusan dua toko tidak tercampur.
   // Kalau browser melarang penyimpanan, permainan tetap jalan tanpa simpanan.
   var KUNCI = 'play-first:' + location.pathname;
   function simpan() {
     try { localStorage.setItem(KUNCI, JSON.stringify(posisi.keputusan)); } catch (e) { /* tanpa simpanan */ }
+    titipkan();
+  }
+  // Kejadian di jalur cepat berasal dari sebuah tahap (k.asal). Keputusannya dititipkan ke halaman tahap itu,
+  // kecuali pengguna sudah memutuskannya sendiri di sana.
+  function kunciAsal(k) { return 'play-first:' + location.pathname.replace(/[^/]*\/[^/]*$/, '') + k.asal; }
+  function bacaAsal(k) {
+    try { return JSON.parse(localStorage.getItem(kunciAsal(k))) || {}; } catch (e) { return {}; }
+  }
+  function titipkan() {
+    M.kejadian.forEach(function (k) {
+      if (!k.asal) return;
+      var data = bacaAsal(k);
+      var kep = posisi.keputusan[k.id];
+      if (data[k.id] && !data[k.id].titipan || !kep && !data[k.id]) return;
+      if (kep && kep.paham) data[k.id] = Object.assign({}, kep, { titipan: true }); else delete data[k.id];
+      try { localStorage.setItem(kunciAsal(k), JSON.stringify(data)); } catch (e) { /* tanpa simpanan */ }
+    });
   }
   function bacaCerita() {
     try { return localStorage.getItem(KUNCI + ':cerita') || ''; } catch (e) { return ''; }
@@ -263,6 +289,10 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     var keputusan = {};
     M.kejadian.forEach(function (k) {
       var kep = data && data[k.id];
+      if (!kep && k.asal) {
+        var asal = bacaAsal(k)[k.id];
+        if (asal && asal.paham && !asal.titipan) kep = Object.assign({}, asal, { titipan: true });
+      }
       if (!kep || !kep.cara) return;
       // Pilihan yang sudah tidak ada di model.js harus ditanyakan lagi.
       var cocok = k.pilihan && k.pilihan.length
@@ -279,22 +309,27 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     var keputusan = bacaSimpanan();
     if (!Object.keys(keputusan).length) return;
     posisi = Object.assign({}, AWAL, { keputusan: keputusan });
+    // Kalau semuanya titipan dan masih ada yang kurang, halaman ini belum pernah dimainkan: mulai dari pemanasan.
+    var punyaSendiri = Object.keys(keputusan).some(function (id) { return !keputusan[id].titipan; });
+    if (!punyaSendiri && halBerikut(0) <= n) return;
     function mainkan(k) {
       for (var i = 1; i <= k.aksi.length; i++) pindah({ langkah: i });
     }
     mainkan(M.belanjaNormal);
-    pindah({ hal: 1, langkah: 0 });
-    for (var i = 0; i < n; i++) {
-      var k = M.kejadian[i];
+    pindah({ hal: halBerikut(0), langkah: 0 });
+    while (posisi.hal <= n) {
+      var k = M.kejadian[posisi.hal - 1];
       var kep = keputusan[k.id];
       if (!kep) return;
       mainkan(k);
       pindah({ tahap: 'putuskan' });
-      pindah({ tahap: 'hasil', langkah: 0 });
+      pindah({ tahap: 'hasil', langkah: M.cepat ? k.aksi.length : 0 });
       if (!kep.paham) return;
-      mainkan(k);
-      pindah({ tahap: 'pahami' });
-      pindah({ hal: i + 2, tahap: 'main', langkah: 0 });
+      if (!M.cepat) {
+        mainkan(k);
+        pindah({ tahap: 'pahami' });
+      }
+      pindah({ hal: halBerikut(posisi.hal), tahap: 'main', langkah: 0 });
     }
   }
 
@@ -303,6 +338,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     try { localStorage.removeItem(KUNCI); localStorage.removeItem(KUNCI + ':cerita'); } catch (e) { /* tanpa simpanan */ }
     posisi = AWAL;
     riwayat = [];
+    titipkan();
     tampilkan();
   }
 
@@ -416,7 +452,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     k.aksi.forEach(function (a) { if (orang.indexOf(a.oleh) < 0) orang.push(a.oleh); });
     var hpHp = el('div', 'hp-hp ' + (orang.length > 1 ? 'dua' : 'satu'));
     orang.forEach(function (o) { hpHp.append(hp(k, o, kondisi, langkah)); });
-    var judul = M.papan || { kiri: 'Layar toko', kanan: 'Catatan database' };
+    var judul = k.papan || M.papan || { kiri: 'Layar toko', kanan: 'Catatan database' };
     return el('div', 'papan',
       el('section', '', el('h2', '', judul.kiri), hpHp),
       el('section', '', el('h2', '', judul.kanan), buku(k, kondisi, sebelum)));
@@ -439,12 +475,13 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   function putuskan(k, cara, idPilihan) {
     var keputusan = Object.assign({}, posisi.keputusan);
     keputusan[k.id] = { cara: cara, pilihan: idPilihan };
-    maju({ tahap: 'hasil', langkah: 0, keputusan: keputusan });
+    // Jalur cepat langsung memperlihatkan hasil akhirnya.
+    maju({ tahap: 'hasil', langkah: M.cepat ? k.aksi.length : 0, keputusan: keputusan });
   }
 
   function catatanKeputusan(cerita) {
     var kepalaCatatan = 'Keputusan saya untuk ' + M.toko.nama + (M.tahap ? ', tahap ' + M.tahap : '') + ':';
-    return T(kepalaCatatan) + '\n' + M.kejadian.map(function (k) {
+    return T(kepalaCatatan) + '\n' + (M.cepat ? '- jalur: ' + T('dipilih pengguna') + '. ' + T('Cepat jadi') + '.\n' : '') + M.kejadian.map(function (k) {
       var kep = posisi.keputusan[k.id];
       var p = namaPilihan(k);
       if (!k.wajib) return '- ' + k.id + ': ' + T(kep.cara) + '. ' + (p ? T(p.judul) + '.' : T(k.aturan));
@@ -494,7 +531,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       isi.push(papan(b, false));
       if (tuntas) {
         petunjuk([(pemanasan.lanjut || 'Belanja lancar. Sekarang kita coba kalau ada masalah.') + ' Tekan ', tebal('Lanjut'), '.']);
-        tombolLanjut('Lanjut', function () { maju({ hal: 1, tahap: 'main', langkah: 0 }); });
+        tombolLanjut('Lanjut', function () { maju({ hal: halBerikut(0), tahap: 'main', langkah: 0 }); });
       } else petunjukAksi(b.aksi[posisi.langkah]);
       return isi;
     }
@@ -535,10 +572,21 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
         'Kalau ada yang ingin diganti, tekan Kembali sampai ke kejadiannya.'));
       if (cerita) akhir.append(el('p', 'keterangan', M.ceritakan), el('p', 'cerita', 'Tidak ada jawaban yang salah. Kalau masih bingung, tulis bagian mana yang bingung.'), cerita, el('p', 'keterangan', 'Yang akan disalin'));
       akhir.append(kotak);
+      if (M.setelahnya) akhir.append(el('p', 'cerita', M.setelahnya));
       return [akhir];
     }
 
     var k = M.kejadian[posisi.hal - 1];
+    function tawarkanBerikutnya(ajakan) {
+      var hal = halBerikut(posisi.hal);
+      var teks = hal > n ? 'Lihat ringkasan' : 'Kejadian berikutnya';
+      petunjuk([ajakan, tebal(teks), '.']);
+      tombolLanjut(teks, function () {
+        var keputusan = Object.assign({}, posisi.keputusan);
+        keputusan[k.id] = Object.assign({}, keputusan[k.id], { paham: true });
+        maju({ hal: hal, tahap: 'main', langkah: 0, keputusan: keputusan });
+      });
+    }
     var nomor = 'Kejadian ' + posisi.hal + ' dari ' + n + ': ';
     var habis = posisi.langkah >= k.aksi.length;
 
@@ -584,7 +632,12 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       var p = namaPilihan(k);
       isi = kepala(nomor + 'lihat hasilnya', k.judul, 'Kejadian yang sama, sekarang dengan aturan.' + (p ? ' Pilihan: ' + p.judul + '.' : ''));
       if (habis) isi.push(kabarBesar('sukses', k.beres));
+      if (M.cepat && habis) isi.push(el('p', 'cerita', k.pahami.perumpamaan));
       isi.push(papan(k, true, pilihanDari(k)));
+      if (M.cepat && habis) {
+        tawarkanBerikutnya('Masalahnya beres. Tekan ');
+        return isi;
+      }
       if (habis) {
         petunjuk(['Masalahnya beres. Tekan ', tebal('Kenapa bisa?'), ' untuk memahaminya.']);
         tombolLanjut('Kenapa bisa?', function () { maju({ tahap: 'pahami' }); });
@@ -592,18 +645,13 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       return isi;
     }
 
+    var label = k.label || M.label || LABEL;
     var daftar = el('dl', 'pahami');
     [['Perumpamaannya', k.pahami.perumpamaan]]
       .concat((k.pahami.istilah || []).map(function (i) { return ['Istilahnya: ' + i.nama, i.arti]; }))
       .concat([[label.dicatat, k.pahami.dicatat], [label.dicek, k.pahami.dicek]])
       .forEach(function (x) { daftar.append(el('div', '', el('dt', '', x[0]), el('dd', '', x[1]))); });
-    var teks = posisi.hal === n ? 'Lihat ringkasan' : 'Kejadian berikutnya';
-    petunjuk(['Sudah paham? Tekan ', tebal(teks), '.']);
-    tombolLanjut(teks, function () {
-      var keputusan = Object.assign({}, posisi.keputusan);
-      keputusan[k.id] = Object.assign({}, keputusan[k.id], { paham: true });
-      maju({ hal: posisi.hal + 1, tahap: 'main', langkah: 0, keputusan: keputusan });
-    });
+    tawarkanBerikutnya('Sudah paham? Tekan ');
     var wadah = el('div', 'sempit');
     wadah.append.apply(wadah, kepala(nomor + 'pahami', k.judul).filter(Boolean));
     wadah.append(daftar);

@@ -35,12 +35,28 @@ Lihat isi folder proyek, lalu pilih satu:
 
 | Keadaan | Lakukan |
 |---|---|
-| SPEC.md belum ada | Tawarkan dua jalur, lalu mulai tahap 1 |
-| SPEC.md sudah ada | Jangan mulai dari awal. Jalankan pengecek rancangan, lalu tunjukkan tiga daftar pendek: sudah ada, wajib aman, perlu diputuskan. Lanjut dari tahap yang belum selesai |
+| SPEC.md belum ada | Tawarkan dua jalur di bawah ini, lalu mulai |
+| SPEC.md sudah ada | Jangan mulai dari awal. Jalankan pengecek rancangan, lalu tunjukkan tiga daftar pendek: sudah ada, wajib aman, perlu diputuskan. Lanjut sesuai baris `- jalur: ...` di SPEC.md. Kalau tidak ada, lanjut dari tahap yang belum selesai |
 | Pengguna menyebut nama tahap | Langsung ke tahap itu. Kalau tahap sebelumnya belum ada, sebutkan akibatnya dalam satu kalimat dan biarkan pengguna memilih |
 | Pengguna mengetik `cek` | Jalankan pengecek dan jelaskan hasilnya |
 
-**Jalur coba dulu**: tahap 1, 2, dan 4 dengan tiga kejadian. Cocok untuk merasakan caranya. **Jalur lengkap**: sembilan tahap, boleh dicicil. Sarankan coba dulu; tahap lain bisa ditambah tanpa mengulang. Dua tahap tambahan ditawarkan hanya kalau ceritanya menyebut kasir, gudang, karyawan, atau AI yang bekerja untuk toko.
+### Dua jalur
+Tanyakan sekali di awal, dengan untung dan kekurangannya:
+
+| | Cepat jadi (sarankan ini) | Belajar pelan-pelan |
+|---|---|---|
+| Untuk siapa | Yang ingin segera punya aplikasi | Yang ingin paham semua sisinya |
+| Yang dimainkan | Lima kejadian paling berisiko, di satu halaman | Sembilan tahap dan semua kasus uji, boleh dicicil |
+| Salin ke chat | Sekali | Setiap selesai satu tahap |
+| Keputusan lain | Kamu isi dengan saran, ditandai `ikut saran` | Dipilih sendiri |
+| Kekurangannya | Alasan di balik saran belum dilihat | Jauh lebih panjang |
+
+- Kalau pengguna ragu atau menjawab "terserah", pakai **Cepat jadi**. Ikuti [jalur-cepat.md](references/jalur-cepat.md), bukan pola setiap tahap di bawah.
+- **Belajar pelan-pelan** mengikuti tahap-tahap di bawah. Catat `- jalur: dipilih pengguna. Belajar pelan-pelan.` di SPEC.md.
+- Boleh pindah kapan saja. Yang sudah diputuskan tidak ditanyakan lagi.
+- Aturan wajib dan enam belas pengaman sama di kedua jalur.
+
+Dua tahap tambahan ditawarkan hanya kalau ceritanya menyebut kasir, gudang, karyawan, atau AI yang bekerja untuk toko.
 
 ## Sembilan tahap
 Baca panduan tahapnya tepat sebelum memulai tahap itu, jangan semuanya sekaligus. Folder skill ini adalah `${CLAUDE_SKILL_DIR}`. Di dalam panduan, folder itu ditulis `<folder skill>`.
@@ -69,7 +85,7 @@ Tahap tambahan, setelah tahap 5:
 | 11 `asisten` | AI yang menjawab chat dan bekerja terjadwal: menebak, dibujuk, memegang uang, gagal diam-diam | [11-asisten.md](references/11-asisten.md) |
 
 ## Uji semua kebutuhan
-Setelah tahap yang dipilih pengguna selesai, dan sebelum membangun: setiap FR dan NFR diberi tiga kasus, yaitu positif, negatif, dan batas (edge case), lalu semuanya dimainkan. Ikuti [uji.md](references/uji.md). Rancangan tanpa ini belum DITERIMA.
+Setelah tahap yang dipilih pengguna selesai, dan sebelum membangun: setiap FR dan NFR diberi tiga kasus, yaitu positif, negatif, dan batas (edge case), lalu semuanya dimainkan. Ikuti [uji.md](references/uji.md). Rancangan tanpa ini belum DITERIMA. Di jalur cepat kasusnya tetap ditulis, tetapi tidak harus dimainkan.
 
 ## Uji desain dengan orang
 Setelah tahap 2 dan 3, tawarkan toko yang bisa diklik untuk dicoba orang lain tanpa dibantu. Ikuti [uji-orang.md](references/uji-orang.md). Boleh menyusul kalau orangnya belum ada, tetapi tulis "belum diuji". Jangan mengarang hasil orang.
@@ -117,7 +133,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/check-rancangan.mjs" <folder proyek>
 ```
 Yang pertama menjalankan setiap kejadian dua kali: tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Sebelum pengguna memutuskan, satu-satunya penolakan yang wajar adalah "keputusan tidak tercatat di SPEC.md".
 
-Yang kedua memeriksa seluruh rancangan: setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada; setiap kebutuhan punya kasus positif, negatif, dan batas yang sudah dimainkan; enam belas pengaman lengkap; kontras warna cukup; semua halaman dan keadaan komponen sudah diputuskan; hasil uji desain, kalau ada, mencapai targetnya; dan tidak ada kunci rahasia yang tercecer. Untuk asisten AI, setiap alatnya harus lewat pintu backend yang ada, dan yang mengubah data harus menyebut siapa yang menyetujui. Tambahkan `--jalur coba-dulu` untuk jalur pendek.
+Yang kedua memeriksa seluruh rancangan: setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada; setiap kebutuhan punya kasus positif, negatif, dan batas yang sudah dimainkan; enam belas pengaman lengkap; kontras warna cukup; semua halaman dan keadaan komponen sudah diputuskan; hasil uji desain, kalau ada, mencapai targetnya; dan tidak ada kunci rahasia yang tercecer. Untuk asisten AI, setiap alatnya harus lewat pintu backend yang ada, dan yang mengubah data harus menyebut siapa yang menyetujui. Untuk jalur cepat, yang diperiksa adalah lima kejadian, kebutuhan, semua keputusan yang memakai saran, database, backend, pengaman, kasus uji, dan aturan AI. Jalurnya dibaca dari SPEC.md, atau disebut dengan `--jalur cepat` dan `--jalur lengkap`.
 
 Kalau DITOLAK, perbaiki sesuai alasannya. Jangan menghapus kejadian, mengarang keputusan, baris uji, atau hasil orang yang mencoba, atau menulis status LULUS hanya supaya diterima.
 
