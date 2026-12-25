@@ -1,0 +1,509 @@
+<!doctype html>
+<!-- Permainan design system untuk aplikasi apa saja, bukan hanya toko.
+     File ini tetap: jangan diedit per proyek. Hasilnya dibaca gaya.mjs dari SPEC.md. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system</title>
+<style>
+:root {
+  --aksen: #27408b;
+  --latar: #e9edf2;
+  --kartu: #ffffff;
+  --tinta: #1a2230;
+  --redup: #566174;
+  --garis: #d3dae4;
+  --stabilo: #ffe45c;
+  --bahaya: #b3261e;
+  --bahaya-muda: #fdecea;
+  --aman: #17663f;
+  --aman-muda: #e4f4eb;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+  background: var(--latar); color: var(--tinta);
+  font: 16px/1.5 "Avenir Next", "Segoe UI", Roboto, system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+.kepala { background: var(--kartu); border-bottom: 1px solid var(--garis); }
+.kepala > div { max-width: 1120px; margin: auto; padding: 12px 24px; display: flex; gap: 8px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.merek { font-weight: 700; font-size: 18px; color: var(--aksen); }
+.jejak { display: flex; gap: 6px; list-style: none; margin-left: auto; }
+.bahasa { display: inline-flex; border: 1px solid var(--garis); border-radius: 8px; overflow: hidden; }
+.bahasa button { min-width: 42px; min-height: 36px; padding: 4px 10px; border: 0; background: transparent; color: var(--redup); font-size: 14px; font-weight: 600; }
+.bahasa button[aria-pressed="true"] { background: var(--aksen); color: #fff; }
+.bahasa button:focus-visible { outline-offset: -3px; }
+.ulang { min-height: 36px; padding: 4px 10px; border: 1px solid var(--garis); border-radius: 8px; background: transparent; color: var(--redup); font-size: 14px; }
+.ulang:hover { border-color: var(--redup); color: var(--tinta); }
+.jejak li { font-size: 14px; color: var(--redup); padding: 3px 10px; border-radius: 6px; }
+.jejak .lewat { color: var(--aman); }
+.jejak .lewat::before { content: "✓ "; }
+.jejak .kini { background: var(--aksen); color: #fff; font-weight: 600; }
+
+main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; }
+.tahap { color: var(--redup); font-size: 15px; }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.cerita { max-width: 64ch; margin-top: 8px; color: var(--redup); }
+.kabar-besar { margin-top: 18px; padding: 14px 18px; border-radius: 10px; }
+.kabar-besar strong { display: block; font-size: 18px; }
+.kabar-besar.bahaya { background: var(--bahaya-muda); color: var(--bahaya); }
+.kabar-besar.sukses { background: var(--aman-muda); color: var(--aman); }
+
+.tombol { min-height: 46px; padding: 9px 14px; border-radius: 10px; border: 2px solid var(--aksen); background: var(--aksen); color: #fff; font-weight: 600; line-height: 1.25; }
+.tombol:disabled { background: var(--latar); border-color: var(--latar); color: var(--redup); cursor: default; }
+.tekan { animation: denyut 1.6s ease-out infinite; }
+@keyframes denyut {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--aksen) 55%, transparent); }
+  70%, to { box-shadow: 0 0 0 12px transparent; }
+}
+
+.sempit { max-width: 760px; }
+.tanya { font-size: 20px; margin-top: 26px; }
+.kartu-kartu { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+.pilih { text-align: left; background: var(--kartu); border: 2px solid var(--garis); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.pilih:hover { border-color: var(--aksen); }
+.pilih strong { font-size: 17px; line-height: 1.3; }
+.pilih span { color: var(--redup); }
+.pilih em { font-style: normal; font-size: 14px; font-weight: 600; color: var(--aman); }
+.polos { background: transparent; color: var(--aksen); }
+.sela { margin-top: 14px; }
+.pahami { margin-top: 22px; background: var(--kartu); border: 1px solid var(--garis); border-radius: 10px; padding: 4px 20px; }
+.pahami > div { padding: 16px 0; }
+.pahami > div + div { border-top: 1px solid var(--garis); }
+.pahami dt { font-weight: 700; }
+.keterangan { margin-top: 24px; font-weight: 700; }
+.peta { color: var(--aksen); font-size: 14px; font-weight: 600; min-height: 36px; display: inline-flex; align-items: center; }
+textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid var(--garis); border-radius: 10px; font: inherit; line-height: 1.55; background: var(--kartu); color: inherit; resize: vertical; }
+
+/* Layar kecil contoh. Semua rupanya berasal dari pilihan pengguna, kecuali yang sengaja dibuat berantakan. */
+.mini { --u: var(--aksen); --r: 12px; --j: 12px; background: #fff; border: 2px solid var(--garis); border-radius: 18px; overflow: hidden; font-size: 14px; line-height: 1.4; font-family: var(--f, inherit); color: var(--tinta); text-align: left; }
+.mini header { padding: 10px 14px; border-bottom: 1px solid var(--garis); font-weight: 700; }
+.mini .badan { padding: 14px; display: grid; gap: var(--j); }
+.mini .kotak { border: 1px solid var(--garis); border-radius: var(--r); padding: 10px 12px; display: flex; justify-content: space-between; gap: 10px; }
+.mini .kotak span { white-space: nowrap; color: inherit; }
+.mini .angka b { display: block; font-size: 24px; line-height: 1.2; color: var(--u); }
+.mini .isian { border: 1px solid #7d8798; border-radius: var(--r); padding: 9px 12px; color: var(--redup); }
+.mini .tbl { min-height: 42px; display: grid; place-items: center; padding: 8px 14px; border: 2px solid var(--u); border-radius: var(--r); background: var(--u); color: #fff; font-weight: 600; text-align: center; }
+.mini .tbl.garis { background: transparent; color: var(--u); }
+.mini .label { justify-self: start; padding: 3px 10px; border-radius: 8px; background: var(--aman-muda); color: var(--aman); font-weight: 600; font-size: 13px; }
+.baris-tombol { margin-top: 18px; }
+.baris-tombol .tombol { min-width: 180px; }
+.dinding { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 20px; margin-top: 22px; align-items: start; }
+.dinding figure { margin: 0; }
+.dinding figcaption { margin-bottom: 8px; font-size: 14px; color: var(--redup); }
+.dinding .tertinggal { color: var(--bahaya); font-weight: 600; }
+.dinding .ikut { color: var(--aman); font-weight: 600; }
+.pilih .mini { width: 100%; margin: 6px 0; pointer-events: none; }
+.pilih .mini span { color: inherit; }
+.pilih .mini .kotak span { color: var(--tinta); }
+.pilih .mini .label { color: var(--aman); }
+.pilih .contoh-warna { height: 44px; border-radius: 10px; display: grid; place-items: center; font-weight: 600; }
+.pilih:disabled { cursor: default; opacity: .75; border-color: var(--garis); }
+.pilih .salah { color: var(--bahaya); font-weight: 600; }
+label { display: block; margin-top: 20px; font-weight: 700; }
+input[type="text"] { width: 100%; max-width: 420px; margin-top: 6px; display: block; min-height: 46px; padding: 9px 14px; border: 1px solid #7d8798; border-radius: 10px; font: inherit; background: var(--kartu); color: inherit; }
+input:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.sendiri { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.sendiri label { margin: 0; }
+.sendiri input { width: 64px; height: 46px; padding: 4px; border: 1px solid var(--garis); border-radius: 10px; background: var(--kartu); }
+.langkah { margin: 20px 0 0; padding: 0 0 0 26px; }
+.langkah li { padding: 4px 0; }
+.langkah li::marker { font-weight: 700; color: var(--aksen); }
+/* Di layar sempit cukup langkah yang sekarang. */
+@media (max-width: 1080px) { .jejak li:not(.kini) { display: none; } }
+.bawah { position: sticky; bottom: 0; background: var(--kartu); border-top: 1px solid var(--garis); padding-bottom: env(safe-area-inset-bottom); }
+.bawah > div { max-width: 1120px; margin: auto; padding: 12px 24px; display: flex; gap: 18px; align-items: center; }
+.petunjuk { flex: 1; min-width: 0; line-height: 1.4; }
+.bawah .tombol { flex: none; }
+
+@media (max-width: 760px) {
+  main { padding: 18px 16px 28px; }
+  .kepala > div { padding: 10px 16px; }
+  .merek { font-size: 16px; }
+  .jejak { gap: 2px; }
+  .jejak li { padding: 2px 6px; }
+  h1 { font-size: 23px; }
+  .bawah > div { padding: 10px 16px; gap: 12px; }
+  .petunjuk { font-size: 15px; }
+  .keadaan button { padding: 8px 10px; font-size: 15px; }
+  /* Kalau ada tombol lanjut, petunjuk pindah ke baris sendiri di atasnya. */
+  .bawah:has(#lanjut:not([hidden])) > div { flex-wrap: wrap; gap: 8px 12px; }
+  .bawah:has(#lanjut:not([hidden])) .petunjuk { order: -1; flex: 1 0 100%; }
+  #lanjut { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tekan { animation: none; box-shadow: 0 0 0 5px color-mix(in srgb, var(--aksen) 30%, transparent); }
+}
+</style>
+</head>
+<body>
+<header class="kepala"><div><div class="merek" id="merek"></div><ol class="jejak" id="jejak" aria-label="Urutan langkah"></ol><button class="ulang" id="ulang" type="button" hidden>Mulai dari awal</button><div class="bahasa" id="bahasa" role="group" aria-label="Bahasa / Language" hidden><button id="bahasa-id" type="button" lang="id" title="Bahasa Indonesia">ID</button><button id="bahasa-en" type="button" lang="en" title="English">EN</button></div></div></header>
+<main id="isi"></main>
+<footer class="bawah"><div>
+  <button class="tombol polos" id="kembali" type="button">Kembali</button>
+  <p class="petunjuk" id="petunjuk" aria-live="polite"></p>
+  <button class="tombol tekan" id="lanjut" type="button"></button>
+</div></footer>
+
+<script src="../bahasa.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ambil = function (id) { return document.getElementById(id); };
+  // Teks diterjemahkan di sini kalau pengguna memilih bahasa Inggris. Tanpa bahasa.js, halaman tetap berbahasa Indonesia.
+  var T = globalThis.Bahasa ? globalThis.Bahasa.T : function (teks) { return teks; };
+  // Membuat elemen. Teks selalu dipasang sebagai teks, bukan HTML.
+  function el(tag, kelas) {
+    var e = document.createElement(tag);
+    if (kelas) e.className = kelas;
+    for (var i = 2; i < arguments.length; i++) {
+      var anak = arguments[i];
+      if (anak !== null && anak !== undefined && anak !== false) e.append(T(anak));
+    }
+    return e;
+  }
+  function elemenDari(tag, kelas, daftar) { return el.apply(null, [tag, kelas].concat(daftar)); }
+  function tombol(teks, kelas, klik) {
+    var b = el('button', kelas, teks);
+    b.type = 'button';
+    b.onclick = klik;
+    return b;
+  }
+
+  // ---------- Isi permainan ----------
+  // Setiap layar tersusun dari potongan yang sama. Jenis aplikasinya boleh apa saja.
+  var JENIS = [
+    { id: 'toko', nama: 'Toko online', contoh: 'Jualan baju, kue, atau kerajinan', layar: [
+      ['Rak barang', ['kotak', 'Kemeja Linen', 'Rp249.000'], ['tombol', 'Tambah']],
+      ['Bayar', ['isian', 'Alamat lengkap'], ['tombol', 'Bayar']],
+      ['Pesanan saya', ['kotak', 'Pesanan 12', 'Rp265.000'], ['label', 'Lunas'], ['tombol', 'Pesan lagi']],
+      ['Masuk akun', ['isian', 'Email'], ['tombol', 'Masuk akun']]] },
+    { id: 'jadwal', nama: 'Booking dan jadwal', contoh: 'Servis, klinik, salon, atau sewa ruangan', layar: [
+      ['Pilih jam', ['kotak', 'Senin', '09.00'], ['tombol', 'Pesan jam ini']],
+      ['Data Anda', ['isian', 'Nomor telepon'], ['tombol', 'Kirim']],
+      ['Jadwal saya', ['kotak', 'Cuci AC', 'Senin'], ['label', 'Terkonfirmasi'], ['tombol', 'Ganti jam']],
+      ['Masuk akun', ['isian', 'Email'], ['tombol', 'Masuk akun']]] },
+    { id: 'kerja', nama: 'Aplikasi kerja', contoh: 'Kasir, stok, absensi, atau laporan kantor', layar: [
+      ['Hari ini', ['angka', 'Penjualan', 'Rp1.250.000'], ['tombol', 'Lihat laporan']],
+      ['Absensi', ['kotak', 'Dina', '08.02'], ['label', 'Hadir'], ['tombol', 'Catat']],
+      ['Stok', ['kotak', 'Kertas A4', '12'], ['tombol', 'Tambah stok']],
+      ['Masuk akun', ['isian', 'Email'], ['tombol', 'Masuk akun']]] },
+    { id: 'perkenalan', nama: 'Halaman perkenalan', contoh: 'Profil usaha, portofolio, atau undangan', layar: [
+      ['Depan', ['angka', 'Sudah dipercaya', '120 pelanggan'], ['tombol', 'Hubungi kami']],
+      ['Layanan', ['kotak', 'Foto acara', 'Rp900.000'], ['tombol', 'Tanya jadwal']],
+      ['Kontak', ['isian', 'Nama Anda'], ['tombol', 'Kirim']],
+      ['Kata pelanggan', ['kotak', 'Dina', 'Puas'], ['tombol', 'Lihat lainnya']]] },
+    { id: 'kelas', nama: 'Kelas dan komunitas', contoh: 'Kursus, klub, atau acara', layar: [
+      ['Kelas', ['kotak', 'Menggambar', 'Sabtu'], ['tombol', 'Ikut kelas']],
+      ['Kemajuan', ['angka', 'Selesai', '4 dari 6'], ['tombol', 'Lanjutkan']],
+      ['Anggota', ['kotak', 'Dina', 'Hadir'], ['label', 'Aktif'], ['tombol', 'Undang']],
+      ['Masuk akun', ['isian', 'Email'], ['tombol', 'Masuk akun']]] },
+    { id: 'lain', nama: 'Lainnya', contoh: 'Catatan pribadi, alat bantu, atau ide yang belum jelas', layar: [
+      ['Depan', ['angka', 'Catatan', '8'], ['tombol', 'Tambah']],
+      ['Daftar', ['kotak', 'Belanja mingguan', 'Senin'], ['tombol', 'Buka']],
+      ['Tulis', ['isian', 'Judul'], ['tombol', 'Simpan']],
+      ['Pengaturan', ['kotak', 'Bahasa', 'Indonesia'], ['tombol', 'Ubah']]] },
+  ];
+  var GAYA = [
+    { id: 'warna-utama', judul: 'Apa warna utamanya?', cerita: 'Tulisan di tombol berwarna putih, jadi warnanya harus cukup gelap. Satu warna di bawah sengaja tidak lolos.', saran: '#27408b', opsi: [
+      { id: '#27408b', judul: 'Biru tua' }, { id: '#17663f', judul: 'Hijau daun' }, { id: '#8a2f2b', judul: 'Merah bata' }, { id: '#5b3a8c', judul: 'Ungu tua' }, { id: '#1f2937', judul: 'Arang' }, { id: '#f2c230', judul: 'Kuning cerah' }] },
+    { id: 'huruf', judul: 'Hurufnya mau terasa seperti apa?', cerita: 'Semuanya huruf bawaan HP dan laptop, jadi tidak ada yang perlu diunduh.', saran: 'bersih', opsi: [
+      { id: 'bersih', judul: 'Bersih', akibat: 'Mudah dibaca di semua ukuran. Kekurangannya, mirip banyak aplikasi lain.' },
+      { id: 'klasik', judul: 'Klasik', akibat: 'Terasa hangat dan berkelas. Kekurangannya, tulisan kecil sedikit lebih sulit dibaca di HP.' },
+      { id: 'ramah', judul: 'Ramah', akibat: 'Terasa santai. Kekurangannya, kurang cocok untuk kesan serius.' }] },
+    { id: 'sudut', judul: 'Sudut tombol dan kartunya bagaimana?', cerita: 'Hal kecil yang diulang di semua layar.', saran: 'lembut', opsi: [
+      { id: 'tegas', judul: 'Tegas', akibat: 'Terasa rapi dan serius. Kekurangannya, bisa terkesan kaku.' },
+      { id: 'lembut', judul: 'Lembut', akibat: 'Aman untuk hampir semua aplikasi. Kekurangannya, tidak terlalu khas.' },
+      { id: 'bulat', judul: 'Bulat', akibat: 'Terasa ceria. Kekurangannya, tidak pas untuk tabel dan data yang padat.' }] },
+    { id: 'jarak', judul: 'Isinya mau lega atau rapat?', cerita: 'Jarak menentukan berapa banyak isi yang terlihat sekali buka.', saran: 'lega', opsi: [
+      { id: 'lega', judul: 'Lega', akibat: 'Nyaman ditekan dan enak dilihat. Kekurangannya, lebih banyak menggulir.' },
+      { id: 'rapat', judul: 'Rapat', akibat: 'Lebih banyak isi terlihat, cocok untuk aplikasi kerja. Kekurangannya, terasa lebih padat.' }] },
+  ];
+  // Kebiasaan saat membuat apa pun. Yang keliru boleh dicoba, akibatnya terlihat, lalu memilih lagi.
+  var LATIHAN = [
+    { judul: 'Anda butuh tombol Simpan di halaman baru', cerita: 'Di design system sudah ada tombol utama.', opsi: [
+      { judul: 'Buat tombol baru yang mirip', salah: 'Sekarang ada dua tombol yang hampir sama. Saat warnanya diganti, yang satu tertinggal, persis seperti tadi.' },
+      { judul: 'Pakai tombol utama yang sudah ada', benar: 'Tidak ada yang dibuat dua kali. Tombolnya langsung punya rupa saat ditekan, menunggu, dan mati.' }] },
+    { judul: 'Anda butuh pilihan tanggal, dan itu belum ada', cerita: 'Design system tidak harus lengkap dari awal. Isinya bertambah saat dibutuhkan.', opsi: [
+      { judul: 'Tambahkan dulu ke design system, lalu pakai', benar: 'Halaman berikutnya yang butuh pilihan tanggal tinggal memakainya, dan rupanya pasti sama.' },
+      { judul: 'Langsung buat di halaman itu saja', salah: 'Bulan depan halaman lain butuh pilihan tanggal juga. Karena tidak tercatat, AI membuatnya lagi dari awal dengan rupa yang berbeda.' }] },
+    { judul: 'AI menulis warna baru karena menurutnya lebih cocok', cerita: 'Warnanya hanya sedikit berbeda dan hanya di satu halaman.', opsi: [
+      { judul: 'Biarkan, cuma satu', salah: 'Setiap halaman punya "cuma satu". Setelah sepuluh halaman, tidak ada yang tahu warna mana yang benar.' },
+      { judul: 'Minta memakai warna yang sudah punya nama', benar: 'Kalau warnanya memang dibutuhkan, beri nama dan simpan di design system. Setelah itu semua halaman boleh memakainya.' }] },
+  ];
+  var KEBIASAAN = ['Cari dulu di design system.', 'Sudah ada: pakai. Belum ada: tambahkan ke sana dulu.', 'Baru susun halamannya.'];
+  var PAHAMI = [
+    ['Perumpamaannya', 'Seragam sekolah. Muridnya berbeda-beda, tetapi orang langsung tahu mereka dari sekolah yang sama.'],
+    ['Istilahnya: design system', 'Kesepakatan gaya beserta potongan siap pakai, supaya semua layar terlihat satu keluarga.'],
+    ['Istilahnya: token', 'Nama untuk satu nilai, misalnya "warna utama". Layar menyebut namanya, bukan kode warnanya.'],
+    ['Istilahnya: komponen', 'Potongan yang dipakai berulang: tombol, kartu, kolom isian, pesan.'],
+    ['Istilahnya: keadaan', 'Rupa komponen saat ditekan, menunggu, mati, salah, atau kosong. Yang sering lupa dibuat justru ini.'],
+    ['Kenapa dibuat paling awal', 'Merapikan satu halaman itu mudah. Merapikan dua puluh halaman yang sudah berbeda-beda jauh lebih lama.'],
+  ];
+  var CERITAKAN = 'Kalau besok Anda membuat halaman baru, apa yang dilakukan pertama kali?';
+
+  // ---------- Simpanan ----------
+  var KUNCI = 'play-first:' + location.pathname;
+  var kosong = function () { return { hal: 0, nama: '', jenis: '', gaya: {}, coba: '', latihan: {}, cerita: '' }; };
+  var data = kosong();
+  function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(data)); } catch (e) { /* tanpa simpanan */ } }
+  function lanjutkan() {
+    var lama = {};
+    try { lama = JSON.parse(localStorage.getItem(KUNCI)) || {}; } catch (e) { /* mulai dari awal */ }
+    data = Object.assign(kosong(), lama);
+    if (!JENIS.some(function (j) { return j.id === data.jenis; })) data = Object.assign(kosong(), { nama: String(data.nama || '') });
+    data.hal = Math.min(Math.max(Number(data.hal) || 0, 0), URUTAN.length - 1);
+  }
+  function pindah(selisih) { data.hal += selisih; simpan(); tampilkan(); }
+  function berikutnya() { pindah(1); }
+  function mulaiUlang() {
+    if (!confirm(T('Mulai dari awal? Semua pilihan di halaman ini akan dihapus.'))) return;
+    data = kosong();
+    simpan();
+    tampilkan();
+  }
+
+  // ---------- Bagian yang dipakai berulang ----------
+  function tebal(teks) { return el('b', '', teks); }
+  function kabarBesar(jenis, judul, isi) { return el('div', 'kabar-besar ' + jenis, el('strong', '', judul), isi); }
+  function kepala(tahap, judul, cerita) { return [el('p', 'tahap', tahap), el('h1', '', judul), cerita && el('p', 'cerita', cerita)]; }
+  function petunjuk(bagian, teksLanjut, klik) {
+    ambil('petunjuk').replaceChildren.apply(ambil('petunjuk'), bagian.map(T));
+    var b = ambil('lanjut');
+    b.hidden = !teksLanjut;
+    b.textContent = T(teksLanjut || '');
+    b.onclick = klik || null;
+  }
+  function terang(hex) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  // Tulisan tombol putih, jadi yang dihitung adalah kontras terhadap putih.
+  function terbaca(hex) { return 1.05 / (terang(hex) + 0.05) >= 4.5; }
+
+  var HURUF = { bersih: 'system-ui, "Segoe UI", Roboto, sans-serif', klasik: 'Georgia, "Times New Roman", serif', ramah: 'ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif' };
+  var SUDUT = { tegas: '3px', lembut: '12px', bulat: '22px' };
+  var JARAK = { lega: '14px', rapat: '7px' };
+  function jenisKini() { return JENIS.find(function (j) { return j.id === data.jenis; }) || JENIS[0]; }
+  function nilai(id) { return data.gaya[id] ? data.gaya[id].pilihan : GAYA.find(function (g) { return g.id === id; }).saran; }
+  function gayaKini(ubahan) {
+    return Object.assign({ u: nilai('warna-utama'), f: HURUF[nilai('huruf')], r: SUDUT[nilai('sudut')], j: JARAK[nilai('jarak')] }, ubahan);
+  }
+  function potong(x) {
+    if (x[0] === 'tombol') return el('div', 'tbl', x[1]);
+    if (x[0] === 'isian') return el('div', 'isian', x[1]);
+    if (x[0] === 'label') return el('div', 'label', x[1]);
+    if (x[0] === 'angka') return el('div', 'angka', x[1], el('b', '', x[2]));
+    return el('div', 'kotak', el('b', '', x[1]), el('span', '', x[2]));
+  }
+  function mini(layar, gaya) {
+    var kotak = el('div', 'mini', el('header', '', layar[0]), elemenDari('div', 'badan', layar.slice(1).map(potong)));
+    ['u', 'f', 'r', 'j'].forEach(function (n) { kotak.style.setProperty('--' + n, gaya[n]); });
+    return kotak;
+  }
+
+  // ---------- Langkah 1: aplikasi apa ----------
+  function halamanJenis() {
+    var nama = el('input');
+    nama.type = 'text';
+    nama.id = 'nama';
+    nama.maxLength = 40;
+    nama.value = data.nama;
+    nama.oninput = function () { data.nama = nama.value; simpan(); };
+    var label = el('label', '', 'Namanya apa? Boleh diganti nanti', nama);
+    petunjuk([data.jenis ? 'Boleh diganti, atau lanjut dengan pilihan tadi.' : 'Pilih yang paling mirip.'], data.jenis ? 'Lanjut' : null, berikutnya);
+    return kepala('Aplikasi', 'Mau membuat apa?', 'Design system berguna untuk aplikasi apa saja. Contoh di halaman berikutnya mengikuti pilihan ini.').concat(label, el('p', 'tanya', 'Paling mirip yang mana?'),
+      elemenDari('div', 'kartu-kartu', JENIS.map(function (j) {
+        return tombol(el('strong', '', j.nama), 'pilih', function () { data.jenis = j.id; data.coba = ''; berikutnya(); });
+      }).map(function (b, i) { b.append(el('span', '', JENIS[i].contoh)); return b; })));
+  }
+
+  // ---------- Langkah 2: rasakan bedanya ----------
+  // Empat layar yang dibuat di hari berbeda. Bedanya kecil, seperti yang biasanya terjadi.
+  var BERANTAKAN = [{ u: '#2f6fed', r: '6px', j: '10px', f: HURUF.bersih }, { u: '#3b6fd4', r: '14px', j: '16px', f: HURUF.bersih }, { u: '#1d5fe0', r: '0px', j: '8px', f: HURUF.klasik }, { u: '#4a7bdc', r: '22px', j: '13px', f: HURUF.bersih }];
+  var HIJAU = '#17663f';
+  function halamanCoba() {
+    var tahap = data.coba;
+    var rapi = tahap === 'sistem';
+    var coba = function (cara) { return function () { data.coba = cara; simpan(); tampilkan(); }; };
+    var dinding = elemenDari('div', 'dinding', jenisKini().layar.map(function (layar, i) {
+      var ganti = tahap === 'satu' && i === 0;
+      var tulisan = !tahap ? layar[0] : ganti || rapi ? 'Ikut berubah' : 'Tertinggal';
+      return el('figure', '', el('figcaption', !tahap ? '' : ganti || rapi ? 'ikut' : 'tertinggal', tulisan),
+        mini(layar, rapi ? { u: HIJAU, r: '12px', j: '14px', f: HURUF.bersih } : Object.assign({}, BERANTAKAN[i], ganti && { u: HIJAU })));
+    }));
+    if (!tahap) {
+      petunjuk(['Tekan ', tebal('Minta ganti ke hijau'), '.'], null);
+      return kepala('Coba', 'Empat layar, dibuat di empat hari', 'Setiap kali Anda meminta "tombol biru", AI memilih birunya sendiri. Lihat baik-baik: warna, sudut, dan jaraknya tidak ada yang sama.')
+        .concat(el('div', 'baris-tombol', tombol('Minta ganti ke hijau', 'tombol tekan', coba('satu'))), dinding);
+    }
+    if (tahap === 'satu') {
+      petunjuk(['Sekarang tekan ', tebal('Coba dengan design system'), '.'], null);
+      return kepala('Coba', 'Anda minta semua tombol jadi hijau').concat(
+        kabarBesar('bahaya', 'Tiga dari empat layar tertinggal', 'Birunya berbeda-beda, jadi AI hanya menemukan yang pertama. Sisanya harus Anda cari sendiri.'),
+        el('div', 'baris-tombol', tombol('Coba dengan design system', 'tombol tekan', coba('sistem'))), dinding);
+    }
+    petunjuk(['Bandingkan keempat layarnya, lalu lanjut memilih gaya Anda sendiri.'], 'Pilih gaya saya', berikutnya);
+    return kepala('Coba', 'Permintaan yang sama, satu kali ubah').concat(
+      kabarBesar('sukses', 'Keempat layar ikut berubah', 'Semua layar menyebut "warna utama", bukan kode warnanya. Yang diganti hanya satu nilai.'), dinding);
+  }
+
+  // ---------- Langkah 3: gaya sendiri ----------
+  function halamanGaya(g) {
+    function pilih(id, cara, judul) { data.gaya[g.id] = { cara: cara, pilihan: id, judul: judul }; berikutnya(); }
+    var kini = data.gaya[g.id];
+    var kartu = g.opsi.map(function (o) {
+      var warna = g.id === 'warna-utama';
+      var bisa = !warna || terbaca(o.id);
+      var b = tombol(el('strong', '', o.judul), 'pilih', function () { pilih(o.id, 'dipilih pengguna', o.judul); });
+      if (warna) {
+        var contoh = el('div', 'contoh-warna', 'Simpan');
+        contoh.style.setProperty('background', o.id);
+        contoh.style.setProperty('color', '#fff');
+        b.append(contoh);
+      } else b.append(mini(jenisKini().layar[1], gayaKini(g.id === 'huruf' ? { f: HURUF[o.id] } : g.id === 'sudut' ? { r: SUDUT[o.id] } : { j: JARAK[o.id] })));
+      if (o.akibat) b.append(el('span', '', o.akibat));
+      if (!bisa) { b.disabled = true; b.append(el('span', 'salah', 'Tulisan putihnya sulit dibaca')); }
+      if (o.id === g.saran) b.append(el('em', '', 'Saran'));
+      return b;
+    });
+    petunjuk([kini ? 'Boleh diganti, atau lanjut dengan pilihan tadi.' : 'Pilih salah satu. Semuanya boleh diganti nanti.'], kini ? 'Lanjut' : null, berikutnya);
+    return kepala('Gaya', g.judul, g.cerita).concat(elemenDari('div', 'kartu-kartu', kartu),
+      g.id === 'warna-utama' ? warnaSendiri(pilih, kini) : null,
+      tombol('Belum tahu, ikut saran saja', 'tombol polos sela', function () { pilih(g.saran, 'ikut saran', g.opsi.find(function (o) { return o.id === g.saran; }).judul); }));
+  }
+  function warnaSendiri(pilih, kini) {
+    var kotak = el('input');
+    kotak.type = 'color';
+    kotak.id = 'warna-sendiri';
+    kotak.value = kini ? kini.pilihan : '#27408b';
+    var pakai = tombol('Pakai warna ini', 'tombol polos', function () { pilih(kotak.value.toLowerCase(), 'dipilih pengguna', 'Warna sendiri'); });
+    var kabar = el('span', '');
+    kotak.oninput = function () {
+      var bisa = terbaca(kotak.value);
+      pakai.disabled = !bisa;
+      kabar.textContent = bisa ? '' : T('Terlalu terang untuk tulisan putih. Pilih yang lebih gelap.');
+    };
+    kotak.oninput();
+    return el('div', 'sendiri', el('label', '', 'Punya warna sendiri? ', kotak), pakai, kabar);
+  }
+
+  // ---------- Langkah 4: kebiasaan ----------
+  function halamanLatihan(l, i) {
+    var jawab = data.latihan[i] || [];
+    var benar = l.opsi.findIndex(function (o) { return o.benar; });
+    var selesai = jawab.indexOf(benar) >= 0;
+    var akhir = jawab.length ? l.opsi[jawab[jawab.length - 1]] : null;
+    petunjuk([selesai ? 'Ini kebiasaan yang dipakai untuk membuat apa saja.' : akhir ? 'Pilih yang satunya.' : 'Pilih apa yang akan Anda lakukan.'], selesai ? 'Lanjut' : null, berikutnya);
+    return [elemenDari('div', 'sempit', kepala('Kebiasaan', l.judul, l.cerita).concat(
+      akhir && kabarBesar(akhir.benar ? 'sukses' : 'bahaya', akhir.benar ? 'Tepat' : 'Ini akibatnya', akhir.benar || akhir.salah),
+      elemenDari('div', 'kartu-kartu', l.opsi.map(function (o, n) {
+        var b = tombol(el('strong', '', o.judul), 'pilih', function () { data.latihan[i] = jawab.concat(n); simpan(); tampilkan(); });
+        b.disabled = selesai || jawab.indexOf(n) >= 0;
+        return b;
+      })),
+      selesai && i === LATIHAN.length - 1 ? [el('p', 'keterangan', 'Tiga langkah untuk membuat halaman apa saja'), elemenDari('ol', 'langkah', KEBIASAAN.map(function (x) { return el('li', '', x); }))] : []))];
+  }
+
+  // ---------- Pahami dan selesai ----------
+  function halamanPahami() {
+    petunjuk(['Sudah paham? Tekan ', tebal('Lihat ringkasan'), '.'], 'Lihat ringkasan', berikutnya);
+    return kepala('Pahami', 'Empat layar, satu gaya', 'Semuanya membaca dari pilihan Anda. Mengganti satu nilai nanti cukup di satu tempat.').concat(
+      elemenDari('div', 'dinding', jenisKini().layar.map(function (x) { return mini(x, gayaKini()); })),
+      elemenDari('dl', 'pahami', PAHAMI.map(function (x) { return el('div', '', el('dt', '', x[0]), el('dd', '', x[1])); })));
+  }
+  function satuBaris(teks) { return teks.trim().replace(/\s+/g, ' '); }
+  function catatan() {
+    var nama = satuBaris(data.nama).replace(/[.\s]+$/, '');
+    var baris = [T('Design system saya:'), '- gaya-aplikasi: ' + T('dipilih pengguna') + '. ' + T(jenisKini().nama) + (nama ? T(', namanya ') + nama : '') + '.'];
+    GAYA.forEach(function (g) {
+      var k = data.gaya[g.id] || { cara: 'ikut saran', pilihan: g.saran, judul: g.opsi.find(function (o) { return o.id === g.saran; }).judul };
+      baris.push('- ' + g.id + ': ' + T(k.cara) + '. ' + T(k.judul) + (g.id === 'warna-utama' ? ' (' + k.pilihan + ')' : '') + '.');
+    });
+    baris.push('- gaya-kebiasaan: ' + T('aturan wajib') + '. ' + T('Cari dulu di design system, tambahkan kalau belum ada, baru susun halamannya.'));
+    if (satuBaris(data.cerita)) baris.push('', T('Kata saya sendiri: ') + satuBaris(data.cerita));
+    return baris.join('\n');
+  }
+  function salinTeks(kotak) {
+    function selesai(ok) {
+      ambil('petunjuk').replaceChildren(T(ok ? 'Sudah disalin. Tempel ke chat supaya design system-nya dibuatkan.' : 'Belum tersalin otomatis. Tekan lama teks di atas, lalu pilih Salin.'));
+      if (ok) ambil('lanjut').textContent = T('Sudah disalin');
+    }
+    function caraLama() {
+      kotak.focus();
+      kotak.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { /* salin manual */ }
+      selesai(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(kotak.value).then(function () { selesai(true); }, caraLama);
+    else caraLama();
+  }
+  function halamanSelesai() {
+    var cerita = el('textarea');
+    cerita.rows = 3;
+    cerita.value = data.cerita;
+    cerita.setAttribute('aria-label', T(CERITAKAN));
+    var kotak = el('textarea');
+    kotak.readOnly = true;
+    kotak.rows = 10;
+    kotak.value = catatan();
+    kotak.setAttribute('aria-label', T('Keputusan saya'));
+    cerita.oninput = function () { data.cerita = cerita.value; simpan(); kotak.value = catatan(); };
+    petunjuk(['Isi dulu dengan kata Anda sendiri, lalu tekan ', tebal('Salin keputusan saya'), ' dan tempel ke chat.'], 'Salin keputusan saya', function () { salinTeks(kotak); });
+    return [elemenDari('div', 'sempit', kepala('Selesai', 'Ini design system Anda', 'Kalau ada yang ingin diganti, tekan Kembali sampai ke halamannya.').concat(
+      el('p', 'keterangan', CERITAKAN), el('p', 'cerita', 'Tidak ada jawaban yang salah. Kalau masih bingung, tulis bagian mana yang bingung.'), cerita,
+      el('p', 'keterangan', 'Yang akan disalin'), kotak))];
+  }
+
+  var URUTAN = [{ kelompok: 'Aplikasi', gambar: halamanJenis }, { kelompok: 'Coba', gambar: halamanCoba }]
+    .concat(GAYA.map(function (g) { return { kelompok: 'Gaya', gambar: function () { return halamanGaya(g); } }; }))
+    .concat(LATIHAN.map(function (l, i) { return { kelompok: 'Kebiasaan', gambar: function () { return halamanLatihan(l, i); } }; }))
+    .concat([{ kelompok: 'Pahami', gambar: halamanPahami }, { kelompok: 'Selesai', gambar: halamanSelesai }]);
+  var KELOMPOK = URUTAN.map(function (u) { return u.kelompok; }).filter(function (x, i, semua) { return semua.indexOf(x) === i; });
+
+  function gambarUlang() {
+    var merek = satuBaris(data.nama);
+    document.title = (merek ? merek + ': ' : '') + T('Design system');
+    ambil('merek').textContent = (merek ? merek + ' · ' : '') + T('Design system');
+    ambil('ulang').textContent = T('Mulai dari awal');
+    ambil('kembali').textContent = T('Kembali');
+    document.documentElement.style.setProperty('--aksen', nilai('warna-utama'));
+    ambil('isi').replaceChildren.apply(ambil('isi'), URUTAN[data.hal].gambar().filter(Boolean));
+    var kini = KELOMPOK.indexOf(URUTAN[data.hal].kelompok);
+    ambil('jejak').setAttribute('aria-label', T('Urutan langkah'));
+    ambil('jejak').replaceChildren.apply(ambil('jejak'), KELOMPOK.map(function (x, i) {
+      var li = el('li', i === kini ? 'kini' : i < kini ? 'lewat' : '', x);
+      if (i === kini) li.setAttribute('aria-current', 'step');
+      return li;
+    }));
+    ambil('kembali').disabled = data.hal === 0;
+    ambil('ulang').hidden = !data.jenis;
+  }
+  function tampilkan() {
+    gambarUlang();
+    scrollTo(0, 0);
+    if (!ambil('lanjut').hidden) ambil('lanjut').focus({ preventScroll: true });
+  }
+  // Di permainan "Coba", Kembali mundur satu percobaan dulu.
+  ambil('kembali').onclick = function () {
+    if (data.hal === 1 && data.coba) { data.coba = data.coba === 'sistem' ? 'satu' : ''; simpan(); tampilkan(); return; }
+    if (data.hal > 0) pindah(-1);
+  };
+  ambil('ulang').onclick = mulaiUlang;
+  if (globalThis.Bahasa) globalThis.Bahasa.pasang(gambarUlang);
+  lanjutkan();
+  gambarUlang();
+})();
+</script>
+</body>
+</html>

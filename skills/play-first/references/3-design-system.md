@@ -1,6 +1,6 @@
 # Tahap 3: Design system
 
-Tujuan: satu tempat untuk gaya toko, bisa dipakai Figma dan kode. Tahap ini tetap selesai walaupun pengguna tidak punya Figma.
+Tujuan: satu tempat untuk gaya toko, bisa dipakai Figma dan kode. Tahap ini tetap selesai walaupun pengguna tidak punya Figma. Untuk aplikasi yang bukan toko, ikuti [design-system-umum.md](design-system-umum.md).
 
 ## Mainkan
 ```sh
@@ -11,7 +11,7 @@ node <folder skill>/scripts/siapkan.mjs <folder proyek> design-system
 **Bagian 2, keadaan komponen.** Tujuh kejadian kecil: tombol yang diam saja, ukuran yang habis, isian yang salah, daftar yang kosong, rak yang memuat, rak yang gagal, dan status yang hanya memakai warna. Setiap kali, pengguna memilih rupanya dan melihat sebelum serta sesudahnya. Di akhir ada lembar komponen toko mereka sendiri.
 
 ## Tulis: rancangan/tokens.json
-Format DTCG (standar file token), supaya bisa dibaca Figma maupun kode. Turunkan dari pilihan pengguna:
+Format DTCG (standar file token), supaya bisa dibaca Figma maupun kode. Setelah pilihannya ada di SPEC.md, `gaya.mjs <folder proyek> mulai` membuat file ini dan `rancangan/design-system.md` sebagai titik awal, dengan kontras yang cukup. Bentuknya:
 
 ```json
 {

@@ -7,6 +7,8 @@ Baca ini kalau ceritanya bukan toko barang: restoran, servis, sewa, pabrik, venu
 Katakan terus terang di awal: permainan yang siap pakai bercerita tentang toko. Untuk usaha lain, sebagian tahap bisa dipakai langsung, dan sisanya kamu tulis dari cerita pengguna. Hasilnya diperiksa dengan pengecek yang sama. Tanyakan apakah mereka mau lanjut dengan cara itu. Jalur "Cepat jadi" belum tersedia untuk usaha lain, karena sarannya ditulis untuk toko barang.
 
 ## Yang bisa langsung dipakai
+Design system berlaku untuk semua usaha tanpa penyesuaian. Ikuti [design-system-umum.md](design-system-umum.md) sebagai pengganti tahap `design-system`, dan kerjakan sebelum halaman pertama dibuat.
+
 `backend`, `kode`, `infra`, `operasional`, dan `asisten` membahas hal yang ada di hampir semua usaha. Isi `play/toko.json` dengan layanan utamanya sebagai `produk`, misalnya "Cuci AC, 1 unit". Kejadian yang tidak cocok dilewati dengan `--hanya`.
 
 ## Yang perlu ditulis sendiri

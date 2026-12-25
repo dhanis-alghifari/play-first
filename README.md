@@ -90,6 +90,7 @@ Claude writes your decisions into the design files. Then it checks the design.
 | --- | --- |
 | `/play-first` | Start, or continue from the last stage |
 | `/play-first backend` | Go to one stage |
+| `/play-first design system` | Make a design system for any app, not only a shop |
 | `/play-first cek` | Check your design |
 
 ## Two paths
@@ -107,6 +108,27 @@ First, Claude asks you which path you want.
 If you are not sure, start with **Quick start**. You can change the path at all times. Claude does not ask for the same decision again. The important rules are the same on the two paths. The stock never goes below zero, nobody pays two times, and the sixteen safeguards are necessary.
 
 ![Quick start: five incidents on one page](docs/en/cepat.png)
+
+## Design system for any app
+
+You can use this part for any app: a booking page, a work app, a class, or a small tool for yourself. You do not need the other stages.
+
+```text
+/play-first design system
+```
+
+First, you see the problem. Four screens were made on four days. You ask for green buttons, and three screens stay blue.
+
+![Four screens of a booking app. One screen is green and three screens are left behind](docs/en/gaya.png)
+
+1. Play the page. Then select your color, font, corners, and space.
+2. Paste your decisions into the chat. A script makes the design system and a sheet with 13 components.
+3. Claude adds one rule to your project: **look in the design system first, add what is missing, then build the page.**
+4. A script examines the pages. It rejects a color or a size that is not in the design system.
+
+This works with plain HTML and CSS, and with Tailwind CSS version 4. If you already have an app, a script first counts its colors and sizes. It does not change your files.
+
+See an example that is not a shop: [a booking page for an AC service](contoh/jadwal-servis). The page is in Indonesian, and it does not send real bookings.
 
 ## How it works
 
@@ -244,7 +266,7 @@ Figma is optional. If you use it, the skill does these tasks:
 | `BELAJAR.md` | The terms that you learned, in your words |
 | `play/` | Games that you can play again |
 
-See two examples: a [clothes shop](contoh/toko-baju-lengkap) with all the stages, and a [cake shop](contoh/toko-kue) from **Quick start**. The cake shop makes 20 orders a day at most, and each order must arrive one day before.
+See these shop examples: a [clothes shop](contoh/toko-baju-lengkap) with all the stages, and a [cake shop](contoh/toko-kue) from **Quick start**. The cake shop makes 20 orders a day at most, and each order must arrive one day before.
 
 ## Safety
 
@@ -256,7 +278,7 @@ See two examples: a [clothes shop](contoh/toko-baju-lengkap) with all the stages
 
 ## Limits
 
-- The ready-made games are about shops. The shop can have stock, or it can make each product after the order. For a different business, Claude writes new incidents from your story. This function is less mature.
+- The ready-made games are about shops, but the design system page is for all types of app. The shop can have stock, or it can make each product after the order. For a different business, Claude writes new incidents from your story. This function is less mature.
 - The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app. The result script reads the names of the tests. It cannot know if a test is good.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 - The design test uses an example shop on one screen. It shows where people are confused. It does not measure the speed or the errors of the real app.

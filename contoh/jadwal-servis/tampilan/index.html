@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesan jam servis · Servis Sejuk</title>
+  <link rel="stylesheet" href="token.css">
+  <link rel="stylesheet" href="komponen.css">
+</head>
+<body>
+  <nav class="menu" aria-label="Halaman">
+    <a href="index.html" aria-current="page">Pesan jam</a>
+    <a href="komponen.html">Lembar komponen</a>
+  </nav>
+  <main class="wadah sempit">
+    <h1>Pilih jam servis AC</h1>
+    <p class="keterangan">Teknisi datang di jam yang dipilih. Ini contoh tampilan, jadi tidak ada pesanan yang benar-benar dikirim.</p>
+    <form id="pesan" class="susun" novalidate>
+      <fieldset class="grup" id="hari">
+        <legend>Hari</legend>
+        <button class="pilihan" type="button" aria-pressed="false">Senin</button>
+        <button class="pilihan" type="button" aria-pressed="false">Selasa</button>
+        <button class="pilihan" type="button" disabled>Rabu, penuh</button>
+        <p class="alasan" hidden>Pilih harinya dulu</p>
+      </fieldset>
+      <fieldset class="grup" id="jam">
+        <legend>Jam</legend>
+        <button class="pilihan" type="button" aria-pressed="false">09.00</button>
+        <button class="pilihan" type="button" aria-pressed="false">11.00</button>
+        <button class="pilihan" type="button" aria-pressed="false">13.00</button>
+        <button class="pilihan" type="button" aria-pressed="false">15.00</button>
+        <p class="alasan" hidden>Pilih jamnya dulu</p>
+      </fieldset>
+      <div class="kolom">
+        <label for="nama">Nama Anda</label>
+        <input id="nama" autocomplete="name" aria-describedby="alasan-nama">
+        <p class="alasan" id="alasan-nama" hidden>Nama belum diisi</p>
+      </div>
+      <button class="tombol" id="kirim">Pesan jam ini</button>
+      <p class="pesan berhasil" id="kabar" role="status" hidden></p>
+    </form>
+  </main>
+  <script src="halaman.js"></script>
+</body>
+</html>

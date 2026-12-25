@@ -40,6 +40,27 @@ Belum yakin? Mulai dari **Cepat jadi**. Kamu bisa pindah kapan saja, dan yang su
 
 ![Lima kejadian dalam satu halaman di jalur Cepat jadi](docs/id/cepat.png)
 
+## Design system untuk aplikasi apa saja
+
+Bagian ini bisa dipakai untuk aplikasi apa pun: halaman booking, aplikasi kantor, kelas, atau alat kecil untuk diri sendiri. Tahap lainnya tidak perlu dikerjakan.
+
+```text
+/play-first design system
+```
+
+Masalahnya diperlihatkan dulu. Empat layar dibuat di empat hari. Kamu minta tombolnya jadi hijau, dan tiga layar tetap biru.
+
+![Empat layar aplikasi booking. Satu layar sudah hijau dan tiga layar tertinggal](docs/id/gaya.png)
+
+1. Mainkan halamannya, lalu pilih warna, huruf, sudut, dan jaraknya.
+2. Tempel keputusanmu di chat. Skrip membuat design system dan lembar berisi 13 komponen.
+3. Claude menambahkan satu aturan ke proyekmu: **cari dulu di design system, tambahkan kalau belum ada, baru susun halamannya.**
+4. Skrip memeriksa halamannya dan menolak warna atau ukuran yang tidak ada di design system.
+
+Ini berlaku untuk HTML dan CSS biasa, juga Tailwind CSS versi 4. Kalau aplikasinya sudah ada, skrip menghitung dulu warna dan ukurannya tanpa mengubah file.
+
+Contoh yang bukan toko: [halaman pesan jam servis AC](contoh/jadwal-servis). Halaman itu tidak mengirim pesanan sungguhan.
+
 ## Sepuluh tahap
 
 Mulainya dari kebutuhan. Claude menyarankan kartu mana yang perlu sekarang, tetapi kamu juga bisa memilahnya sendiri. Setelah itu kamu merasakan kenapa "cepat" dan "aman" harus punya ukuran. Desainnya hanya memakai kebutuhan yang sudah kamu setujui.
@@ -144,7 +165,7 @@ Setiap tahap polanya sama:
 5. **Ceritakan balik** dengan satu kalimatmu sendiri.
 6. **Catat dan cek.** Keputusanmu menjadi rancangan, lalu diperiksa otomatis.
 
-Ketik `/play-first` lagi untuk melanjutkan, `/play-first backend` untuk langsung ke satu tahap, atau `/play-first cek` untuk memeriksa rancanganmu.
+Ketik `/play-first` lagi untuk melanjutkan, `/play-first backend` untuk langsung ke satu tahap, `/play-first design system` untuk membuat design system aplikasi apa saja, atau `/play-first cek` untuk memeriksa rancanganmu.
 
 ## Yang kamu dapat
 
@@ -212,7 +233,7 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 
 ## Batasannya
 
-- Permainan yang siap pakai bercerita tentang toko, baik yang punya stok maupun yang membuat barangnya setelah dipesan. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
+- Permainan yang siap pakai bercerita tentang toko, kecuali halaman design system yang berlaku untuk aplikasi apa saja. Tokonya boleh punya stok, boleh juga membuat barangnya setelah dipesan. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
 - Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan. Skrip hasil uji membaca nama tesnya, jadi ia tidak tahu apakah isi tesnya bagus.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.

@@ -1,0 +1,42 @@
+/* Dibuat dari rancangan/tokens.json oleh gaya.mjs. Jangan diubah di sini. Ubah tokens.json, lalu jalankan gaya.mjs tulis. */
+:root {
+  --warna-utama: #17663f; /* Tombol utama, tautan, dan yang paling penting di layar */
+  --warna-utama-ditekan: #114d2f; /* Tombol utama saat ditekan atau menunggu */
+  --warna-utama-lembut: #e8f0ec; /* Tombol kedua saat ditekan, dan pilihan yang disorot */
+  --warna-tulisan-di-utama: #ffffff;
+  --warna-tulisan: #1c2430;
+  --warna-tulisan-redup: #566071; /* Keterangan, bukan isi utama */
+  --warna-latar: #ffffff;
+  --warna-latar-lembut: #f2f4f7; /* Kotak memuat dan latar bagian */
+  --warna-garis: #d9dee6; /* Pemisah dan pinggir kartu */
+  --warna-garis-isian: #7d8798; /* Pinggir kolom isian, harus terlihat jelas */
+  --warna-berhasil: #17663f;
+  --warna-berhasil-lembut: #e6f3ec;
+  --warna-gagal: #a8281b; /* Pesan gagal dan tombol yang menghapus */
+  --warna-gagal-ditekan: #841c12;
+  --warna-gagal-lembut: #fdeeec;
+  --warna-tulisan-di-gagal: #ffffff;
+  --warna-tunggu: #7a4b00; /* Sedang menunggu atau perlu perhatian */
+  --warna-tunggu-lembut: #fdf2dc;
+  --warna-info: #2b4a7a; /* Keterangan dan garis fokus */
+  --warna-info-lembut: #eaf0f9;
+  --huruf-utama: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --huruf-kecil: 0.8125rem;
+  --huruf-keterangan: 0.9375rem;
+  --huruf-isi: 1rem;
+  --huruf-sedang: 1.125rem;
+  --huruf-bagian: 1.25rem;
+  --huruf-judul: 1.75rem;
+  --huruf-angka-besar: 2.25rem;
+  --jarak-tipis: 4px;
+  --jarak-kecil: 8px;
+  --jarak-rapat: 12px;
+  --jarak-sedang: 16px;
+  --jarak-besar: 24px;
+  --jarak-bagian: 40px;
+  --sudut-kecil: 8px;
+  --sudut-tombol: 12px;
+  --sudut-kartu: 12px;
+  --sudut-kotak: 16px;
+  --sudut-penuh: 999px;
+}

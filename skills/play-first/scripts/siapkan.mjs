@@ -1,5 +1,5 @@
 // Menyiapkan halaman permainan untuk satu atau beberapa tahap.
-// Pakai: node siapkan.mjs <folder proyek> <cepat|saran|tahap|uji|uji-orang|semua|aturan-ai> [--hanya id,id]
+// Pakai: node siapkan.mjs <folder proyek> <cepat|saran|tahap|gaya|uji|uji-orang|semua|aturan-ai> [--hanya id,id]
 //
 // Isi toko dibaca dari <folder proyek>/play/toko.json. Untuk setiap tahap ditulis
 // index.html (mesin, selalu diperbarui) dan model.js (isi toko, tidak pernah ditimpa).
@@ -8,6 +8,7 @@
 // saran menulis di layar semua keputusan yang belum ada di SPEC.md, diisi dengan saran. Tidak mengubah file.
 // uji membuat play/uji/ dari SPEC.md dan rancangan/uji.md, ditulis ulang setiap kali.
 // uji-orang membuat play/orang/, yaitu toko yang bisa diklik untuk dicoba orang lain.
+// gaya membuat play/gaya/, permainan design system untuk aplikasi apa saja. Tidak membutuhkan toko.json.
 // --hanya memilih sebagian kejadian. Menjalankannya lagi hanya bisa menambah kejadian.
 // play/peta.html (daftar semua tahap) dan play/bahasa.js (Indonesia dan Inggris) ditulis ulang setiap kali.
 // Kode keluar 0 = siap, 1 = ada yang harus diperbaiki.
@@ -150,8 +151,19 @@ function tulisPeta(folder, toko) {
   const data = JSON.stringify({ toko: { nama: toko.nama, warna: toko.warna }, cepat: existsSync(cepat) ? daftarId(bacaModel(cepat)) : null, tahap: daftar, uji: ujiUntukPeta(folder), orang: existsSync(join(folder, 'play', 'orang', 'orang.js')) }).replaceAll('<', '\\u003c');
   const halaman = readFileSync(join(ASET, 'peta.html'), 'utf8').replace('/*DATA*/null', () => data);
   writeFileSync(join(folder, 'play', 'peta.html'), halaman);
+  tulisBahasa(folder, toko.bahasa);
+}
+function tulisBahasa(folder, awal = 'id') {
   const bahasa = readFileSync(join(ASET, 'bahasa.js'), 'utf8');
-  writeFileSync(join(folder, 'play', 'bahasa.js'), bahasa.replace("var AWAL = 'id';", `var AWAL = '${toko.bahasa ?? 'id'}';`));
+  writeFileSync(join(folder, 'play', 'bahasa.js'), bahasa.replace("var AWAL = 'id';", `var AWAL = '${awal}';`));
+}
+// Design system berguna untuk aplikasi apa saja, jadi halaman ini tidak bertanya soal toko.
+function siapkanGaya(folder) {
+  const tujuan = join(folder, 'play', 'gaya');
+  mkdirSync(tujuan, { recursive: true });
+  copyFileSync(join(ASET, 'gaya.html'), join(tujuan, 'index.html'));
+  tulisBahasa(folder, existsSync(join(folder, 'play', 'toko.json')) ? bacaToko(folder).bahasa : undefined);
+  return ['play/gaya/index.html siap dimainkan'];
 }
 
 // Aturan AI dan pengaman untuk proyek pengguna. File yang sudah ada tidak pernah ditimpa.
@@ -173,7 +185,7 @@ function siapkanAturan(folder) {
 }
 
 function utama([folder, tujuan, ...sisa]) {
-  const pilihan = ['cepat', 'saran', 'semua', 'uji', 'uji-orang', 'aturan-ai', ...TAHAP.map((t) => t.id)];
+  const pilihan = ['cepat', 'saran', 'semua', 'uji', 'uji-orang', 'aturan-ai', 'gaya', ...TAHAP.map((t) => t.id)];
   if (!folder || !pilihan.includes(tujuan)) {
     throw new Salah(`Pakai: node siapkan.mjs <folder proyek> <tahap> [--hanya id,id]\nTahap: ${pilihan.join(', ')}`);
   }
@@ -181,6 +193,10 @@ function utama([folder, tujuan, ...sisa]) {
   const hanya = sisa[1]?.split(',').filter(Boolean);
   if (sisa.length && !hanya?.length) throw new Salah('--hanya harus diikuti ID kejadian, dipisah koma');
   if (tujuan === 'aturan-ai') return siapkanAturan(folder);
+  if (tujuan === 'gaya') {
+    if (hanya) throw new Salah('--hanya tidak berlaku untuk gaya');
+    return siapkanGaya(folder);
+  }
   const toko = bacaToko(folder);
   const halaman = { cepat: siapkanCepat, uji: siapkanUji, 'uji-orang': siapkanOrang }[tujuan];
   if (hanya && (halaman || tujuan === 'saran')) throw new Salah(`--hanya tidak berlaku untuk ${tujuan}`);

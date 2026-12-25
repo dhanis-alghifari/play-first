@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lembar komponen</title>
+  <link rel="stylesheet" href="token.css">
+  <link rel="stylesheet" href="komponen.css">
+</head>
+<body>
+  <main class="wadah">
+    <h1>Lembar komponen</h1>
+    <p class="keterangan">Cari di sini dulu sebelum membuat apa pun. Kalau belum ada, tambahkan di sini dan di rancangan/design-system.md, baru dipakai.</p>
+    <section class="contoh" data-komponen="Tombol utama">
+      <h2>Tombol utama</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><button class="tombol" type="button">Simpan</button></figure>
+        <figure data-keadaan="ditekan"><figcaption>ditekan</figcaption><button class="tombol" type="button" data-rupa="ditekan">Simpan</button></figure>
+        <figure data-keadaan="fokus"><figcaption>fokus</figcaption><button class="tombol" type="button" data-rupa="fokus">Simpan</button></figure>
+        <figure data-keadaan="menunggu"><figcaption>menunggu</figcaption><button class="tombol" type="button" aria-busy="true" disabled>Sebentar...</button></figure>
+        <figure data-keadaan="mati"><figcaption>mati</figcaption><button class="tombol" type="button" disabled>Simpan</button></figure>
+      </div>
+    </section>
+    <section class="contoh" data-komponen="Tombol kedua">
+      <h2>Tombol kedua</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><button class="tombol kedua" type="button">Kembali</button></figure>
+        <figure data-keadaan="ditekan"><figcaption>ditekan</figcaption><button class="tombol kedua" type="button" data-rupa="ditekan">Kembali</button></figure>
+        <figure data-keadaan="fokus"><figcaption>fokus</figcaption><button class="tombol kedua" type="button" data-rupa="fokus">Kembali</button></figure>
+        <figure data-keadaan="menunggu"><figcaption>menunggu</figcaption><button class="tombol kedua" type="button" aria-busy="true" disabled>Sebentar...</button></figure>
+        <figure data-keadaan="mati"><figcaption>mati</figcaption><button class="tombol kedua" type="button" disabled>Kembali</button></figure>
+      </div>
+    </section>
+    <section class="contoh" data-komponen="Tombol yang menghapus">
+      <h2>Tombol yang menghapus</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><button class="tombol hapus" type="button">Hapus</button></figure>
+        <figure data-keadaan="ditekan"><figcaption>ditekan</figcaption><button class="tombol hapus" type="button" data-rupa="ditekan">Hapus</button></figure>
+        <figure data-keadaan="fokus"><figcaption>fokus</figcaption><button class="tombol hapus" type="button" data-rupa="fokus">Hapus</button></figure>
+        <figure data-keadaan="menunggu"><figcaption>menunggu</figcaption><button class="tombol hapus" type="button" aria-busy="true" disabled>Sebentar...</button></figure>
+        <figure data-keadaan="mati"><figcaption>mati</figcaption><button class="tombol hapus" type="button" disabled>Hapus</button></figure>
+      </div>
+    </section>
+    <section class="contoh luas" data-komponen="Kolom isian">
+      <h2>Kolom isian</h2>
+      <div>
+        <figure data-keadaan="kosong"><figcaption>kosong</figcaption><div class="kolom"><label for="kosong">Nama</label><input id="kosong"></div></figure>
+        <figure data-keadaan="terisi"><figcaption>terisi</figcaption><div class="kolom"><label for="terisi">Nama</label><input id="terisi" value="Dina"></div></figure>
+        <figure data-keadaan="fokus"><figcaption>fokus</figcaption><div class="kolom"><label for="fokus">Nama</label><input id="fokus" data-rupa="fokus"></div></figure>
+        <figure data-keadaan="salah"><figcaption>salah</figcaption><div class="kolom"><label for="salah">Nama</label><input id="salah" aria-invalid="true" aria-describedby="alasan"><p class="alasan" id="alasan">Nama belum diisi</p></div></figure>
+      </div>
+    </section>
+    <section class="contoh" data-komponen="Pilihan">
+      <h2>Pilihan</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><button class="pilihan" type="button" aria-pressed="false">09.00</button></figure>
+        <figure data-keadaan="ditekan"><figcaption>ditekan</figcaption><button class="pilihan" type="button" aria-pressed="false" data-rupa="ditekan">09.00</button></figure>
+        <figure data-keadaan="dipilih"><figcaption>dipilih</figcaption><button class="pilihan" type="button" aria-pressed="true">09.00</button></figure>
+        <figure data-keadaan="tidak bisa"><figcaption>tidak bisa</figcaption><button class="pilihan" type="button" disabled>09.00</button></figure>
+      </div>
+    </section>
+    <section class="contoh luas" data-komponen="Kartu">
+      <h2>Kartu</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><article class="kartu"><h3>Judul kartu</h3><p class="keterangan">Satu kalimat keterangan.</p></article></figure>
+        <figure data-keadaan="memuat"><figcaption>memuat</figcaption><div class="memuat" aria-hidden="true"></div></figure>
+      </div>
+    </section>
+    <section class="contoh luas" data-komponen="Baris daftar">
+      <h2>Baris daftar</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><div class="baris"><strong>Nama</strong><span>Keterangan</span></div></figure>
+        <figure data-keadaan="memuat"><figcaption>memuat</figcaption><div class="memuat" aria-hidden="true"></div></figure>
+      </div>
+    </section>
+    <section class="contoh luas" data-komponen="Tabel">
+      <h2>Tabel</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><div class="geser"><table><thead><tr><th>Nama</th><th class="angka">Jumlah</th></tr></thead><tbody><tr><td>Januari</td><td class="angka">120</td></tr><tr><td>Februari</td><td class="angka">98</td></tr></tbody></table></div></figure>
+      </div>
+    </section>
+    <section class="contoh" data-komponen="Angka ringkasan">
+      <h2>Angka ringkasan</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><p class="ringkasan"><span class="keterangan">Hari ini</span><strong>24</strong></p></figure>
+      </div>
+    </section>
+    <section class="contoh luas" data-komponen="Pesan">
+      <h2>Pesan</h2>
+      <div>
+        <figure data-keadaan="berhasil"><figcaption>berhasil</figcaption><p class="pesan berhasil" role="status">Tersimpan.</p></figure>
+        <figure data-keadaan="gagal"><figcaption>gagal</figcaption><p class="pesan gagal" role="alert">Tidak tersambung. Periksa internet, lalu coba lagi.</p></figure>
+        <figure data-keadaan="keterangan"><figcaption>keterangan</figcaption><p class="pesan">Perubahan terlihat setelah halaman dibuka lagi.</p></figure>
+      </div>
+    </section>
+    <section class="contoh" data-komponen="Penanda status">
+      <h2>Penanda status</h2>
+      <div>
+        <figure data-keadaan="selesai"><figcaption>selesai</figcaption><span class="status berhasil">Selesai</span></figure>
+        <figure data-keadaan="menunggu"><figcaption>menunggu</figcaption><span class="status tunggu">Menunggu</span></figure>
+        <figure data-keadaan="keterangan"><figcaption>keterangan</figcaption><span class="status">Terjadwal</span></figure>
+        <figure data-keadaan="gagal"><figcaption>gagal</figcaption><span class="status gagal">Gagal</span></figure>
+        <figure data-keadaan="tidak aktif"><figcaption>tidak aktif</figcaption><span class="status mati">Dibatalkan</span></figure>
+      </div>
+    </section>
+    <section class="contoh luas" data-komponen="Daftar">
+      <h2>Daftar</h2>
+      <div>
+        <figure data-keadaan="kosong"><figcaption>kosong</figcaption><div class="kosong"><p>Belum ada isinya</p><button class="tombol" type="button">Tambah yang pertama</button></div></figure>
+        <figure data-keadaan="gagal"><figcaption>gagal</figcaption><div class="kosong"><p>Daftarnya belum bisa dibuka</p><button class="tombol kedua" type="button">Coba lagi</button></div></figure>
+      </div>
+    </section>
+    <section class="contoh luas" data-komponen="Menu atas">
+      <h2>Menu atas</h2>
+      <div>
+        <figure data-keadaan="biasa"><figcaption>biasa</figcaption><nav class="menu" aria-label="Contoh menu"><a href="#">Depan</a><a href="#">Jadwal</a></nav></figure>
+        <figure data-keadaan="dibuka"><figcaption>dibuka</figcaption><nav class="menu" aria-label="Contoh menu dengan halaman yang dibuka"><a href="#" aria-current="page">Depan</a><a href="#">Jadwal</a></nav></figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
