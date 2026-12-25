@@ -1,6 +1,6 @@
 # Ide skill: play-first
 
-Membantu pemula merancang toko online, terutama database dan backend-nya.
+Membawa pemula dari ide toko online sampai rancangan yang siap dibangun.
 Prinsipnya: mainkan dulu aplikasinya, baru dibangun. Contoh pertamanya toko online.
 Contoh utama: toko online baju. Semua contoh harus tentang toko online.
 
@@ -58,9 +58,10 @@ Versi pertama hanya memainkan database dan backend. Versi 2 memakai prinsip yang
 11. Tampilan dan design system punya bagian 2 di desain.html. Halamannya berasal dari kartu kebutuhan yang wajib, bukan dari contoh umum, dan setiap komponen dilihat juga saat memuat, habis, salah, atau kosong.
 12. Figma tidak wajib. tokens.json tetap sumber utamanya, figma.mjs hanya mengirim dan membandingkan, dan pengguna yang memutuskan perubahan mana yang dibawa pulang.
 13. Desain diuji orang yang belum pernah melihatnya, di play/orang. Targetnya dari nfr-mudah. Yang dibantu tidak dihitung berhasil, desain yang berubah memulai putaran baru, dan yang belum diuji ditulis belum diuji.
-14. Pengguna memilih satu dari dua jalur. "Cepat jadi" memainkan lima kejadian paling berisiko di play/cepat dan menyalin sekali; keputusan lain diisi saran.mjs dan ditandai ikut saran. "Belajar pelan-pelan" adalah semua tahap inti. Aturan wajib, pengaman, dan kasus uji sama di keduanya. Keputusan dari jalur cepat dititipkan ke halaman tahapnya, supaya pindah jalur tidak mengulang.
+14. Ada dua jalur, dan yang utama "Cepat jadi" (lihat nomor 20). "Cepat jadi" memainkan lima kejadian paling berisiko di play/cepat dan menyalin sekali; keputusan lain diisi saran.mjs dan ditandai ikut saran. "Belajar pelan-pelan" adalah semua tahap inti. Aturan wajib, pengaman, dan kasus uji sama di keduanya. Keputusan dari jalur cepat dititipkan ke halaman tahapnya, supaya pindah jalur tidak mengulang.
 15. Database dan backend punya bagian 2 di rancang.html. Pengguna ikut merancang: membongkar nota menjadi catatan, menghubungkannya, lalu menentukan siapa boleh membuka pintu yang mana. Peta catatan dan daftar pintunya berasal dari kartu kebutuhan yang wajib.
 16. Frontend adalah tahap sendiri setelah backend, karena halaman baru bisa disambungkan kalau pintunya sudah ada. Isinya perilaku layar, bukan warna: di mana data disimpan, apa yang terlihat saat ada gangguan, dan halaman mana memakai pintu mana.
 17. Setelah pengguna setuju membangun, setiap kasus menjadi tes di aplikasi asli dengan nomor yang sama. hasil-uji.mjs tidak menjalankan tes, hanya mencocokkan hasilnya dengan rancangan, dan membedakan LULUS, BARU SEBAGIAN, BELUM DIUJI, dan GAGAL. Contohnya contoh/toko-kue, dengan backend dan layar yang asli. Pembayaran dan emailnya latihan.
 18. Design system tidak berhenti di rancangan. gaya.mjs menulis tokens.json menjadi variabel CSS, lalu menolak warna, ukuran, dan jarak yang diketik sendiri di kode halaman. Pengecualian harus punya alasan yang tertulis.
 19. Design system berlaku untuk aplikasi apa saja, dan selalu didahulukan. play/gaya tidak membutuhkan toko.json. gaya.mjs mulai membuat berkasnya dari empat pilihan, lembar memberi komponen awal, dan hitung memperlihatkan keadaan aplikasi yang sudah ada. Aturan di CLAUDE.md proyek membuat AI mencari komponen dulu, menambahkannya kalau belum ada, baru menyusun halaman.
+20. Pintu masuknya satu. /play-first langsung ke Cepat jadi tanpa menanyakan jalur atau menunjukkan daftar tahap. Tahap lain, uji dengan orang, dan Figma ditawarkan satu per satu, hanya saat ceritanya membutuhkan. Panduan per tahap ada di references/per-tahap.md. README hanya berisi yang dibutuhkan untuk mulai; sisanya di docs/en/guide.md dan docs/id/panduan.md.

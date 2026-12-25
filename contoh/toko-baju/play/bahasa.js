@@ -3022,7 +3022,8 @@
     "Belajar: di mana orang bingung.": "Learn: where people are confused.",
 
     // Dua jalur: cepat jadi dan belajar pelan-pelan
-    "Ada dua cara. Pilih salah satu, dan pindah kapan saja tanpa mengulang yang sudah diputuskan.": "There are two ways. Select one. You can change at all times, and your decisions stay.",
+    "Mulai dari lima kejadian yang paling berisiko. Tahap lain boleh dibuka kapan saja, dan yang sudah diputuskan tidak diulang.": "Start with the five incidents that have the most risk. You can open the other stages at all times, and your decisions stay.",
+    "Ingin mendalami? Buka semua tahap": "Do you want to learn more? Open all stages",
     "Belajar pelan-pelan: semua tahap": "Learn step by step: all stages",
     "Belajar pelan-pelan": "Learn step by step",
     "Cepat jadi": "Quick start",

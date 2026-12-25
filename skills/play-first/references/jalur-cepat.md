@@ -1,5 +1,7 @@
 # Jalur "Cepat jadi"
 
+Ini jalan utama `/play-first`. Langsung dipakai tanpa menawarkan pilihan jalur.
+
 Tujuan: rancangan yang siap dibangun dengan satu kali bermain dan satu kali menyalin. Yang dihemat adalah waktu pengguna, bukan keamanannya. Untuk toko barang, baik yang punya stok maupun yang membuat barangnya setelah dipesan; usaha lain ikuti [usaha-lain.md](usaha-lain.md).
 
 ## 1. Cerita, paling banyak dua pertanyaan
@@ -34,7 +36,7 @@ Kerjakan tanpa bertanya lagi:
 - **Paling banyak lima** keputusan "ikut saran" yang paling mungkin ingin diganti, masing-masing satu kalimat. Biasanya: batas tukar barang (untuk toko pesan dulu: hitungan jatah dan jam batasnya), apa yang terjadi kalau uang masuk setelah pesanan batal, paket teknologi, barang yang dihapus, dan warna.
 - Yang belum terbukti: kasus ujinya belum dimainkan, dan desainnya belum diuji orang.
 
-Lalu tanya: setuju mulai membangun, ganti salah satu, atau belajar pelan-pelan dulu?
+Lalu tanya satu hal: setuju mulai membangun, atau ada yang mau diganti? Kalau pengguna ingin tahu alasan sebuah keputusan, tawarkan memainkan tahap keputusan itu saja, sesuai [per-tahap.md](per-tahap.md).
 
 Design system belum ditulis di jalur ini. Saat membangun, buat dari keputusannya dengan `gaya.mjs <folder proyek> mulai` sebelum membuat halaman pertama, sesuai [membangun.md](membangun.md).
 

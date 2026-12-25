@@ -1,12 +1,12 @@
 # play-first
 
-Skill untuk membantu pemula merancang toko online: sepuluh tahap inti, ditambah dua tahap tambahan (kasir dan tim, asisten AI). Rancangannya ada di IDE.md.
+Skill yang membawa pemula dari ide toko online sampai rancangan yang siap dibangun. Pintu masuknya satu, yaitu jalur "Cepat jadi". Sepuluh tahap dan dua tahap tambahan hanya dibuka kalau dibutuhkan. Jangan menambah pilihan di awal. Rancangannya ada di IDE.md.
 
 - Jalankan tes: `node --test`
 - Periksa contoh: `node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap`
 - Jangan mengubah tes supaya lulus. Perbaiki kodenya.
 - Jangan commit tanpa izin pengguna.
-- README.md berbahasa Inggris dengan kalimat pendek gaya ASD-STE100. README.id.md versi Indonesianya; ubah keduanya bersamaan.
+- README.md berbahasa Inggris dengan kalimat pendek gaya ASD-STE100. README.id.md versi Indonesianya; ubah keduanya bersamaan. README hanya berisi yang dibutuhkan untuk mulai. Penjelasan lain masuk ke docs/en/guide.md dan docs/id/panduan.md, juga bersamaan.
 - Setelah mengubah SPEC.md contoh, lengkapi `rancangan/uji.md` dan `rancangan/uji.en.md`: tiga kasus (positif, negatif, batas) untuk setiap FR dan NFR.
 - Setelah mengubah mesin atau kejadian di assets, jalankan `siapkan.mjs contoh/toko-baju-lengkap semua` dan salin index.html dan bahasa.js ke contoh/toko-baju/play. Siapkan juga `cepat` dan `uji` di contoh/toko-kue.
 - Aplikasi toko kue ada di contoh/toko-kue/backend dan contoh/toko-kue/layar. Setelah mengubahnya, jalankan `npm run tes` di backend (butuh PostgreSQL dan Chrome), lalu `hasil-uji.mjs` untuk memperbarui `rancangan/hasil-uji.md`. Kalau schema.sql berubah, tambahkan migrasi. Angka hasilnya juga tertulis di kedua README.
