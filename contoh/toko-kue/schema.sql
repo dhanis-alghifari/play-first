@@ -25,6 +25,10 @@ CREATE TABLE produk (
   kategori      text  -- boleh kosong; kuenya tetap tampil di "Semua"
 );
 CREATE INDEX produk_dijual ON produk (id DESC) WHERE dihapus_pada IS NULL;
+CREATE INDEX produk_per_kategori ON produk (kategori, id DESC) WHERE dihapus_pada IS NULL;
+-- Mencari sebagian nama, misalnya "coklat", tanpa membaca semua kue.
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX produk_cari_nama ON produk USING gin (nama gin_trgm_ops) WHERE dihapus_pada IS NULL;
 
 CREATE TABLE tarif_ongkir (
   id      bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -81,7 +85,7 @@ CREATE INDEX pesanan_kedaluwarsa ON pesanan (bayar_sebelum)
 CREATE TABLE isi_pesanan (
   id                  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   pesanan_id          bigint NOT NULL REFERENCES pesanan (id) ON DELETE RESTRICT,
-  produk_id           bigint NOT NULL REFERENCES produk (id) ON DELETE RESTRICT,
+  produk_id           bigint NOT NULL REFERENCES produk (id) ON DELETE RESTRICT,  -- tanpa index: kue hanya disembunyikan, dan isi pesanan selalu dicari lewat pesanannya
   nama_produk         text NOT NULL,
   harga               bigint NOT NULL CHECK (harga > 0),
   jumlah              integer NOT NULL CHECK (jumlah BETWEEN 1 AND 10),
@@ -91,7 +95,7 @@ CREATE INDEX isi_per_pesanan ON isi_pesanan (pesanan_id);
 
 CREATE TABLE pembayaran (
   id               bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  pesanan_id       bigint NOT NULL REFERENCES pesanan (id) ON DELETE RESTRICT,
+  pesanan_id       bigint NOT NULL REFERENCES pesanan (id) ON DELETE RESTRICT,  -- tanpa index: pencariannya memakai satu_pembayaran_aktif
   kunci_idempoten  uuid NOT NULL DEFAULT gen_random_uuid() UNIQUE,
   id_layanan       text UNIQUE,
   jumlah           bigint NOT NULL CHECK (jumlah > 0),
@@ -113,7 +117,7 @@ CREATE TABLE pengembalian_uang (
 
 CREATE TABLE kabar_pembayaran (
   id_kabar       text PRIMARY KEY,
-  pembayaran_id  bigint NOT NULL REFERENCES pembayaran (id) ON DELETE RESTRICT,
+  pembayaran_id  bigint NOT NULL REFERENCES pembayaran (id) ON DELETE RESTRICT,  -- tanpa index: kabar hanya dicari lewat id_kabar
   jenis          text NOT NULL,
   diterima_pada  timestamptz NOT NULL DEFAULT now()
 );
@@ -124,6 +128,7 @@ CREATE TABLE sesi (
   pengguna_id    bigint NOT NULL REFERENCES pengguna (id) ON DELETE CASCADE,
   berakhir_pada  timestamptz NOT NULL
 );
+CREATE INDEX sesi_per_pengguna ON sesi (pengguna_id);
 
 CREATE TABLE tautan_sekali_pakai (
   token_hash     bytea PRIMARY KEY,
@@ -131,6 +136,7 @@ CREATE TABLE tautan_sekali_pakai (
   berakhir_pada  timestamptz NOT NULL,
   dipakai_pada   timestamptz
 );
+CREATE INDEX tautan_per_pengguna ON tautan_sekali_pakai (pengguna_id);
 
 CREATE TABLE percobaan_masuk (
   kunci           text PRIMARY KEY,  -- 'akun:<sidik>' atau 'jaringan:<sidik>'
@@ -153,12 +159,13 @@ CREATE INDEX tugas_berikutnya ON tugas_belakang (jalankan_pada) WHERE selesai_pa
 -- Hanya ditambah. Tanpa password, token, atau data kartu.
 CREATE TABLE catatan_kejadian (
   id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  pelaku_id     bigint REFERENCES pengguna (id) ON DELETE SET NULL,
+  pelaku_id     bigint REFERENCES pengguna (id) ON DELETE SET NULL,  -- tanpa index: akun disamarkan, tidak dihapus
   tindakan      text NOT NULL,
   sasaran       text NOT NULL,
   rincian       jsonb NOT NULL DEFAULT '{}',
   terjadi_pada  timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX kejadian_per_sasaran ON catatan_kejadian (tindakan, sasaran);
 
 COMMIT;
 

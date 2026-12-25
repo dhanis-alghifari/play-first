@@ -6,15 +6,23 @@ Baca ini kalau ceritanya bukan toko barang: restoran, servis, sewa, pabrik, venu
 
 Katakan terus terang di awal: permainan yang siap pakai bercerita tentang toko. Untuk usaha lain, sebagian tahap bisa dipakai langsung, dan sisanya kamu tulis dari cerita pengguna. Hasilnya diperiksa dengan pengecek yang sama. Tanyakan apakah mereka mau lanjut dengan cara itu. Jalur "Cepat jadi" belum tersedia untuk usaha lain, karena sarannya ditulis untuk toko barang.
 
+## Urutannya
+Satu langkah setiap kali. Jangan menunjukkan daftar ini ke pengguna.
+1. **Ceritanya.** Siapa yang memakai, dan apa yang paling sering mereka lakukan. Tulis kebutuhannya di SPEC.md.
+2. **Design system**, dengan [design-system-umum.md](design-system-umum.md), sebelum halaman pertama dibuat.
+3. **Database dan query cepat**, dengan [database-umum.md](database-umum.md), termasuk paling banyak tiga kejadian khas usahanya dari tabel di bawah.
+4. **Backend**: daftar pintu dan siapa yang boleh, dengan bentuk di [5-backend.md](5-backend.md), dan pengaman di [keamanan.md](keamanan.md).
+5. **Membangun**, dengan [membangun.md](membangun.md), setelah pengguna setuju.
+
 ## Yang bisa langsung dipakai
-Design system berlaku untuk semua usaha tanpa penyesuaian. Ikuti [design-system-umum.md](design-system-umum.md) sebagai pengganti tahap `design-system`, dan kerjakan sebelum halaman pertama dibuat.
+Langkah 2 dan 3 berlaku untuk semua usaha tanpa penyesuaian, dan permainannya memakai kata dari aplikasi pengguna.
 
 `backend`, `kode`, `infra`, `operasional`, dan `asisten` membahas hal yang ada di hampir semua usaha. Isi `play/toko.json` dengan layanan utamanya sebagai `produk`, misalnya "Cuci AC, 1 unit". Kejadian yang tidak cocok dilewati dengan `--hanya`.
 
 ## Yang perlu ditulis sendiri
 Kartu di `play/kebutuhan/pilah.js` juga ditulis ulang supaya sesuai usahanya, dengan bentuk data yang sama. Galeri halaman di tahap tampilan ikut kartu itu, dan kartu yang tidak punya gambar siap pakai tampil sebagai kotak isian bertuliskan judulnya. Toko yang bisa diklik untuk [uji desain](uji-orang.md) hanya cocok untuk toko barang; untuk usaha lain pakai cara tanpa halaman di panduan itu.
 
-Tahap `kebutuhan` dan `database` harus memakai masalah khas usahanya. Tulis tiga kejadian dulu mengikuti [menulis-model.md](menulis-model.md). Tanyakan, "Kejadian apa yang paling Anda takutkan?" Itu bahan terbaik.
+Kejadian khas usahanya ditulis di akhir `play/data/model.js`. Tulis paling banyak tiga dulu, mengikuti [menulis-model.md](menulis-model.md). Tanyakan, "Kejadian apa yang paling Anda takutkan?" Itu bahan terbaik.
 
 | Usaha | Pertanyaan yang membuka kejadian | Contoh kejadian |
 |---|---|---|

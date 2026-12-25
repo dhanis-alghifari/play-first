@@ -80,6 +80,7 @@ Bagian ini tidak perlu untuk mulai. Penjelasannya ada di [panduan lengkap](docs/
 - **Mendalami satu bagian.** Ada [dua belas tahap](docs/id/panduan.md#sepuluh-tahap) yang bisa dimainkan, misalnya `/play-first database`.
 - **Menguji desain dengan orang**, atau [memakai Figma](docs/id/panduan.md#tahap-desain).
 - **Membuat design system untuk aplikasi apa saja**, bukan hanya toko: [`/play-first design system`](docs/id/panduan.md#design-system-untuk-aplikasi-apa-saja).
+- **Merancang database untuk aplikasi apa saja dan menemukan query yang lambat**: [`/play-first database`](docs/id/panduan.md#database-dan-query-cepat-untuk-aplikasi-apa-saja).
 
 ## Batasannya
 

@@ -100,7 +100,7 @@ export function bukaHalaman(folder, simpanan = simpananBaru(), berkas = 'index.h
 // Bermain sampai halaman ringkasan, lalu mengembalikan teks yang akan disalin.
 export function mainSampaiSelesai(halaman, pilih) {
   for (let langkah = 0; langkah < 300; langkah += 1) {
-    if (/Ini keputusan untuk toko Anda|These are the decisions for your shop/.test(halaman.teks())) return halaman.kotakTeks().at(-1).value;
+    if (/Ini keputusan untuk (?:toko|aplikasi) Anda|These are the decisions for your (?:shop|app)/.test(halaman.teks())) return halaman.kotakTeks().at(-1).value;
     halaman.maju(pilih);
   }
   throw new Error('Permainan tidak pernah sampai ringkasan');

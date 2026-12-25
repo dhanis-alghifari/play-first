@@ -31,6 +31,14 @@ Nama tes diawali nomor dan jenisnya. Tanpa itu, hasilnya tidak bisa dicocokkan.
 - Untuk kejadian rebutan, kirim permintaannya bersamaan, bukan bergantian.
 - Kalau tes gagal, perbaiki kodenya. Tes hanya boleh diubah kalau tesnya sendiri yang salah, dan alasannya disebutkan ke pengguna.
 
+## Query diukur sebelum selesai
+Setiap kali ada query baru, jalankan tes dengan database yang mencatat semua query (`log_statement=all`), lalu:
+```sh
+node <folder skill>/scripts/query.mjs <folder proyek> cek <folder kode>
+node <folder skill>/scripts/query.mjs <folder proyek> ukur --log <file log>
+```
+Query milik tes sendiri lewat sambungan lain yang tidak dicatat, supaya yang diukur hanya query aplikasi. Contohnya `backend/alat/postgres.mjs` dan `backend/uji/bantuan.mjs` di toko kue. Cara membaca hasilnya ada di [database-umum.md](database-umum.md).
+
 ## Halaman di atas backend
 Kerjakan setelah pintu backend-nya lulus. Isi halamannya dari `rancangan/tampilan.md` dan `rancangan/frontend.md`. Kalau keduanya belum ada, misalnya di jalur Cepat jadi, tulis dulu dari keputusan `layar-*`, `galeri-*`, dan `keadaan-*` di SPEC.md.
 

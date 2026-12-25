@@ -97,6 +97,7 @@ const KASUS = [
   ['kebutuhan yang tidak ada di peta', 'PLAN.md', tanpaBaris('| FR-7 '), /FR-7 belum ada di peta kebutuhan/],
   ['peta menunjuk pintu yang tidak ada', 'rancangan/backend.md', tanpaBaris('| `POST /pesanan/{id}/bayar`'), /FR-4 menunjuk POST \/pesanan\/\{id\}\/bayar/],
   ['peta menunjuk catatan yang tidak ada', 'schema.sql', (s) => s.replace('CREATE TABLE daftar_tunggu', 'CREATE TABLE antrean'), /FR-7 menunjuk catatan daftar_tunggu/],
+  ['relasi tanpa index dan tanpa alasan', 'schema.sql', (s) => s.replace('CREATE INDEX pembayaran_per_pesanan ON pembayaran (pesanan_id);\n', ''), /pembayaran\.pesanan_id menunjuk ke pesanan, tetapi belum punya index/],
   ['password disimpan sebagai tulisan', 'schema.sql', (s) => s.replace('sandi_hash    text', 'password text'), /password harus disimpan sebagai hash/],
   ['warna yang sulit dibaca', 'rancangan/tokens.json', (s) => s.replaceAll('#27408b', '#f2c230'), /kontrasnya 1\.\d, minimal 4\.5/],
   ['warna berbeda dari keputusan', 'rancangan/tokens.json', (s) => s.replaceAll('#27408b', '#17663f'), /berbeda dari keputusan warna-utama/],

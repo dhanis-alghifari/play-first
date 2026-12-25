@@ -86,6 +86,7 @@ You do not need these parts to start. The [full guide](docs/en/guide.md) explain
 - **Learn one part in detail.** There are [twelve stages](docs/en/guide.md#the-stages) that you can play, for example `/play-first database`.
 - **Test the design with people**, or [use Figma](docs/en/guide.md#the-design-stages).
 - **Make a design system for any app**, not only a shop: [`/play-first design system`](docs/en/guide.md#design-system-for-any-app).
+- **Design a database for any app and find slow queries**: [`/play-first database`](docs/en/guide.md#database-and-fast-queries-for-any-app).
 
 ## Limits
 

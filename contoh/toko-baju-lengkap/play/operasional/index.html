@@ -360,6 +360,8 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     return g;
   }
 
+  function ribuan(angka) { return String(angka).replace(/\B(?=(\d{3})+$)/g, '.'); }
+
   function hp(k, orang, kondisi, langkah) {
     var data = k.layar(kondisi, orang) || {};
     var berikut = k.aksi[langkah];
@@ -383,7 +385,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       var garis = el('i');
       garis.style.width = Math.min(100, Math.round(b.isi / b.batas * 100)) + '%';
       isi.append(el('div', 'batang' + (b.isi > b.batas ? ' lebih' : ''),
-        el('span', '', b.nama, el('b', '', b.isi + ' dari ' + b.batas + satuan)), el('i', '', garis)));
+        el('span', '', b.nama, el('b', '', ribuan(b.isi) + ' dari ' + ribuan(b.batas) + satuan)), el('i', '', garis)));
     });
     if (data.berkas) {
       isi.append(el.apply(null, ['div', 'berkas'].concat(data.berkas.map(function (b) {
@@ -570,7 +572,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
         petunjuk(['Keputusan ini ikut tersalin di akhir bagian 2. Tekan ', tebal(M.berikutnya.teks), '.']);
         tombolLanjut(M.berikutnya.teks, function () { location.href = M.berikutnya.alamat; });
         var bagian = el('div', 'sempit');
-        bagian.append.apply(bagian, kepala('Bagian 1 selesai', 'Ini keputusan untuk toko Anda', M.berikutnya.cerita));
+        bagian.append.apply(bagian, kepala('Bagian 1 selesai', M.penutup || 'Ini keputusan untuk toko Anda', M.berikutnya.cerita));
         if (cerita) bagian.append.apply(bagian, bagianCerita(cerita));
         bagian.append(kotak, tombol('Salin bagian ini saja', 'tombol polos sela', function () { salinTeks(kotak); }));
         return [bagian];
@@ -578,7 +580,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
       petunjuk([cerita ? 'Isi dulu dengan kata Anda sendiri, lalu tekan ' : 'Tekan ', tebal('Salin keputusan saya'), cerita ? ' dan tempel ke chat.' : ', lalu tempel ke chat.']);
       tombolLanjut('Salin keputusan saya', function () { salinTeks(kotak); });
       var akhir = el('div', 'sempit');
-      akhir.append.apply(akhir, kepala('Selesai', 'Ini keputusan untuk toko Anda',
+      akhir.append.apply(akhir, kepala('Selesai', M.penutup || 'Ini keputusan untuk toko Anda',
         'Kalau ada yang ingin diganti, tekan Kembali sampai ke kejadiannya.'));
       if (cerita) akhir.append.apply(akhir, bagianCerita(cerita));
       akhir.append(kotak);

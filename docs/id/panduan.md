@@ -158,6 +158,27 @@ Ini berlaku untuk HTML dan CSS biasa, juga Tailwind CSS versi 4. Kalau aplikasin
 
 Contoh yang bukan toko: [halaman pesan jam servis AC](../../contoh/jadwal-servis). Halaman itu tidak mengirim pesanan sungguhan.
 
+## Database dan query cepat untuk aplikasi apa saja
+
+Bagian ini juga berlaku untuk aplikasi apa pun yang menyimpan data.
+
+```text
+/play-first database
+```
+
+Aplikasi biasanya cepat di hari pertama, karena datanya sedikit. Kamu melihat dulu apa yang terjadi setelah datanya 100.000 baris.
+
+![Daftar milik Ani di aplikasi booking. Database membaca 100.000 baris untuk mendapat 12](data.png)
+
+1. Mainkan tujuh kejadian: tiga supaya datanya tetap benar, empat supaya tetap cepat. Kata-katanya mengikuti jenis aplikasimu.
+2. Claude menyusun catatan dan hubungannya dari ceritamu.
+3. Skrip menolak hubungan antarcatatan yang tidak punya index, kecuali alasannya ditulis.
+4. Skrip lain mengisi database sementara dengan data palsu, menjalankan setiap query, lalu menolak yang membaca jauh lebih banyak daripada yang dipakai. Database aslimu tidak disentuh.
+
+Di toko kue, cara ini menemukan pencarian yang membaca seluruh tabel, padahal semua tesnya lulus. Sekarang [87 query-nya sudah diukur](../../contoh/toko-kue/rancangan/hasil-query.md): 86 lulus, dan satu membaca banyak dengan alasan tertulis. Contoh yang bukan toko: [jadwal servis AC](../../contoh/jadwal-servis/rancangan/hasil-query.md).
+
+Pengukurannya perlu PostgreSQL di komputermu. Database lain belum didukung.
+
 ## Bagaimana rancangannya diperiksa
 
 Setiap kejadian dijalankan dua kali. Tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Setelah itu seluruh rancangan dicocokkan: setiap kebutuhan harus punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada. Yang tertinggal ditolak, lengkap dengan alasannya.
@@ -224,11 +245,12 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 
 ## Semua batasannya
 
-- Permainan yang siap pakai bercerita tentang toko, kecuali halaman design system yang berlaku untuk aplikasi apa saja. Tokonya boleh punya stok, boleh juga membuat barangnya setelah dipesan. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](../../skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
+- Permainan yang siap pakai bercerita tentang toko, kecuali halaman design system dan database yang berlaku untuk aplikasi apa saja. Tokonya boleh punya stok, boleh juga membuat barangnya setelah dipesan. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](../../skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
 - Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan. Skrip hasil uji membaca nama tesnya, jadi ia tidak tahu apakah isi tesnya bagus.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
 - Uji desain memakai toko contoh di satu layar. Gunanya menunjukkan di mana orang bingung, bukan mengukur kecepatan atau kesalahan aplikasi asli.
+- Pengukur query menghitung baris yang dibaca dengan data palsu. Ia tidak mengukur banyak orang yang memakai bersamaan, dan hanya mendukung PostgreSQL.
 - Galerinya berupa gambar kasar, bukan desain visual yang sudah jadi.
 - Langkah Figma perlu akun Figma, dan impor variabelnya perlu paket berbayar atau Education. Yang sudah diuji adalah bentuk filenya, belum seluruh langkahnya di aplikasi Figma. Tanpa Figma, design system tetap selesai dalam bentuk file.
 

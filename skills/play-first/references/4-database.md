@@ -41,11 +41,13 @@ Yang ditulis di "Terhubung ke" harus nama catatan yang ada di tabel itu, dan set
 - Produk dihapus halus (`dihapus_pada`).
 - Setiap pesanan punya pemilik.
 - Password hanya sebagai hash.
-- Indeks untuk yang sering dicari: pemilik pesanan, status dan waktu, nama barang. Jangan menambah indeks tanpa alasan.
+- Indeks untuk setiap kolom yang menunjuk ke catatan lain, dan untuk yang sering dicari: pemilik pesanan, status dan waktu, nama barang. Kalau relasinya sengaja tidak diberi indeks, tulis alasannya di baris itu: `-- tanpa index: ...`. Pengecek menolak yang kosong tanpa alasan. Jangan menambah indeks yang tidak dipakai.
 - Nomor yang terlihat pembeli tidak mudah ditebak (misalnya UUID), walaupun hak akses tetap dicek backend.
 - Perubahan berikutnya ditulis sebagai migrasi.
 
 Untuk pertumbuhan data, tulis perkiraan jumlah barang dan pesanan dalam satu tahun menurut pengguna. Jangan merancang untuk jutaan pembeli kalau tokonya baru mulai; cukup pastikan tidak ada yang harus dibongkar ulang.
+
+**rancangan/query.sql**, berisi query untuk rak, pesanan saya, dan daftar pesanan penjual. Ukur dengan data banyak sesuai bagian 5 sampai 7 [database-umum.md](database-umum.md). Kalau PostgreSQL belum ada, tulis BELUM DIUJI dan ukur saat membangun. Kalau pengguna ingin melihat kenapa aplikasi menjadi lambat, tawarkan `siapkan.mjs <folder proyek> data --hanya cepat-berulang,cepat-halaman,cepat-laporan`.
 
 ## Selesai kalau
 Pengecek menerima semua kejadian dan peta catatannya, dan pengguna bisa menjelaskan kenapa stok dicek lagi saat membayar.

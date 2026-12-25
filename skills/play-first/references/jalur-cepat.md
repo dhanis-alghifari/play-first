@@ -40,6 +40,8 @@ Lalu tanya satu hal: setuju mulai membangun, atau ada yang mau diganti? Kalau pe
 
 Design system belum ditulis di jalur ini. Saat membangun, buat dari keputusannya dengan `gaya.mjs <folder proyek> mulai` sebelum membuat halaman pertama, sesuai [membangun.md](membangun.md).
 
+Query juga belum diukur di jalur ini. Saat membangun, ukur sesuai [membangun.md](membangun.md) sebelum bilang selesai.
+
 Saat membangun, setiap baris di `rancangan/uji.md` dan setiap kejadian menjadi tes. Pengguna belum memainkannya, jadi tunjukkan hasil tesnya sebelum bilang selesai.
 
 ## Pindah jalur

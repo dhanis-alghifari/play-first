@@ -1,6 +1,6 @@
 ---
 name: play-first
-description: Memandu pemula dari ide toko online sampai rancangan yang siap dibangun. Pengguna memainkan dulu lima kejadian yang paling berisiko, memilih aturannya, lalu Claude melengkapi rancangan dan memeriksanya. Tahap lain dan design system untuk aplikasi apa saja tersedia kalau diminta.
+description: Memandu pemula dari ide toko online sampai rancangan yang siap dibangun. Pengguna memainkan dulu lima kejadian yang paling berisiko, memilih aturannya, lalu Claude melengkapi rancangan dan memeriksanya. Tahap lain, serta design system, database, dan query cepat untuk aplikasi apa saja, tersedia kalau diminta.
 argument-hint: "[cerita toko, atau cek]"
 disable-model-invocation: true
 ---
@@ -40,8 +40,9 @@ Lihat isi folder proyek, lalu ambil baris pertama yang cocok:
 |---|---|
 | Pengguna mengetik `cek` | Jalankan pengecek dan jelaskan hasilnya |
 | Pengguna mengetik `design system`, atau ingin membuat atau merapikan tampilan aplikasi yang bukan toko | Ikuti [design-system-umum.md](references/design-system-umum.md). Tidak perlu tahap lain |
+| Aplikasinya bukan toko dan pengguna mengetik `database`, atau aplikasi apa pun yang datanya sudah banyak dan terasa lambat | Ikuti [database-umum.md](references/database-umum.md). Tidak perlu tahap lain |
 | Pengguna menyebut nama tahap | Langsung ke tahap itu dengan [per-tahap.md](references/per-tahap.md). Kalau tahap sebelumnya belum ada, sebutkan akibatnya dalam satu kalimat dan biarkan pengguna memilih |
-| SPEC.md berisi `gaya-aplikasi`, tanpa tahap lain | Proyek ini hanya memakai design system. Jalankan `gaya.mjs cek` pada folder tampilannya, bukan pengecek rancangan |
+| SPEC.md hanya berisi keputusan `gaya-`, `data-`, atau `cepat-`, tanpa tahap toko | Proyek ini bukan toko. Jalankan `gaya.mjs cek` pada folder tampilannya, dan `query.mjs cek` kalau ada schema.sql, bukan pengecek rancangan. Lanjut sesuai urutan di [usaha-lain.md](references/usaha-lain.md) |
 | SPEC.md sudah ada, dari play-first | Jangan mulai dari awal. Jalankan pengecek rancangan, lalu tunjukkan tiga daftar pendek: sudah ada, wajib aman, perlu diputuskan. Lanjut sesuai baris `- jalur: ...` di SPEC.md. Kalau tidak ada, lanjut dari tahap yang belum selesai |
 | Selain itu | Langsung ke jalan utama di bawah. Kalau ada SPEC.md buatan sendiri, baca sebagai cerita pengguna, dan jangan menghapus isinya |
 
@@ -66,6 +67,9 @@ Tawarkan **satu** saja setiap kali, setelah pekerjaan yang sedang berjalan seles
 
 ## Tampilan selalu mulai dari design system
 Halaman pertama disusun setelah `rancangan/tokens.json` dan `rancangan/design-system.md` ada. Untuk toko, buat dari keputusan yang sudah ada dengan `gaya.mjs <folder proyek> mulai`. Setelah itu, setiap komponen dicari dulu di sana. Yang belum ada ditambahkan dulu, baru dipakai.
+
+## Query selalu diukur
+Query yang belum diukur dengan data banyak belum selesai. Ini berlaku untuk toko dan aplikasi lain. Caranya di bagian 5 sampai 8 [database-umum.md](references/database-umum.md).
 
 ## Aturan yang tidak bisa dimatikan
 - Pesanan hanya bisa dibuka oleh yang berhak.

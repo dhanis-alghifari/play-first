@@ -1,6 +1,6 @@
 // Menyalakan PostgreSQL sementara di laptop, supaya latihan dan tes tidak pernah menyentuh database asli.
 import { execFileSync } from 'node:child_process';
-import { chownSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { chownSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -14,7 +14,8 @@ export function folderPostgres() {
   return ada;
 }
 // data: folder yang disimpan untuk latihan. Tanpa itu, semuanya hilang saat berhenti.
-export function nyalakanPostgres({ data, cepat = false } = {}) {
+// catat: file tempat semua query disalin, untuk diukur dengan query.mjs dari play-first.
+export function nyalakanPostgres({ data, cepat = false, catat } = {}) {
   const bin = folderPostgres();
   const sementara = mkdtempSync(join(tmpdir(), 'kue-'));
   const isi = data ?? join(sementara, 'data');
@@ -29,12 +30,13 @@ export function nyalakanPostgres({ data, cepat = false } = {}) {
     pg('initdb', '-D', isi, '-U', 'toko', '--auth=trust', '-E', 'UTF8', '--locale=C');
   }
   // Hanya bisa dibuka lewat file di laptop ini, tidak lewat jaringan.
-  const pilihan = `-c listen_addresses= -k ${sementara} -c max_connections=200${cepat ? ' -c fsync=off -c synchronous_commit=off' : ''}`;
+  const pilihan = `-c listen_addresses= -k ${sementara} -c max_connections=200${cepat ? ' -c fsync=off -c synchronous_commit=off' : ''}${catat ? ' -c log_statement=all' : ''}`;
   pg('pg_ctl', '-D', isi, '-w', '-l', join(sementara, 'log'), '-o', pilihan, 'start');
   return {
     alamat: (nama) => `postgresql://toko@${encodeURIComponent(sementara)}/${nama}`,
     berhenti() {
       pg('pg_ctl', '-D', isi, '-w', '-m', 'fast', 'stop');
+      if (catat) copyFileSync(join(sementara, 'log'), catat);
       rmSync(sementara, { recursive: true, force: true });
     },
   };

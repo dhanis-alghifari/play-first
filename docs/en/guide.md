@@ -167,6 +167,27 @@ This works with plain HTML and CSS, and with Tailwind CSS version 4. If you alre
 
 See an example that is not a shop: [a booking page for an AC service](../../contoh/jadwal-servis). The page is in Indonesian, and it does not send real bookings.
 
+## Database and fast queries for any app
+
+You can also use this part for any app that keeps data.
+
+```text
+/play-first database
+```
+
+An app is usually fast on day one, because it has little data. First, you see what happens with 100,000 rows.
+
+![Ani's list in a booking app. The database reads 100,000 rows to get 12](data.png)
+
+1. Play seven incidents. Three keep the data correct, and four keep the app fast. The words agree with your type of app.
+2. Claude makes the records and their connections from your story.
+3. A script rejects a connection that has no index, unless you write the reason.
+4. A second script fills a temporary database with false data and runs each query. It rejects a query that reads much more than it uses. It does not touch your real database.
+
+In the cake shop, this found searches that read a full table, although all the tests passed. Now [all 87 queries are measured](../../contoh/toko-kue/rancangan/hasil-query.md): 86 pass, and one reads many rows for a written reason. See an example that is not a shop: [an AC service schedule](../../contoh/jadwal-servis/rancangan/hasil-query.md).
+
+To measure, you need PostgreSQL on your computer. Other databases are not supported.
+
 ## Three tests for each requirement
 
 Before you build, each requirement gets three cases. In "Learn step by step", you play all of them. In "Quick start", Claude writes them and must make them into tests when it builds the app. This includes the requirements about speed, security, and backups.
@@ -225,10 +246,11 @@ See these shop examples: a [clothes shop](../../contoh/toko-baju-lengkap) with a
 
 ## All the limits
 
-- The ready-made games are about shops, but the design system page is for all types of app. The shop can have stock, or it can make each product after the order. For a different business, Claude writes new incidents from your story. This function is less mature.
+- The ready-made games are about shops, but the design system page and the database page are for all types of app. The shop can have stock, or it can make each product after the order. For a different business, Claude writes new incidents from your story. This function is less mature.
 - The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app. The result script reads the names of the tests. It cannot know if a test is good.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 - The design test uses an example shop on one screen. It shows where people are confused. It does not measure the speed or the errors of the real app.
+- The query script counts the rows that each query reads in false data. It does not measure many users at the same time. It supports only PostgreSQL.
 - The gallery shows simple drawings. It is not a finished visual design.
 - The Figma steps need a Figma account. The variable import needs a paid or Education plan. We tested the file formats, but not the full procedure in the Figma app.
 

@@ -26,7 +26,9 @@ const dengarkan = (server) => new Promise((siap) => { server.listen(0, '127.0.0.
 
 export async function siapkanToko({ database, mulai = '2026-12-24T03:00:00Z', layananLama, layar = false } = {}) {
   const nama = database ?? await databaseBaru();
-  const pool = bukaData(alamatDatabase(nama));
+  const poolToko = bukaData(alamatDatabase(nama));
+  // Query milik tes lewat sambungan sendiri yang tidak dicatat, supaya yang diukur hanya query toko.
+  const pool = bukaData(`${alamatDatabase(nama)}?options=-c%20log_statement%3Dnone`);
   await migrasi(pool);
   const folder = mkdtempSync(join(tmpdir(), 'kue-foto-'));
   let kini = new Date(mulai);
@@ -39,7 +41,7 @@ export async function siapkanToko({ database, mulai = '2026-12-24T03:00:00Z', la
   layanan.alamat ??= await dengarkan(layanan.server);
   const log = [];
   const { app, server, kerjakan } = buatToko({
-    pool, jam, rahasia: RAHASIA, folderFoto: folder, kontak: 'WhatsApp 0800-000-000', lewatProxy: !layar, tanpaHttps: layar, alamatToko: 'https://toko.contoh.test',
+    pool: poolToko, jam, rahasia: RAHASIA, folderFoto: folder, kontak: 'WhatsApp 0800-000-000', lewatProxy: !layar, tanpaHttps: layar, alamatToko: 'https://toko.contoh.test',
     pembayaran: layananPembayaran({ alamat: layanan.alamat, kunciServer, batasWaktu: 3000 }),
     email: { async kirim(s) { if (surat.mati) throw new Error('layanan email mati'); kotakSurat.push(s); } },
     log: (nomor, galat) => log.push({ nomor, galat }),
@@ -109,7 +111,7 @@ export async function siapkanToko({ database, mulai = '2026-12-24T03:00:00Z', la
     async tutup({ denganLayanan = true } = {}) {
       server.close(); server.closeAllConnections();
       if (denganLayanan) { layanan.server.close(); layanan.server.closeAllConnections(); }
-      await pool.end();
+      await Promise.all([poolToko.end(), pool.end()]);
       rmSync(folder, { recursive: true, force: true });
     },
   };

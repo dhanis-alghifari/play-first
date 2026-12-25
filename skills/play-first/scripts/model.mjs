@@ -69,6 +69,39 @@ export function bacaToko(folder) {
   return { ...toko, warna: toko.warna.toLowerCase() };
 }
 
+// Aplikasi apa saja, bukan hanya toko. Dipakai permainan database umum. Kalau play/toko.json ada, tokonya yang dipakai.
+export const JENIS_APLIKASI = ['toko', 'jadwal', 'kerja', 'perkenalan', 'kelas', 'lain'];
+const KATA_APLIKASI = ['benda', 'satu', 'ambil', 'induk', 'namaInduk'];
+export function bacaAplikasi(folder) {
+  const lokasi = join(folder, 'play', 'aplikasi.json');
+  if (!existsSync(lokasi)) {
+    if (!existsSync(join(folder, 'play', 'toko.json'))) {
+      throw new Salah(`play/aplikasi.json belum ada. Tulis dulu sesuai cerita pengguna, dengan bentuk seperti ini:\n${JSON.stringify({ nama: 'Servis Sejuk', warna: '#17663f', jenis: 'jadwal' }, null, 2)}\njenis: ${JENIS_APLIKASI.join(', ')}`);
+    }
+    const toko = bacaToko(folder);
+    return { nama: toko.nama, warna: toko.warna, bahasa: toko.bahasa, jenis: 'toko', kata: { satu: toko.produk.nama, namaInduk: toko.produkLain[0].nama } };
+  }
+  let isi;
+  try {
+    isi = JSON.parse(readFileSync(lokasi, 'utf8'));
+  } catch (error) {
+    throw new Salah(`play/aplikasi.json tidak bisa dibaca: ${error.message}`);
+  }
+  const salah = [];
+  const pendek = (x) => typeof x === 'string' && x.trim() && x.length <= 40 && !/[<>&]/.test(x);
+  if (typeof isi?.nama !== 'string' || !isi.nama.trim()) salah.push('nama aplikasi harus diisi');
+  if (!/^#[0-9a-f]{6}$/i.test(isi?.warna ?? '')) salah.push('warna harus seperti "#17663f"');
+  else if (kontrasDenganPutih(isi.warna) < 4.5) salah.push(`warna ${isi.warna} terlalu terang untuk tulisan putih, pilih yang lebih gelap`);
+  if (!JENIS_APLIKASI.includes(isi?.jenis)) salah.push(`jenis harus salah satu dari: ${JENIS_APLIKASI.join(', ')}`);
+  if (isi?.bahasa !== undefined && !['id', 'en'].includes(isi.bahasa)) salah.push('bahasa harus "id" atau "en"');
+  for (const [nama, kata] of Object.entries(isi?.kata ?? {})) {
+    if (!KATA_APLIKASI.includes(nama)) salah.push(`kata.${nama} tidak dikenal. Yang ada: ${KATA_APLIKASI.join(', ')}`);
+    else if (!pendek(kata)) salah.push(`kata.${nama} harus tulisan pendek, paling panjang 40 huruf`);
+  }
+  if (salah.length) throw new Salah(`play/aplikasi.json perlu diperbaiki:\n- ${salah.join('\n- ')}`);
+  return { ...isi, warna: isi.warna.toLowerCase() };
+}
+
 // model.js adalah skrip biasa. Isinya dijalankan di ruang terpisah hanya untuk membaca ID.
 export function bacaModel(lokasi) {
   const konteks = vm.createContext({});
@@ -87,6 +120,17 @@ export function buatModel(toko, tahap, { hanya, isi = tahap.id, nama = NAMA_UTAM
   const saring = hanya
     ? `\n  var HANYA = ${JSON.stringify(hanya)};\n  PlayModel.kejadian = PlayModel.kejadian.filter(function (k) { return HANYA.indexOf(k.id) >= 0; });\n`
     : '';
+  if (tahap.umum) {
+    return `// Database untuk ${JSON.stringify(toko.nama)}. Dibuat oleh siapkan.mjs, boleh disesuaikan dengan cerita aplikasinya.
+// Jangan mengganti ID yang sudah pernah diputuskan pengguna.
+(function () {
+  'use strict';
+  var APLIKASI = ${JSON.stringify(toko, null, 2).replaceAll('\n', '\n  ')};
+
+${aset('data.js')}${saring}${tahap.peta ? `\n  globalThis.${nama}.peta = '../peta.html';` : ''}
+})();
+`;
+  }
   return `// Tahap ${tahap.nama} untuk ${JSON.stringify(toko.nama)}. Dibuat oleh siapkan.mjs, boleh disesuaikan dengan cerita toko.
 // Jangan mengganti ID yang sudah pernah diputuskan pengguna.
 (function () {

@@ -82,7 +82,7 @@ CREATE INDEX pesanan_kedaluwarsa ON pesanan (bayar_sebelum)
 CREATE TABLE isi_pesanan (
   id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   pesanan_id        bigint NOT NULL REFERENCES pesanan (id) ON DELETE RESTRICT,
-  ukuran_produk_id  bigint NOT NULL REFERENCES ukuran_produk (id) ON DELETE RESTRICT,
+  ukuran_produk_id  bigint NOT NULL REFERENCES ukuran_produk (id) ON DELETE RESTRICT,  -- tanpa index: ukuran tidak pernah dihapus, dan isi pesanan dicari lewat pesanannya
   nama_produk       text NOT NULL,
   ukuran            text NOT NULL,
   harga             bigint NOT NULL CHECK (harga > 0),
@@ -102,6 +102,7 @@ CREATE TABLE pembayaran (
                     CHECK (status IN ('menunggu', 'berhasil', 'gagal', 'masuk_terlambat')),
   dibuat_pada       timestamptz NOT NULL DEFAULT now()
 );
+CREATE INDEX pembayaran_per_pesanan ON pembayaran (pesanan_id);
 CREATE UNIQUE INDEX satu_pembayaran_aktif ON pembayaran (pesanan_id)
   WHERE status IN ('menunggu', 'berhasil');
 
@@ -116,7 +117,7 @@ CREATE TABLE pengembalian_uang (
 
 CREATE TABLE kabar_pembayaran (
   id_kabar        text PRIMARY KEY,  -- ID dari layanan pembayaran
-  pembayaran_id   bigint NOT NULL REFERENCES pembayaran (id) ON DELETE RESTRICT,
+  pembayaran_id   bigint NOT NULL REFERENCES pembayaran (id) ON DELETE RESTRICT,  -- tanpa index: kabar hanya dicari lewat id kabarnya
   jenis           text NOT NULL,
   diterima_pada   timestamptz NOT NULL DEFAULT now()
 );
@@ -128,6 +129,8 @@ CREATE TABLE daftar_tunggu (
   dibuat_pada       timestamptz NOT NULL DEFAULT now(),
   dikabari_pada     timestamptz
 );
+CREATE INDEX daftar_tunggu_per_pengguna ON daftar_tunggu (pengguna_id);
+CREATE INDEX daftar_tunggu_per_ukuran_produk ON daftar_tunggu (ukuran_produk_id);
 CREATE UNIQUE INDEX satu_tunggu_aktif ON daftar_tunggu (pengguna_id, ukuran_produk_id)
   WHERE dikabari_pada IS NULL;
 
@@ -142,6 +145,7 @@ CREATE TABLE permintaan_tukar (
   CHECK ((status = 'menunggu') = (dijawab_pada IS NULL)),
   CHECK (status <> 'ditolak' OR jawaban IS NOT NULL)
 );
+CREATE INDEX permintaan_tukar_per_isi_pesanan ON permintaan_tukar (isi_pesanan_id);
 CREATE UNIQUE INDEX satu_tukar_menunggu ON permintaan_tukar (isi_pesanan_id) WHERE status = 'menunggu';
 
 -- Akun. Token asli hanya ada di cookie atau email; yang disimpan sidiknya (SHA-256).
@@ -159,6 +163,7 @@ CREATE TABLE tautan_sekali_pakai (
   berakhir_pada  timestamptz NOT NULL,
   dipakai_pada   timestamptz
 );
+CREATE INDEX tautan_sekali_pakai_per_pengguna ON tautan_sekali_pakai (pengguna_id);
 
 -- kunci: 'akun:<sidik email>' atau 'jaringan:<sidik alamat>'. Dihapus setelah 24 jam.
 CREATE TABLE percobaan_masuk (
@@ -185,7 +190,7 @@ CREATE INDEX tugas_berikutnya ON tugas_belakang (jalankan_pada)
 -- Hanya ditambah. Tanpa password, token, atau data kartu.
 CREATE TABLE catatan_kejadian (
   id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  pelaku_id    bigint REFERENCES pengguna (id) ON DELETE SET NULL,
+  pelaku_id    bigint REFERENCES pengguna (id) ON DELETE SET NULL,  -- tanpa index: akun disamarkan, tidak dihapus
   tindakan     text NOT NULL,
   sasaran      text NOT NULL,
   rincian      jsonb NOT NULL DEFAULT '{}',
@@ -211,17 +216,18 @@ CREATE TABLE penjualan_kios (
   total            bigint NOT NULL CHECK (total > 0),
   status           text NOT NULL DEFAULT 'terjual' CHECK (status IN ('terjual', 'batal')),
   alasan_batal     text,
-  disetujui_oleh   bigint REFERENCES staf (id) ON DELETE RESTRICT,
+  disetujui_oleh   bigint REFERENCES staf (id) ON DELETE RESTRICT,  -- tanpa index: staf hanya dinonaktifkan, tidak dihapus
   dijual_pada      timestamptz NOT NULL,  -- jam di tablet
   diterima_pada    timestamptz NOT NULL DEFAULT now(),
   CHECK (status = 'terjual' OR (alasan_batal IS NOT NULL AND disetujui_oleh IS NOT NULL)),
   CHECK (disetujui_oleh IS NULL OR disetujui_oleh <> kasir_id)
 );
+CREATE INDEX penjualan_kios_per_kasir ON penjualan_kios (kasir_id, dijual_pada DESC);
 CREATE INDEX penjualan_per_hari ON penjualan_kios (dijual_pada DESC);
 
 CREATE TABLE isi_penjualan_kios (
   penjualan_id      uuid NOT NULL REFERENCES penjualan_kios (id) ON DELETE RESTRICT,
-  ukuran_produk_id  bigint NOT NULL REFERENCES ukuran_produk (id) ON DELETE RESTRICT,
+  ukuran_produk_id  bigint NOT NULL REFERENCES ukuran_produk (id) ON DELETE RESTRICT,  -- tanpa index: ukuran tidak pernah dihapus, dan isinya dicari lewat penjualannya
   nama_produk       text NOT NULL,
   ukuran            text NOT NULL,
   harga             bigint NOT NULL CHECK (harga > 0),
@@ -239,8 +245,8 @@ CREATE TABLE mutasi_stok (
   foto_url          text,
   -- Rujukan ke asalnya, misalnya 'pesanan:101'. Satu asal hanya mengubah satu ukuran sekali.
   asal              text NOT NULL,
-  staf_id           bigint REFERENCES staf (id) ON DELETE RESTRICT,
-  pengguna_id       bigint REFERENCES pengguna (id) ON DELETE SET NULL,
+  staf_id           bigint REFERENCES staf (id) ON DELETE RESTRICT,  -- tanpa index: staf hanya dinonaktifkan, tidak dihapus
+  pengguna_id       bigint REFERENCES pengguna (id) ON DELETE SET NULL,  -- tanpa index: akun disamarkan, tidak dihapus
   terjadi_pada      timestamptz NOT NULL DEFAULT now(),
   UNIQUE (ukuran_produk_id, jenis, asal),
   CHECK (jenis NOT IN ('rusak', 'koreksi') OR (alasan IS NOT NULL AND foto_url IS NOT NULL))
@@ -255,6 +261,7 @@ CREATE TABLE pengantaran (
   sampai_pada   timestamptz,
   CHECK (sampai_pada IS NULL OR (foto_url IS NOT NULL AND lokasi IS NOT NULL))
 );
+CREATE INDEX pengantaran_per_kurir ON pengantaran (kurir_id);
 
 -- Asisten AI. pemegang menentukan siapa yang boleh membalas.
 CREATE TABLE percakapan (
@@ -283,12 +290,13 @@ CREATE TABLE usulan_asisten (
   percakapan_id    bigint REFERENCES percakapan (id) ON DELETE SET NULL,
   isi              jsonb NOT NULL,
   status           text NOT NULL DEFAULT 'menunggu' CHECK (status IN ('menunggu', 'disetujui', 'ditolak')),
-  diputuskan_oleh  bigint REFERENCES pengguna (id) ON DELETE RESTRICT,
+  diputuskan_oleh  bigint REFERENCES pengguna (id) ON DELETE RESTRICT,  -- tanpa index: akun disamarkan, tidak dihapus
   diputuskan_pada  timestamptz,
   dibuat_pada      timestamptz NOT NULL DEFAULT now(),
   CHECK ((status = 'menunggu') = (diputuskan_oleh IS NULL)),
   CHECK ((status = 'menunggu') = (diputuskan_pada IS NULL))
 );
+CREATE INDEX usulan_asisten_per_percakapan ON usulan_asisten (percakapan_id);
 
 CREATE TABLE tugas_terjadwal (
   nama          text NOT NULL,

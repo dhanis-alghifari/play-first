@@ -20,6 +20,7 @@ import { bacaToko, daftarId } from './model.mjs';
 import { belumDicatat, keputusan, wajibSekarang } from './saran.mjs';
 import { COBA_DULU, NAMA_UTAMA, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
 import { bacaKasus, belumDimainkan, cekKasus, daftarKebutuhan, kosong, tabel } from './uji.mjs';
+import { jelaskanRelasi, relasiTanpaIndex } from './relasi.mjs';
 
 const CHECK_PLAY = fileURLToPath(new URL('./check-play.mjs', import.meta.url));
 
@@ -171,6 +172,7 @@ function cekDatabase({ folder, spec, plan, sql }) {
   if (sql === null) return [...masalah, 'schema.sql belum ada'];
   if (!namaTabelSql(sql).size) masalah.push('schema.sql belum berisi catatan apa pun');
   if (/\b(?:password|sandi|kata_sandi)\s+(?:text|varchar|char)/i.test(sql)) masalah.push('schema.sql: password harus disimpan sebagai hash, misalnya kolom sandi_hash');
+  masalah.push(...relasiTanpaIndex(sql).map(jelaskanRelasi));
   return masalah;
 }
 

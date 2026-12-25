@@ -1,5 +1,5 @@
 // Menyiapkan halaman permainan untuk satu atau beberapa tahap.
-// Pakai: node siapkan.mjs <folder proyek> <cepat|saran|tahap|gaya|uji|uji-orang|semua|aturan-ai> [--hanya id,id]
+// Pakai: node siapkan.mjs <folder proyek> <cepat|saran|tahap|gaya|data|uji|uji-orang|semua|aturan-ai> [--hanya id,id]
 //
 // Isi toko dibaca dari <folder proyek>/play/toko.json. Untuk setiap tahap ditulis
 // index.html (mesin, selalu diperbarui) dan model.js (isi toko, tidak pernah ditimpa).
@@ -9,6 +9,7 @@
 // uji membuat play/uji/ dari SPEC.md dan rancangan/uji.md, ditulis ulang setiap kali.
 // uji-orang membuat play/orang/, yaitu toko yang bisa diklik untuk dicoba orang lain.
 // gaya membuat play/gaya/, permainan design system untuk aplikasi apa saja. Tidak membutuhkan toko.json.
+// data membuat play/data/, permainan database dan query cepat untuk aplikasi apa saja. Isinya dari play/aplikasi.json, atau dari toko.json.
 // --hanya memilih sebagian kejadian. Menjalankannya lagi hanya bisa menambah kejadian.
 // play/peta.html (daftar semua tahap) dan play/bahasa.js (Indonesia dan Inggris) ditulis ulang setiap kali.
 // Kode keluar 0 = siap, 1 = ada yang harus diperbaiki.
@@ -16,7 +17,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
-import { ASET, Salah, bacaModel, bacaToko, buatModel, buatModelCepat, daftarId } from './model.mjs';
+import { ASET, Salah, bacaAplikasi, bacaModel, bacaToko, buatModel, buatModelCepat, daftarId } from './model.mjs';
 import { saranBelumDicatat } from './saran.mjs';
 import { NAMA_LANJUTAN, TAHAP, folderTahap } from './tahap.mjs';
 import { JENIS, bacaKasus, cekKasus, daftarKebutuhan, kodeKebutuhan } from './uji.mjs';
@@ -165,6 +166,15 @@ function siapkanGaya(folder) {
   tulisBahasa(folder, existsSync(join(folder, 'play', 'toko.json')) ? bacaToko(folder).bahasa : undefined);
   return ['play/gaya/index.html siap dimainkan'];
 }
+// Database untuk aplikasi apa saja. Bukan salah satu tahap toko, jadi tidak dihitung di peta.
+function siapkanData(folder, hanya) {
+  const aplikasi = bacaAplikasi(folder);
+  const punyaToko = existsSync(join(folder, 'play', 'toko.json'));
+  const laporan = siapkanTahap(folder, aplikasi, { id: 'data', nama: 'Database', mesin: 'index.html', umum: true, peta: punyaToko }, hanya);
+  if (punyaToko) tulisPeta(folder, bacaToko(folder));
+  else tulisBahasa(folder, aplikasi.bahasa);
+  return [laporan];
+}
 
 // Aturan AI dan pengaman untuk proyek pengguna. File yang sudah ada tidak pernah ditimpa.
 const PROYEK = [
@@ -185,7 +195,7 @@ function siapkanAturan(folder) {
 }
 
 function utama([folder, tujuan, ...sisa]) {
-  const pilihan = ['cepat', 'saran', 'semua', 'uji', 'uji-orang', 'aturan-ai', 'gaya', ...TAHAP.map((t) => t.id)];
+  const pilihan = ['cepat', 'saran', 'semua', 'uji', 'uji-orang', 'aturan-ai', 'gaya', 'data', ...TAHAP.map((t) => t.id)];
   if (!folder || !pilihan.includes(tujuan)) {
     throw new Salah(`Pakai: node siapkan.mjs <folder proyek> <tahap> [--hanya id,id]\nTahap: ${pilihan.join(', ')}`);
   }
@@ -197,6 +207,7 @@ function utama([folder, tujuan, ...sisa]) {
     if (hanya) throw new Salah('--hanya tidak berlaku untuk gaya');
     return siapkanGaya(folder);
   }
+  if (tujuan === 'data') return siapkanData(folder, hanya);
   const toko = bacaToko(folder);
   const halaman = { cepat: siapkanCepat, uji: siapkanUji, 'uji-orang': siapkanOrang }[tujuan];
   if (hanya && (halaman || tujuan === 'saran')) throw new Salah(`--hanya tidak berlaku untuk ${tujuan}`);
