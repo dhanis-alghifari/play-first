@@ -206,6 +206,28 @@ Di toko kue, cara ini menemukan pencarian yang membaca seluruh tabel, padahal se
 
 Pengukurannya perlu PostgreSQL di komputermu. Database lain belum didukung.
 
+## Susunan kode untuk aplikasi apa saja
+
+Kode yang ditaruh asal tetap jalan di hari pertama. Beberapa bulan kemudian, satu aturan tertulis di tiga tempat, dan mengubah satu fitur merusak fitur lain. Jadi susunannya ikut dirancang, tanpa pertanyaan tambahan untukmu.
+
+1. Kalau kamu sudah punya kode, Claude mengikuti bahasa dan foldernya. Kalau belum, sarannya TypeScript.
+2. Ukurannya mengikuti aplikasimu: kecil untuk paling banyak tiga fitur tanpa uang, sedang, atau besar mulai sembilan fitur.
+3. Setiap aturan dari ceritamu mendapat satu tempat di kode, tertulis di `rancangan/struktur-kode.md`.
+4. Saat membangun, sebuah skrip menolak kode yang melewati batasnya. Contohnya halaman yang langsung memanggil database, atau satu fitur yang mengambil isi dalam fitur lain.
+
+| Bahasa | Kerangka yang punya susunan awal |
+| --- | --- |
+| TypeScript | Fastify, Next.js, NestJS |
+| Python | FastAPI, Django |
+| Go | Pustaka bawaan |
+| PHP | Laravel |
+| Java | Spring Boot |
+| Rust | axum |
+
+Aturan untuk AI juga memuat SOLID, YAGNI, KISS, dan DRY, dan JavaScript selalu ditulis dengan TypeScript. Supaya hemat, Claude hanya membaca satu panduan inti dan satu lembar bahasa.
+
+Di toko kue, skrip ini menemukan dua query yang ditulis langsung di daftar pintunya, padahal semua tesnya lulus. Keduanya [sudah dipindahkan](../../contoh/toko-kue/rancangan/struktur-kode.md). Toko kue dan halaman contoh servis AC masih JavaScript, karena dibuat sebelum aturan ini.
+
 ## Bagaimana rancangannya diperiksa
 
 Setiap kejadian dijalankan dua kali. Tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Setelah itu seluruh rancangan dicocokkan: setiap kebutuhan harus punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada. Yang tertinggal ditolak, lengkap dengan alasannya.
@@ -280,6 +302,7 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
 - Uji desain memakai toko contoh di satu layar. Gunanya menunjukkan di mana orang bingung, bukan mengukur kecepatan atau kesalahan aplikasi asli.
 - Pengukur query menghitung baris yang dibaca dengan data palsu. Ia tidak mengukur banyak orang yang memakai bersamaan, dan hanya mendukung PostgreSQL.
+- Pemeriksa susunan kode membaca teks kodenya. Ia menemukan arah yang salah, tetapi tidak bisa menilai apakah SOLID, YAGNI, KISS, dan DRY sudah terpenuhi. Kode yang mirip atau terlalu panjang hanya ditandai.
 - Galerinya berupa gambar kasar, bukan desain visual yang sudah jadi.
 - Langkah Figma perlu akun Figma, dan impor variabelnya perlu paket berbayar atau Education. Yang sudah diuji adalah bentuk filenya, belum seluruh langkahnya di aplikasi Figma. Tanpa Figma, design system tetap selesai dalam bentuk file.
 

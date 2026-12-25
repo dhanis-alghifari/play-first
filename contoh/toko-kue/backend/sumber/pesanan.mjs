@@ -12,6 +12,7 @@ async function lengkapi(db, daftar) {
 }
 export const daftarSendiri = async (db, orang, sebelum) => lengkapi(db, await semua(db, `SELECT ${BENTUK} FROM pesanan WHERE pembeli_id = $1 AND ($2::bigint IS NULL OR id < $2) ORDER BY id DESC LIMIT 20`, [orang.id, sebelum]));
 export const daftarSemua = async (db, sebelum) => lengkapi(db, await semua(db, `SELECT ${BENTUK} FROM pesanan WHERE $1::bigint IS NULL OR id < $1 ORDER BY id DESC LIMIT 50`, [sebelum]));
+export const daftarOngkir = (db) => semua(db, 'SELECT kota, ongkir FROM tarif_ongkir ORDER BY kota');
 export async function buka(db, id, orang) {
   // Nomor dan pemiliknya dicari sekaligus, jadi pesanan orang lain tampak tidak ada.
   const p = await satu(db, `SELECT ${BENTUK} FROM pesanan WHERE id = $1 AND (pembeli_id = $2 OR $3)`, [id, orang.id, orang.peran === 'penjual']);

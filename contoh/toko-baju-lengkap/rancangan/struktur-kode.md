@@ -1,30 +1,39 @@
 # Struktur kode
 
-Semua tentang satu fitur ada di satu folder.
+- bahasa: typescript
+- kerangka: next
+- ukuran: besar
+- kode: .
+
+Semua tentang satu fitur ada di satu folder. Ukurannya besar karena ada 11 fitur. Tetap satu aplikasi, bukan beberapa layanan.
 
 ## Peta folder
 
-```
-app/                 halaman dan pintu backend, isinya tipis
-fitur/
-  katalog/           rak, detail baju, kategori
-  akun/              daftar, masuk, lupa password, pemeriksa peran
-  pesanan/           membuat, membatalkan, status pesanan
-  pembayaran/        bayar, kabar pembayaran, refund
-  daftar-tunggu/     mencatat dan mengabari
-  tukar/             permintaan tukar barang
-  pengaturan/        ongkir dan batas waktu bayar
-  kios/              kasir, pembatalan, simpanan saat internet mati
-  stok/              semua mutasi stok, satu-satunya yang mengubah sisa
-  antar/             pengantaran dan buktinya
-  asisten/           daftar alat, usulan, serah terima, pesan uji
-data/
-  migrasi/           perubahan bentuk database, berurutan
-  sambungan.ts       satu-satunya jalan ke database
-komponen/            tombol, kartu, isian, sesuai design system
-pekerja/             email, cek status bayar, pesanan kedaluwarsa, laporan pagi
-tes/kejadian/        satu tes untuk setiap kejadian di folder play
-```
+| Peran | Tempat | Isinya |
+|---|---|---|
+| pintu | `app/api/` | Pintu backend, isinya tipis |
+| halaman | `app/` | Yang dilihat pembeli dan penjual |
+| halaman | `komponen/` | Tombol, kartu, dan isian sesuai design system |
+| pintu | `pekerja/` | Email, cek status bayar, pesanan kedaluwarsa, laporan pagi |
+| muka | `fitur/{fitur}/index.ts` | Satu-satunya yang boleh dipakai fitur lain |
+| data | `fitur/{fitur}/data/` | Query milik satu fitur |
+| aturan | `fitur/{fitur}/` | Aturan usaha |
+| data | `data/` | Sambungan database dan migrasi yang berurutan |
+| umum | `umum/` | Dipakai semua fitur, misalnya jam dan pesan salah |
+
+| Fitur | Yang diurus |
+|---|---|
+| `katalog` | Rak, detail baju, kategori |
+| `akun` | Daftar, masuk, lupa password, pemeriksa peran |
+| `pesanan` | Membuat, membatalkan, status pesanan |
+| `pembayaran` | Bayar, kabar pembayaran, refund |
+| `daftar-tunggu` | Mencatat dan mengabari |
+| `tukar` | Permintaan tukar barang |
+| `pengaturan` | Ongkir dan batas waktu bayar |
+| `kios` | Kasir, pembatalan, simpanan saat internet mati |
+| `stok` | Semua mutasi stok, satu-satunya yang mengubah sisa |
+| `antar` | Pengantaran dan buktinya |
+| `asisten` | Daftar alat, usulan, serah terima, pesan uji |
 
 ## Satu tempat untuk satu aturan
 
@@ -41,7 +50,7 @@ tes/kejadian/        satu tes untuk setiap kejadian di folder play
 
 ## Arah panggilan
 
-halaman → fitur → data
+halaman dan pintu → aturan → data
 
 - Halaman tidak memanggil database langsung.
 - Satu fitur memanggil fitur lain lewat file `index.ts`-nya, tidak mengambil isi dalamnya.

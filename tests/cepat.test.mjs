@@ -43,7 +43,7 @@ function proyekCepat(t, pilih = 0, bahasa = 'id') {
   cpSync(CONTOH, folder, { recursive: true });
   rmSync(join(folder, 'play'), { recursive: true });
   for (const nama of readdirSync(join(folder, 'rancangan'))) {
-    if (!['backend.md', 'keamanan.md', 'uji.md'].includes(nama)) rmSync(join(folder, 'rancangan', nama), { recursive: true });
+    if (!['backend.md', 'keamanan.md', 'uji.md', 'struktur-kode.md'].includes(nama)) rmSync(join(folder, 'rancangan', nama), { recursive: true });
   }
   mkdirSync(join(folder, 'play'));
   const toko = JSON.parse(readFileSync(join(CONTOH, 'play/toko.json'), 'utf8'));
@@ -104,6 +104,11 @@ test('saran sama dengan yang dipilih tombol "Belum tahu, ikut saran saja" di set
 test('aturan wajib dan pengaman tetap ditagih di jalur cepat', (t) => {
   const proyek = proyekCepat(t);
   isiSaran(proyek);
+  const struktur = join(proyek.folder, 'rancangan/struktur-kode.md');
+  const isiStruktur = readFileSync(struktur, 'utf8');
+  rmSync(struktur);
+  assert.match(cek(proyek.folder).keluaran, /DITOLAK .*struktur-kode\.md belum ada\. Buat dengan susunan\.mjs/);
+  writeFileSync(struktur, isiStruktur);
   const harusDitolak = (lokasi, fungsi, alasan) => {
     const asli = readFileSync(lokasi, 'utf8');
     ubah(lokasi, fungsi);

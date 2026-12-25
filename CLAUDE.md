@@ -19,3 +19,6 @@ Skill yang membawa pemula dari ide aplikasi apa saja sampai rancangan yang siap 
 - Toko yang membuat barang setelah dipesan (`pesanDulu` di toko.json) disesuaikan di assets/kejadian/pesan-dulu. Kalau kalimat tentang stok di kejadian asli diubah, sesuaikan juga kata.json di sana.
 - Semua teks untuk pengguna memakai bahasa sehari-hari, tanpa SQL. Tombol kedua selalu "Kembali".
 - Teks permainan ditulis dalam bahasa Indonesia, lalu diterjemahkan saat tampil oleh assets/bahasa.js. Kalau menambah atau mengubah teks, tambahkan juga bahasa Inggrisnya di sana. Gambar README ada di docs/id dan docs/en.
+- Susunan kode untuk aplikasi apa saja: aturannya scripts/susunan.mjs, peta folder dan pembaca import per bahasa di scripts/susunan-bahasa.mjs. Bahasa atau kerangka baru ditambahkan juga ke references/kode-<bahasa>.md (paling besar 1,5 KB), tautannya di SKILL.md, dan contoh benar serta salahnya di tests/bantuan/susunan.mjs.
+- Bagian "Susunan kode" di assets/proyek/CLAUDE.md harus sama dengan assets/proyek/kode.md, dan CLAUDE.md di ketiga contoh ikut diperbarui.
+- Kode aplikasi baru di contoh ditulis dengan TypeScript dan lulus `susunan.mjs <contoh> cek`. Skrip skill tetap .mjs supaya bisa dijalankan tanpa pemasangan.

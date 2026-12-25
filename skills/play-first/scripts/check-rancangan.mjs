@@ -22,6 +22,7 @@ import { belumDicatat, keputusan, wajibSekarang } from './saran.mjs';
 import { COBA_DULU, NAMA_UTAMA, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
 import { bacaKasus, belumDimainkan, cekKasus, daftarKebutuhan, kosong, tabel } from './uji.mjs';
 import { jelaskanRelasi, relasiTanpaIndex } from './relasi.mjs';
+import { cekSusunan } from './susunan.mjs';
 
 const CHECK_PLAY = fileURLToPath(new URL('./check-play.mjs', import.meta.url));
 
@@ -279,7 +280,7 @@ function cekKode({ folder }) {
   const nama = 'rancangan/struktur-kode.md';
   return [
     ...cekBagian(baca(folder, nama), nama, ['Peta folder', 'Arah panggilan', 'Tes']),
-    ...cekTabel(baca(folder, nama), nama, 'Aturan', { baris: 3, kolom: 2 }),
+    ...cekSusunan(baca(folder, nama)),
     ...cekAturanAi(folder),
   ];
 }
@@ -405,9 +406,10 @@ function cekKeputusanLain({ folder, spec, aplikasi }) {
   const kurang = belumDicatat(folder, aplikasi ?? bacaToko(folder), Boolean(aplikasi), spec ?? '').map((s) => s.id);
   return kurang.length ? [`belum tercatat di SPEC.md: ${kurang.join(', ')}. Jalankan siapkan.mjs <folder proyek> saran`] : [];
 }
-function cekRencana({ folder, plan }) {
+function cekRencana({ folder, plan, aplikasi }) {
   const urutan = /^##\s+Urutan membangun\b/im.test(plan ?? '') ? [] : ['PLAN.md: bagian "## Urutan membangun" belum ada'];
-  return [...urutan, ...cekAturanAi(folder), ...cekFileRahasia(folder)];
+  const susunan = cekSusunan(baca(folder, 'rancangan/struktur-kode.md'), aplikasi?.khas?.map((k) => k.id));
+  return [...urutan, ...susunan, ...cekAturanAi(folder), ...cekFileRahasia(folder)];
 }
 // Ciri yang keliru membuat pengaman terlewat, jadi dicocokkan dengan isi rancangannya.
 const BICARA_UANG = /\b(?:bayar|membayar|dibayar|pembayaran|pay|pays|paid|payment)\b/i;

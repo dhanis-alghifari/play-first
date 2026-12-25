@@ -74,6 +74,9 @@ Halaman pertama disusun setelah `rancangan/tokens.json` dan `rancangan/design-sy
 ## Query selalu diukur
 Query yang belum diukur dengan data banyak belum selesai. Ini berlaku untuk toko dan aplikasi lain. Caranya di bagian 5 sampai 8 [database-umum.md](references/database-umum.md).
 
+## Kode mengikuti susunannya
+Rancangan selalu punya `rancangan/struktur-kode.md`, dan kodenya mengikuti SOLID, YAGNI, KISS, dan DRY. JavaScript selalu TypeScript. Baca [kode-umum.md](references/kode-umum.md), lalu **satu** lembar saja sesuai bahasanya: [TypeScript](references/kode-typescript.md), [Python](references/kode-python.md), [Go](references/kode-go.md), [Laravel](references/kode-laravel.md), [Java](references/kode-java.md), atau [Rust](references/kode-rust.md). Untuk aplikasi yang sudah ada, mulai dengan `susunan.mjs <folder proyek> kenali`.
+
 ## Aturan yang tidak bisa dimatikan
 - Data pribadi, termasuk pesanan, hanya bisa dibuka oleh yang berhak.
 - Satu pesanan tidak bisa dibayar dua kali. Di aplikasi lain: satu permintaan yang dikirim ulang tetap dihitung satu.
@@ -103,7 +106,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/check-rancangan.mjs" <folder proyek>
 ```
 Yang pertama menjalankan setiap kejadian dua kali: tanpa aturan harus gagal, dengan aturan harus berhasil untuk semua pilihannya. Sebelum pengguna memutuskan, satu-satunya penolakan yang wajar adalah "keputusan tidak tercatat di SPEC.md".
 
-Yang kedua memeriksa seluruh rancangan: setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada; setiap kebutuhan punya kasus positif, negatif, dan batas yang sudah dimainkan; enam belas pengaman lengkap; kontras warna cukup; semua halaman dan keadaan komponen sudah diputuskan; hasil uji desain, kalau ada, mencapai targetnya; dan tidak ada kunci rahasia yang tercecer. Untuk asisten AI, setiap alatnya harus lewat pintu backend yang ada, dan yang mengubah data harus menyebut siapa yang menyetujui. Untuk jalur cepat, yang diperiksa adalah lima kejadian, kebutuhan, semua keputusan yang memakai saran, database, backend, pengaman, kasus uji, dan aturan AI. Untuk aplikasi yang bukan toko, pengecek juga memastikan setiap kejadian khas punya tempat di PLAN.md dan cirinya cocok dengan rancangannya. Jalurnya dibaca dari SPEC.md, atau disebut dengan `--jalur cepat` dan `--jalur lengkap`.
+Yang kedua memeriksa seluruh rancangan: setiap kebutuhan punya halaman, pintu backend, catatan database, dan cara uji yang benar-benar ada; setiap kebutuhan punya kasus positif, negatif, dan batas yang sudah dimainkan; enam belas pengaman lengkap; kontras warna cukup; semua halaman dan keadaan komponen sudah diputuskan; hasil uji desain, kalau ada, mencapai targetnya; dan tidak ada kunci rahasia yang tercecer. Untuk asisten AI, setiap alatnya harus lewat pintu backend yang ada, dan yang mengubah data harus menyebut siapa yang menyetujui. Untuk jalur cepat, yang diperiksa adalah lima kejadian, kebutuhan, semua keputusan yang memakai saran, database, backend, pengaman, kasus uji, susunan kode, dan aturan AI. Untuk aplikasi yang bukan toko, pengecek juga memastikan setiap kejadian khas punya tempat di PLAN.md dan cirinya cocok dengan rancangannya. Jalurnya dibaca dari SPEC.md, atau disebut dengan `--jalur cepat` dan `--jalur lengkap`.
 
 Kalau DITOLAK, perbaiki sesuai alasannya. Jangan menghapus kejadian, mengarang keputusan, baris uji, atau hasil orang yang mencoba, atau menulis status LULUS hanya supaya diterima.
 

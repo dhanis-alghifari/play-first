@@ -1,0 +1,175 @@
+// Aplikasi kecil yang sama di enam bahasa: pesanan dan bayar. Susunannya benar.
+// Setiap pelanggaran di bawahnya mengubah satu file, dan harus ditemukan pengecek.
+
+const tsconfig = '{\n  // ketat\n  "compilerOptions": { "strict": true, "paths": { "@/*": ["./src/*"] } },\n}\n';
+
+export const CONTOH = {
+  'typescript kecil': {
+    mulai: ['--fitur', 'pesanan,bayar'],
+    isi: {
+      'package.json': '{ "type": "module" }', 'tsconfig.json': tsconfig, 'vite.config.js': 'export default {};\n',
+      'src/mulai.ts': "import Fastify from 'fastify';\nimport { pintu } from './pintu.ts';\nconst app = Fastify();\nawait app.register(pintu);\n",
+      'src/pintu.ts': "import type { FastifyInstance } from 'fastify';\nimport { buat } from '@/fitur/pesanan';\nexport async function pintu(app: FastifyInstance) {\n  app.post('/pesanan', async () => buat('kue'));\n}\n",
+      'src/fitur/pesanan.ts': "import { db } from '../data.js';\nimport { bayar } from './bayar.ts';\n// import x from 'express'\nexport const buat = async (isi: string) => {\n  await db.query('INSERT INTO pesanan (isi) VALUES ($1)', [isi]);\n  return bayar();\n};\n",
+      'src/fitur/bayar.ts': "import { jam } from '../umum/jam.ts';\nexport const bayar = () => jam();\n",
+      'src/data.ts': "import { Pool } from 'pg';\nexport const db = new Pool();\n",
+      'src/umum/jam.ts': 'export const jam = () => new Date();\n',
+    },
+    salah: [
+      ['src/pintu.ts', (s) => `import { db } from './data.ts';\n${s}`, /src\/pintu\.ts: memanggil src\/data\.ts\. Pintu tidak boleh langsung ke database/],
+      ['src/pintu.ts', (s) => `${s}export const q = \`\n  SELECT id\n  FROM pesanan \`;\n`, /pintu\.ts: peran pintu berisi query/],
+      ['src/umum/jam.ts', (s) => `import { bayar } from '../fitur/bayar';\n${s}`, /umum\/jam\.ts: memanggil src\/fitur\/bayar\.ts\. Bagian umum/],
+      ['src/fitur/bayar.ts', (s) => `import { FastifyRequest } from 'fastify';\n${s}`, /peran fitur memakai fastify/],
+      ['src/fitur/bayar.ts', (s) => `${s}export const x = (a: any) => a;\n`, /memakai "any"/],
+      ['src/fitur/bayar.ts', (s) => `// @ts-nocheck\n${s}`, /mematikan pemeriksaan/],
+      ['src/fitur/lama.js', () => 'export const x = 1;\n', /lama\.js: masih JavaScript/],
+      ['src/bantuan/acak.ts', () => 'export const x = 1;\n', /acak\.ts: tidak punya tempat di Peta folder/],
+      ['tsconfig.json', () => '{ "compilerOptions": {} }', /"strict": true/],
+    ],
+  },
+  'typescript sedang': {
+    mulai: ['--fitur', 'pesanan,bayar', '--ukuran', 'sedang'],
+    isi: {
+      'package.json': '{ "type": "module" }', 'tsconfig.json': tsconfig,
+      'src/mulai.ts': "import { pintuPesanan } from './fitur/pesanan/pintu.ts';\npintuPesanan();\n",
+      'src/fitur/pesanan/pintu.ts': "import { buat } from './aturan.ts';\nexport const pintuPesanan = () => buat();\n",
+      'src/fitur/pesanan/index.ts': "export { buat } from './aturan.ts';\n",
+      'src/fitur/pesanan/aturan.ts': "import { bayar } from '../bayar/index.ts';\nimport { simpan } from './data.ts';\nexport const buat = () => { simpan(); return bayar(); };\n",
+      'src/fitur/pesanan/data.ts': "import { db } from '../../umum/database.ts';\nexport const simpan = () => db.query('INSERT INTO pesanan DEFAULT VALUES');\n",
+      'src/fitur/bayar/index.ts': "export { bayar } from './aturan.ts';\n",
+      'src/fitur/bayar/aturan.ts': "export const bayar = () => 'Select a time from the list';\n",
+      'src/umum/database.ts': "import { Pool } from 'pg';\nexport const db = new Pool();\n",
+    },
+    salah: [
+      ['src/fitur/bayar/aturan.ts', (s) => `import { simpan } from '../pesanan/data.ts';\n${s}`, /isi dalam fitur pesanan tidak boleh diambil langsung/i],
+      ['src/fitur/bayar/aturan.ts', (s) => `export const y = () => import('../pesanan/aturan.ts');\n${s}`, /isi dalam fitur pesanan/i],
+      ['src/fitur/pesanan/aturan.ts', (s) => `import { db } from '../../umum/database.ts';\n${s}`, /aturan tidak memegang sambungan database/i],
+      ['src/fitur/pesanan/aturan.ts', (s) => `import { pintuPesanan } from './pintu.ts';\n${s}`, /arahnya terbalik/i],
+      ['src/fitur/pesanan/pintu.ts', (s) => `import { simpan } from './data.ts';\n${s}`, /pintu tidak boleh langsung ke database/i],
+    ],
+  },
+  'python sedang': {
+    mulai: ['--bahasa', 'python', '--fitur', 'pesanan,bayar', '--ukuran', 'sedang'],
+    isi: {
+      'pyproject.toml': '[project]\nname = "x"\n', 'app/__init__.py': '', 'app/routers/__init__.py': '', 'app/fitur/__init__.py': '',
+      'app/main.py': 'from fastapi import FastAPI\n\nfrom .routers import pesanan\n\napp = FastAPI()\napp.include_router(pesanan.router)\n',
+      'app/routers/pesanan.py': 'from fastapi import APIRouter\n\nfrom ..fitur.pesanan import buat\n\nrouter = APIRouter()\n\n\n@router.post("/pesanan")\ndef pintu():\n    return buat()\n',
+      'app/fitur/pesanan/__init__.py': 'from .aturan import buat\n',
+      'app/fitur/pesanan/aturan.py': '# from fastapi import Request\nfrom app.fitur.bayar import bayar\nfrom .data import simpan\n\n\ndef buat():\n    simpan()\n    return bayar()\n',
+      'app/fitur/pesanan/data.py': 'from app.umum import database\n\n\ndef simpan():\n    database.jalan("INSERT INTO pesanan DEFAULT VALUES")\n',
+      'app/fitur/bayar/__init__.py': 'from .aturan import bayar\n',
+      'app/fitur/bayar/aturan.py': 'def bayar():\n    return "lunas"\n',
+      'app/umum/__init__.py': '', 'app/umum/database.py': 'import psycopg\n\n\ndef jalan(q):\n    return psycopg.connect().execute(q)\n',
+    },
+    salah: [
+      ['app/fitur/bayar/aturan.py', (s) => `from app.fitur.pesanan.data import simpan\n${s}`, /isi dalam fitur pesanan/i],
+      ['app/fitur/bayar/aturan.py', (s) => `from ..pesanan import (\n    data,\n)\n${s}`, /isi dalam fitur pesanan/i],
+      ['app/fitur/bayar/aturan.py', (s) => `import app.fitur.pesanan.data as d\n${s}`, /isi dalam fitur pesanan/i],
+      ['app/fitur/bayar/aturan.py', (s) => `from fastapi import HTTPException\n${s}`, /peran aturan memakai fastapi/],
+      ['app/routers/pesanan.py', (s) => `${s}\nQ = """\nselect id from pesanan where id = 1\n"""\n`, /peran pintu berisi query/],
+      ['app/routers/pesanan.py', (s) => `from app.umum.database import jalan\n${s}`, /pintu tidak boleh langsung ke database/i],
+    ],
+  },
+  'python django': {
+    mulai: ['--bahasa', 'python', '--kerangka', 'django', '--fitur', 'pesanan,bayar'],
+    isi: {
+      'manage.py': 'import django\n', 'proyek/settings.py': 'DEBUG = False\n',
+      'pesanan/__init__.py': '', 'pesanan/models.py': 'from django.db import models\n\n\nclass Pesanan(models.Model):\n    pass\n',
+      'pesanan/views.py': 'from django.http import JsonResponse\nfrom .aturan import buat\n\n\ndef pintu(minta):\n    return JsonResponse({"id": buat()})\n',
+      'pesanan/aturan.py': 'from .models import Pesanan\n\n\ndef buat():\n    return Pesanan.objects.create().pk\n',
+    },
+    salah: [
+      ['pesanan/aturan.py', (s) => `from django.http import HttpRequest\n${s}`, /peran fitur memakai django\.http/],
+      ['pesanan/aturan.py', (s) => `from .views import pintu\n${s}`, /arahnya terbalik/i],
+      ['pesanan/bantu.py', () => 'X = 1\n', /tidak punya tempat/],
+    ],
+  },
+  'go sedang': {
+    mulai: ['--bahasa', 'go', '--fitur', 'pesanan,bayar', '--ukuran', 'sedang'],
+    isi: {
+      'go.mod': 'module contoh.id/toko\n\ngo 1.22\n',
+      'cmd/app/main.go': 'package main\n\nimport (\n\t"net/http"\n\n\t"contoh.id/toko/internal/pesanan"\n)\n\nfunc main() { _ = http.ListenAndServe(":3000", pesanan.Rute()) }\n',
+      'internal/pesanan/pintu.go': 'package pesanan\n\nimport "net/http"\n\nfunc Rute() http.Handler {\n\tm := http.NewServeMux()\n\tm.HandleFunc("POST /pesanan", func(w http.ResponseWriter, r *http.Request) { _ = Buat() })\n\treturn m\n}\n',
+      'internal/pesanan/pesanan.go': 'package pesanan\n\nimport (\n\t"contoh.id/toko/internal/bayar"\n\t"contoh.id/toko/internal/pesanan/internal/data"\n)\n\nfunc Buat() error {\n\tif err := data.Simpan(); err != nil {\n\t\treturn err\n\t}\n\treturn bayar.Bayar()\n}\n',
+      'internal/pesanan/internal/data/data.go': 'package data\n\nimport "contoh.id/toko/internal/umum/database"\n\nfunc Simpan() error {\n\t_, err := database.DB.Exec(`INSERT INTO pesanan DEFAULT VALUES`)\n\treturn err\n}\n',
+      'internal/bayar/bayar.go': 'package bayar\n\nfunc Bayar() error { return nil }\n',
+      'internal/umum/database/database.go': 'package database\n\nimport "database/sql"\n\nvar DB *sql.DB\n',
+    },
+    salah: [
+      ['internal/bayar/bayar.go', (s) => s.replace('package bayar\n', 'package bayar\n\nimport _ "contoh.id/toko/internal/pesanan/internal/data"\n'), /isi dalam fitur pesanan/i],
+      ['internal/bayar/bayar.go', (s) => s.replace('package bayar\n', 'package bayar\n\nimport _ "database/sql"\n'), /peran muka memakai database\/sql/],
+      ['internal/bayar/bayar.go', (s) => s.replace('package bayar\n', 'package bayar\n\nimport _ "net/http"\n'), /peran muka memakai net\/http/],
+      ['internal/pesanan/pintu.go', (s) => s.replace('import "net/http"', 'import (\n\t"net/http"\n\t_ "contoh.id/toko/internal/pesanan/internal/data"\n)'), /pintu tidak boleh langsung ke database/i],
+    ],
+  },
+  'php laravel': {
+    mulai: ['--bahasa', 'php', '--fitur', 'pesanan,bayar'],
+    isi: {
+      'composer.json': '{ "autoload": { "psr-4": { "App\\\\": "app/" } } }', 'package.json': '{ "devDependencies": { "vite": "1" } }',
+      'routes/web.php': "<?php\nuse App\\Http\\Controllers\\PesananController;\nuse Illuminate\\Support\\Facades\\Route;\nRoute::post('/pesanan', [PesananController::class, 'store']);\n",
+      'app/Http/Controllers/PesananController.php': "<?php\nnamespace App\\Http\\Controllers;\nuse App\\Actions\\Pesanan\\BuatPesanan;\nuse App\\Models\\Pesanan;\nuse Illuminate\\Http\\Request;\nclass PesananController {\n    public function store(Request $r, BuatPesanan $buat): Pesanan { return $buat->jalankan(); }\n}\n",
+      'app/Actions/Pesanan/BuatPesanan.php': "<?php\nnamespace App\\Actions\\Pesanan;\nuse App\\Models\\Pesanan;\nuse Illuminate\\Support\\Facades\\DB;\nclass BuatPesanan {\n    public function jalankan(): Pesanan { return DB::transaction(fn () => Pesanan::create()); }\n}\n",
+      'app/Models/Pesanan.php': "<?php\nnamespace App\\Models;\nuse Illuminate\\Database\\Eloquent\\Model;\nclass Pesanan extends Model {}\n",
+    },
+    salah: [
+      ['app/Http/Controllers/PesananController.php', (s) => s.replace('use Illuminate\\Http\\Request;', 'use Illuminate\\Http\\Request;\nuse Illuminate\\Support\\Facades\\DB;'), /peran pintu memakai Illuminate\\Support\\Facades\\DB/],
+      ['app/Http/Controllers/PesananController.php', (s) => s.replace('return $buat->jalankan();', '\\Illuminate\\Support\\Facades\\DB::table("pesanan");'), /peran pintu memakai Illuminate/],
+      ['app/Actions/Pesanan/BuatPesanan.php', (s) => s.replace('use App\\Models\\Pesanan;', 'use App\\Models\\Pesanan;\nuse Illuminate\\Http\\{Request, Response};'), /peran fitur memakai Illuminate\\Http/],
+      ['app/Models/Pesanan.php', (s) => s.replace('use Illuminate', 'use App\\Http\\Controllers\\PesananController;\nuse Illuminate'), /arahnya terbalik/i],
+      ['app/Helpers/Acak.php', () => '<?php\nnamespace App\\Helpers;\nclass Acak {}\n', /tidak punya tempat/],
+    ],
+  },
+  'java kecil': {
+    mulai: ['--bahasa', 'java', '--fitur', 'pesanan,bayar'],
+    isi: {
+      'pom.xml': '<project/>',
+      'src/main/java/app/Aplikasi.java': 'package app;\nimport org.springframework.boot.SpringApplication;\npublic class Aplikasi { public static void main(String[] a) { SpringApplication.run(Aplikasi.class, a); } }\n',
+      'src/main/java/app/pesanan/PesananController.java': 'package app.pesanan;\nimport org.springframework.web.bind.annotation.RestController;\n@RestController\nclass PesananController {\n  // PesananRepository tidak dipakai di sini\n  private final PesananService layanan;\n  PesananController(PesananService l) { layanan = l; }\n}\n',
+      'src/main/java/app/pesanan/PesananService.java': 'package app.pesanan;\nimport app.bayar.BayarService;\nimport org.springframework.data.domain.Page;\npublic class PesananService {\n  PesananService(PesananRepository r, BayarService b) {}\n}\n',
+      'src/main/java/app/pesanan/PesananRepository.java': 'package app.pesanan;\nimport org.springframework.data.repository.CrudRepository;\ninterface PesananRepository extends CrudRepository<Object, Long> {}\n',
+      'src/main/java/app/bayar/BayarService.java': 'package app.bayar;\npublic class BayarService {}\n',
+    },
+    salah: [
+      ['src/main/java/app/pesanan/PesananController.java', (s) => s.replace('PesananController(PesananService l)', 'PesananController(PesananService l, PesananRepository r)'), /memanggil .*PesananRepository\.java\. Pintu tidak boleh/],
+      ['src/main/java/app/bayar/BayarService.java', (s) => s.replace('{}', '{ app.pesanan.PesananRepository r; }'), /isi dalam fitur pesanan/i],
+      ['src/main/java/app/bayar/BayarService.java', (s) => s.replace('public class', 'import org.springframework.http.ResponseEntity;\npublic class'), /peran fitur memakai org\.springframework\.http/],
+    ],
+  },
+  'java sedang': {
+    mulai: ['--bahasa', 'java', '--fitur', 'pesanan,bayar', '--ukuran', 'sedang'],
+    isi: {
+      'pom.xml': '<project/>',
+      'src/main/java/app/pesanan/PesananController.java': 'package app.pesanan;\nclass PesananController { PesananService s; }\n',
+      'src/main/java/app/pesanan/PesananService.java': 'package app.pesanan;\nimport app.pesanan.aturan.Batas;\nimport app.pesanan.data.*;\npublic class PesananService { Batas b; PesananRepository r; }\n',
+      'src/main/java/app/pesanan/aturan/Batas.java': 'package app.pesanan.aturan;\npublic class Batas {}\n',
+      'src/main/java/app/pesanan/data/PesananRepository.java': 'package app.pesanan.data;\nimport java.sql.Connection;\npublic class PesananRepository { Connection c; }\n',
+      'src/main/java/app/bayar/BayarService.java': 'package app.bayar;\nimport app.pesanan.PesananService;\npublic class BayarService { PesananService p; }\n',
+    },
+    salah: [
+      ['src/main/java/app/bayar/BayarService.java', (s) => s.replace('import app.pesanan.PesananService;', 'import app.pesanan.PesananService;\nimport app.pesanan.data.*;'), /isi dalam fitur pesanan/i],
+      ['src/main/java/app/pesanan/aturan/Batas.java', (s) => s.replace('public class', 'import java.sql.Connection;\npublic class'), /peran aturan memakai java\.sql/],
+    ],
+  },
+  'rust sedang': {
+    mulai: ['--bahasa', 'rust', '--fitur', 'pesanan,bayar', '--ukuran', 'sedang'],
+    isi: {
+      'Cargo.toml': '[package]\nname = "toko"\nversion = "0.1.0"\nedition = "2021"\n',
+      'src/main.rs': 'mod fitur;\nmod umum;\n\nfn main() {\n    fitur::pesanan::pintu::rute();\n}\n',
+      'src/fitur/mod.rs': 'pub mod bayar;\npub mod pesanan;\n',
+      'src/fitur/pesanan/mod.rs': 'mod aturan;\npub(crate) mod data;\npub mod pintu;\n',
+      'src/fitur/pesanan/pintu.rs': "use super::aturan;\n\npub fn rute<'a>() -> &'a str {\n    aturan::buat()\n}\n",
+      'src/fitur/pesanan/aturan.rs': 'use super::data::simpan;\nuse crate::fitur::{bayar::bayar};\n\npub fn buat() -> &\'static str {\n    simpan();\n    bayar()\n}\n',
+      'src/fitur/pesanan/data.rs': 'use crate::umum::database;\n\npub fn simpan() {\n    database::jalan("INSERT INTO pesanan DEFAULT VALUES");\n}\n',
+      'src/fitur/bayar/mod.rs': 'mod aturan;\npub use aturan::bayar;\n',
+      'src/fitur/bayar/aturan.rs': 'pub fn bayar() -> &\'static str {\n    "lunas"\n}\n',
+      'src/umum/mod.rs': 'pub mod database;\n', 'src/umum/database.rs': 'pub fn jalan(q: &str) {\n    println!("{q}");\n}\n',
+    },
+    salah: [
+      ['src/fitur/bayar/aturan.rs', (s) => s.replace('    "lunas"', '    crate::fitur::pesanan::data::simpan();\n    "lunas"'), /isi dalam fitur pesanan/i],
+      ['src/fitur/bayar/aturan.rs', (s) => `use crate::fitur::{pesanan::{data::{self, simpan}}};\n${s}`, /isi dalam fitur pesanan/i],
+      ['src/fitur/bayar/aturan.rs', (s) => `use axum::Json;\n${s}`, /peran aturan memakai axum/],
+      ['src/fitur/bayar/aturan.rs', (s) => s.replace('"lunas"', 'sqlx::query("x")'), /peran aturan memakai sqlx/],
+      ['src/fitur/pesanan/pintu.rs', (s) => s.replace('aturan::buat()', 'super::data::simpan();\n    aturan::buat()'), /pintu tidak boleh langsung ke database/i],
+    ],
+  },
+};

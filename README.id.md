@@ -64,7 +64,7 @@ Untuk melanjutkan nanti, ketik `/play-first` lagi. Untuk memeriksa rancanganmu, 
 | --- | --- |
 | `SPEC.md` | Apa yang harus bisa dilakukan aplikasinya, dan keputusanmu |
 | `PLAN.md` dan `schema.sql` | Desain database dan urutan membangun |
-| `rancangan/` | Backend, enam belas pengaman, dan tiga kasus uji untuk setiap kebutuhan |
+| `rancangan/` | Backend, enam belas pengaman, susunan kode, dan tiga kasus uji untuk setiap kebutuhan |
 | `CLAUDE.md` | Aturan untuk AI yang membangun nanti |
 
 ## Apakah berhasil?

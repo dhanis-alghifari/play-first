@@ -3,11 +3,11 @@
 import * as akun from './akun.mjs';
 import * as barang from './barang.mjs';
 import { bayar, terimaKabar } from './bayar.mjs';
-import { satu, semua } from './data.mjs';
 import * as isian from './isian.mjs';
 import * as jadwal from './jadwal.mjs';
 import { Tolak } from './galat.mjs';
 import * as pesanan from './pesanan.mjs';
+import { periksa } from './sehat.mjs';
 
 const sebelum = (kueri) => (kueri.has('sebelum') ? isian.nomor(kueri.get('sebelum'), 'Halaman') : null);
 const PRIBADI = 'private, no-store';
@@ -42,7 +42,7 @@ export const PINTU = [
   }, { simpan: 'public, max-age=60' }],
   ['GET', '/foto/{nama}', 'semua', async ({ app, param }) => ({ berkas: await barang.bacaFoto(app, param.nama), jenis: 'image/webp' }), { simpan: 'public, max-age=31536000, immutable' }],
   ['GET', '/tanggal', 'semua', async ({ app }) => ({ tanggal: await jadwal.daftarTanggal(app.pool, app.jam()) })],
-  ['GET', '/ongkir', 'semua', async ({ app }) => ({ kota: await semua(app.pool, 'SELECT kota, ongkir FROM tarif_ongkir ORDER BY kota') })],
+  ['GET', '/ongkir', 'semua', async ({ app }) => ({ kota: await pesanan.daftarOngkir(app.pool) })],
 
   // Nama untuk menu. Tamu mendapat orang: null, bukan penolakan.
   ['GET', '/saya', 'semua', async ({ app, sesi }) => {
@@ -115,6 +115,6 @@ export const PINTU = [
   ['POST', '/penjual/pesanan/{id}/kirim', 'penjual', ({ app, orang, param }) => pesanan.tandaiDikirim(app, isian.nomor(param.id, 'Pesanan'), orang)],
 
   ['GET', '/sehat', 'semua', async ({ app }) => {
-    try { await satu(app.pool, 'SELECT 1'); return { keadaan: 'sehat' }; } catch { throw new Tolak(503, 'tidak_sehat', 'tidak sehat'); }
+    try { await periksa(app.pool); return { keadaan: 'sehat' }; } catch { throw new Tolak(503, 'tidak_sehat', 'tidak sehat'); }
   }],
 ].map(([cara, alamat, siapa, jalankan, pilihan = {}]) => ({ simpan: PRIBADI, ...pilihan, cara, alamat, siapa, jalankan, pola: new RegExp(`^${alamat.replace(/\{(\w+)\}/g, '(?<$1>[^/]+)')}$`) }));

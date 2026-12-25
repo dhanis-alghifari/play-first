@@ -60,6 +60,7 @@ Baca hasil terakhirnya di [rancangan/hasil-uji.md](../rancangan/hasil-uji.md).
 | `sumber/akun.mjs` | Akun, password, dan sesi |
 | `sumber/barang.mjs` | Kue dan fotonya |
 | `sumber/pekerja.mjs`, `sumber/surat.mjs` | Email, pengembalian uang, dan pekerjaan yang diulang |
+| `sumber/sehat.mjs` | Jawaban untuk pemantau |
 | `latihan/` | Layanan pembayaran dan email pura-pura |
 | `migrasi/` | Bentuk database |
 | `alat/` | Menyalakan toko latihan, tes, dan cadangan |

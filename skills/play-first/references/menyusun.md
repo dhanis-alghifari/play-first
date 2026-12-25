@@ -8,6 +8,7 @@ Semua ditulis di folder proyek pengguna. Tulis untuk dibaca pemiliknya, bukan un
 | `PLAN.md` | Gambaran besar, desain database, peta kebutuhan, urutan membangun | 4, 5 |
 | `schema.sql` | Bentuk database | 4 |
 | `rancangan/*.md` | Satu file per tahap lainnya | 2, 3, 5 sampai 12 |
+| `rancangan/struktur-kode.md` | Bahasa, ukuran, peta folder, dan tempat setiap aturan ([caranya](kode-umum.md)) | 9, atau langkah 3 Cepat jadi |
 | `rancangan/uji.md` | Tiga kasus uji untuk setiap FR dan NFR, dan catatan yang sudah dimainkan ([caranya](uji.md)) | sebelum membangun |
 | `rancangan/figma/` | Bahan untuk Figma dan hasil ekspornya, hanya kalau dipakai ([caranya](figma.md)) | 3 |
 | `rancangan/uji-orang.md` | Hasil uji desain dengan orang, atau "belum diuji" ([caranya](uji-orang.md)) | setelah 3 |

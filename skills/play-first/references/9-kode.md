@@ -26,12 +26,11 @@ File yang sudah ada tidak ditimpa. Tunjukkan bedanya dan gabungkan bersama pengg
 Jujur soal batasnya: pengaturan ini mengurangi kecelakaan, bukan tembok. Perintah yang ditulis dengan cara lain masih bisa lolos, jadi kunci asli sebaiknya tidak pernah ada di laptop pengembangan.
 
 ## Tulis: rancangan/struktur-kode.md
-- `## Peta folder`: pohon folder pendek dengan satu kalimat per folder, sesuai pilihan di `cari-kode-bayar`.
+Buat dengan `susunan.mjs <folder proyek> mulai --fitur ...` sesuai [kode-umum.md](kode-umum.md), lalu lengkapi:
+- `## Peta folder`: tabel `| Peran | Tempat | Isinya |`, disesuaikan dengan pilihan di `cari-kode-bayar`.
 - `## Satu tempat untuk satu aturan`: tabel `| Aturan | Tempatnya |` untuk harga, ongkir, batas waktu bayar, hak akses, status pesanan.
 - `## Arah panggilan`: tampilan → aturan → data. Tidak boleh lompat.
 - `## Tes`: tes aturan, tes kejadian dengan database sungguhan, dan satu tes belanja dari awal sampai lunas.
-
-Contoh untuk Next.js: `app/` hanya halaman dan pintu backend yang tipis, `fitur/<nama>/` berisi aturan dan tesnya, `data/` berisi akses database dan migrasi, `komponen/` berisi design system. Tidak perlu lapisan tambahan sampai ada alasannya.
 
 ## Selesai kalau
 Pengguna bisa menunjuk di mana ongkir diubah, dan tahu harus bertanya "mana buktinya?" saat AI bilang selesai.

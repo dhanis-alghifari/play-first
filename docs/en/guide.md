@@ -215,6 +215,28 @@ In the cake shop, this found searches that read a full table, although all the t
 
 To measure, you need PostgreSQL on your computer. Other databases are not supported.
 
+## Code structure for any app
+
+Code without a structure can work on day one. Some months later, one rule is in three places, and a change to one feature breaks another feature. Thus the design includes the code structure. You do not get more questions.
+
+1. If you have code, Claude uses its language and its folders. If you do not, Claude suggests TypeScript.
+2. The size agrees with your app. A small app has three features at most and no payments. A large app has nine features or more.
+3. Each rule from your story gets one place in the code. The file `rancangan/struktur-kode.md` shows the places.
+4. During the build, a script rejects code that crosses a limit. For example, a page must not call the database directly, and a feature must not use the internal parts of another feature.
+
+| Language | Frameworks with a start structure |
+| --- | --- |
+| TypeScript | Fastify, Next.js, NestJS |
+| Python | FastAPI, Django |
+| Go | Standard library |
+| PHP | Laravel |
+| Java | Spring Boot |
+| Rust | axum |
+
+The rules for the AI also include SOLID, YAGNI, KISS, and DRY. New JavaScript code is always TypeScript. To keep the context small, Claude reads one general guide and one language guide only.
+
+In the cake shop, this script found two queries in the list of backend doors, although all the tests passed. We [moved them](../../contoh/toko-kue/rancangan/struktur-kode.md). The cake shop and the sample page of the AC service are still JavaScript, because we made them before this rule.
+
 ## Three tests for each requirement
 
 Before you build, each requirement gets three cases. In "Learn step by step", you play all of them. In "Quick start", Claude writes them and must make them into tests when it builds the app. This includes the requirements about speed, security, and backups.
@@ -280,6 +302,7 @@ See these shop examples: a [clothes shop](../../contoh/toko-baju-lengkap) with a
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 - The design test uses an example shop on one screen. It shows where people are confused. It does not measure the speed or the errors of the real app.
 - The query script counts the rows that each query reads in false data. It does not measure many users at the same time. It supports only PostgreSQL.
+- The structure script reads the text of the code. It finds calls in the wrong direction. It cannot decide if the code obeys SOLID, YAGNI, KISS, and DRY. It only marks code that is long or repeated.
 - The gallery shows simple drawings. It is not a finished visual design.
 - The Figma steps need a Figma account. The variable import needs a paid or Education plan. We tested the file formats, but not the full procedure in the Figma app.
 

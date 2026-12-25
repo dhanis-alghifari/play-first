@@ -28,12 +28,13 @@ Kerjakan tanpa bertanya lagi:
 3. Tulis `## Cerita toko`, FR dari kartu `pilah-...` yang "Wajib sekarang", dan NFR dari baris `nfr-...`, lengkap dengan ukurannya.
 4. Tulis PLAN.md (Desain database, Peta kebutuhan, Urutan membangun), `schema.sql`, `rancangan/backend.md`, dan `rancangan/keamanan.md` berisi enam belas pengaman. Ikuti [menyusun.md](menyusun.md), [4-database.md](4-database.md), [5-backend.md](5-backend.md), dan [keamanan.md](keamanan.md), tetapi lewati bagian bermainnya.
 5. Tulis tiga kasus untuk setiap FR dan NFR di `rancangan/uji.md` sesuai [uji.md](uji.md). Pengguna tidak harus memainkannya. Jangan mengisi `## Sudah dimainkan`.
-6. Salin aturan untuk AI: `siapkan.mjs <folder proyek> aturan-ai`.
-7. Jalankan `check-rancangan.mjs <folder proyek>` dan perbaiki sampai DITERIMA.
+6. Tulis `rancangan/struktur-kode.md` dengan `susunan.mjs <folder proyek> mulai --fitur ...` sesuai [kode-umum.md](kode-umum.md). Bahasa dan ukurannya kamu yang memilih, jangan ditanyakan.
+7. Salin aturan untuk AI: `siapkan.mjs <folder proyek> aturan-ai`.
+8. Jalankan `check-rancangan.mjs <folder proyek>` dan perbaiki sampai DITERIMA.
 
 ## 4. Tunjukkan satu layar
 - Apa yang akan dibuat dulu, dan apa yang ditunda.
-- **Paling banyak lima** keputusan "ikut saran" yang paling mungkin ingin diganti, masing-masing satu kalimat. Biasanya: batas tukar barang (untuk toko pesan dulu: hitungan jatah dan jam batasnya), apa yang terjadi kalau uang masuk setelah pesanan batal, paket teknologi, barang yang dihapus, dan warna.
+- **Paling banyak lima** keputusan "ikut saran" yang paling mungkin ingin diganti, masing-masing satu kalimat. Biasanya: batas tukar barang (untuk toko pesan dulu: hitungan jatah dan jam batasnya), apa yang terjadi kalau uang masuk setelah pesanan batal, paket teknologi dan bahasanya, barang yang dihapus, dan warna.
 - Yang belum terbukti: kasus ujinya belum dimainkan, dan desainnya belum diuji orang.
 
 Lalu tanya satu hal: setuju mulai membangun, atau ada yang mau diganti? Kalau pengguna ingin tahu alasan sebuah keputusan, tawarkan memainkan tahap keputusan itu saja, sesuai [per-tahap.md](per-tahap.md).

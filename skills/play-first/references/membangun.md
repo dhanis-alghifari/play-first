@@ -2,10 +2,10 @@
 
 Baca ini setelah rancangannya DITERIMA **dan** pengguna setuju mulai membangun. Tujuannya: setiap kasus yang sudah ditulis menjadi tes sungguhan, dan pengguna tahu persis apa yang sudah terbukti.
 
-Contoh yang sudah jadi ada di folder `contoh/toko-kue/backend` dan `contoh/toko-kue/layar` di GitHub play-first. Pakai sebagai contoh cara berpikir. Jangan disalin mentah kalau aturan tokonya berbeda.
+Contoh yang sudah jadi ada di folder `contoh/toko-kue/backend` dan `contoh/toko-kue/layar` di GitHub play-first. Pakai sebagai contoh cara berpikir. Jangan disalin mentah kalau aturan tokonya berbeda. Contoh itu masih JavaScript karena ditulis lebih dulu; kode baru selalu TypeScript.
 
 ## Sebelum menulis kode
-1. Baca SPEC.md, PLAN.md, CLAUDE.md proyek, `rancangan/backend.md`, dan `rancangan/keamanan.md`.
+1. Baca SPEC.md, PLAN.md, CLAUDE.md proyek, `rancangan/backend.md`, `rancangan/keamanan.md`, dan `rancangan/struktur-kode.md` dengan lembar bahasanya sesuai [kode-umum.md](kode-umum.md).
 2. Sebutkan paket yang dibutuhkan, gunanya, dan lisensinya. Pasang setelah pengguna setuju, dengan versi yang dikunci.
 3. Kerjakan sesuai "Urutan membangun" di PLAN.md. Berhenti sebentar di setiap langkah dan tunjukkan hasilnya.
 
@@ -15,6 +15,8 @@ Contoh yang sudah jadi ada di folder `contoh/toko-kue/backend` dan `contoh/toko-
 - **Database sungguhan di tes.** Nyalakan database sementara untuk tes, lalu buang. Jangan pernah menunjuk ke database asli.
 - **Jam bisa diputar.** Semua kode bertanya ke satu fungsi jam, supaya tes bisa melompat ke pukul 23.59.
 - **Layanan latihan.** Pembayaran dan email latihan berjalan sebagai program terpisah, supaya bisa dimatikan atau dibuat terlambat. Mode asli harus menolak menyala dengan layanan latihan.
+
+Setelah setiap langkah, jalankan `susunan.mjs <folder proyek> cek`. Yang GAGAL diperbaiki sebelum lanjut.
 
 ## Kasus menjadi tes
 Nama tes diawali nomor dan jenisnya. Tanpa itu, hasilnya tidak bisa dicocokkan.

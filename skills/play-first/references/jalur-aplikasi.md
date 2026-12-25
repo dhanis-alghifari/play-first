@@ -71,6 +71,7 @@ Ikuti langkah 3 di [jalur-cepat.md](jalur-cepat.md) dengan perintah yang sama (`
 - FR ditulis dari cerita pengguna, dikelompokkan per orang, dan yang berjalan sendiri masuk "Otomatis". Tidak ada kartu `pilah-` di sini. Yang tidak disebut pengguna tetapi kamu anggap perlu, tulis di `## Cerita aplikasi` sebagai `(ikut saran)`.
 - NFR diambil dari baris `nfr-...` di keluaran `saran`. Ganti kata umumnya dengan halaman di aplikasi ini, misalnya "Halaman jam kosong" untuk "Halaman utama".
 - Setiap ID `khas-...` disebut di Peta kebutuhan PLAN.md, ditulis di antara tanda `` ` ``. Pengecek menolak kejadian khas yang tidak punya tempat.
+- `susunan.mjs mulai` memasukkan setiap kejadian `khas-` ke tabel Aturan. Kamu yang mengisi tempatnya.
 - Database mengikuti langkah 3 dan 4 di [database-umum.md](database-umum.md).
 - Pengaman di `rancangan/keamanan.md` tetap enam belas. Yang tidak punya bahan ditulis `tidak berlaku: <alasan>`, dan hanya diterima kalau cirinya memang `false`: uang (`kabar-pembayaran-asli`), akun (`akses-milik-sendiri`, `login-dibatasi`, `password-di-hash`, `sesi-aman`), pengelola (`peran-dicek`). `harga-dari-server` berlaku untuk angka penting apa saja, bukan hanya harga.
 

@@ -70,7 +70,7 @@ To continue later, type `/play-first` again. To check your design, type `/play-f
 | --- | --- |
 | `SPEC.md` | What the app must do, and your decisions |
 | `PLAN.md` and `schema.sql` | The database design and the build order |
-| `rancangan/` | The backend, 16 security controls, and three test cases for each requirement |
+| `rancangan/` | The backend, 16 security controls, the code structure, and three test cases for each requirement |
 | `CLAUDE.md` | Rules for the AI that builds the app |
 
 ## Does it work?
