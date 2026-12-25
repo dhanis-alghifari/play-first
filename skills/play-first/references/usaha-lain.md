@@ -1,44 +1,34 @@
-# Usaha selain toko berstok
+# Usaha dan aplikasi selain toko barang
 
 Toko yang membuat barangnya setelah dipesan, misalnya kue atau katering, tidak memakai halaman ini. Ikuti [pesan-dulu.md](pesan-dulu.md).
 
-Baca ini kalau ceritanya bukan toko barang: restoran, servis, sewa, pabrik, venue, atau aplikasi kerja lain.
-
-Katakan terus terang di awal: permainan yang siap pakai bercerita tentang toko. Untuk usaha lain, sebagian tahap bisa dipakai langsung, dan sisanya kamu tulis dari cerita pengguna. Hasilnya diperiksa dengan pengecek yang sama. Tanyakan apakah mereka mau lanjut dengan cara itu. Jalur "Cepat jadi" belum tersedia untuk usaha lain, karena sarannya ditulis untuk toko barang.
+Untuk yang lain, jalan utamanya ada di [jalur-aplikasi.md](jalur-aplikasi.md). Halaman ini berisi bahan untuk menemukan kejadian khasnya.
 
 ## Urutannya
 Satu langkah setiap kali. Jangan menunjukkan daftar ini ke pengguna.
-1. **Ceritanya.** Siapa yang memakai, dan apa yang paling sering mereka lakukan. Tulis kebutuhannya di SPEC.md.
+1. **Cepat jadi**, dengan [jalur-aplikasi.md](jalur-aplikasi.md): cerita, lima kejadian, lalu rancangan database dan backend yang diperiksa.
 2. **Design system**, dengan [design-system-umum.md](design-system-umum.md), sebelum halaman pertama dibuat.
-3. **Database dan query cepat**, dengan [database-umum.md](database-umum.md), termasuk paling banyak tiga kejadian khas usahanya dari tabel di bawah.
-4. **Backend**: daftar pintu dan siapa yang boleh, dengan bentuk di [5-backend.md](5-backend.md), dan pengaman di [keamanan.md](keamanan.md).
-5. **Membangun**, dengan [membangun.md](membangun.md), setelah pengguna setuju.
+3. **Membangun**, dengan [membangun.md](membangun.md), setelah pengguna setuju. Query diukur sesuai [database-umum.md](database-umum.md).
 
-## Yang bisa langsung dipakai
-Langkah 2 dan 3 berlaku untuk semua usaha tanpa penyesuaian, dan permainannya memakai kata dari aplikasi pengguna.
+Kalau pengguna hanya meminta satu bagian, misalnya `design system` atau `database`, kerjakan bagian itu saja.
 
-`backend`, `kode`, `infra`, `operasional`, dan `asisten` membahas hal yang ada di hampir semua usaha. Isi `play/toko.json` dengan layanan utamanya sebagai `produk`, misalnya "Cuci AC, 1 unit". Kejadian yang tidak cocok dilewati dengan `--hanya`.
+## Menemukan kejadian khasnya
+Tanyakan, "Kejadian apa yang paling Anda takutkan?" Itu bahan terbaik. Kalau pengguna bingung, pakai baris yang paling mirip:
 
-## Yang perlu ditulis sendiri
-Kartu di `play/kebutuhan/pilah.js` juga ditulis ulang supaya sesuai usahanya, dengan bentuk data yang sama. Galeri halaman di tahap tampilan ikut kartu itu, dan kartu yang tidak punya gambar siap pakai tampil sebagai kotak isian bertuliskan judulnya. Toko yang bisa diklik untuk [uji desain](uji-orang.md) hanya cocok untuk toko barang; untuk usaha lain pakai cara tanpa halaman di panduan itu.
-
-Kejadian khas usahanya ditulis di akhir `play/data/model.js`. Tulis paling banyak tiga dulu, mengikuti [menulis-model.md](menulis-model.md). Tanyakan, "Kejadian apa yang paling Anda takutkan?" Itu bahan terbaik.
-
-| Usaha | Pertanyaan yang membuka kejadian | Contoh kejadian |
+| Usaha | Pertanyaan yang membuka kejadian | Contoh kejadian (pola) |
 |---|---|---|
-| Restoran dan kafe | Bahan apa yang cepat habis tanpa jelas ke mana? | Pemakaian bahan lebih banyak daripada menu yang terjual; barang rusak dibuang tanpa dicatat |
-| Servis di lapangan | Kapan Anda tahu pekerjaannya terlambat? | Dua teknisi dijadwalkan ke jam yang sama; selesai ditandai tanpa foto |
-| Sewa properti atau alat | Siapa yang boleh tahu nomor pelanggan? | Satu unit disewa dua orang; uang jaminan dikembalikan sebelum barang dicek |
-| Pabrik dan bengkel | Kapan Anda tahu biaya satu barang? | Sisa bahan yang dipakai lagi tidak tercatat, jadi biayanya salah |
-| Venue, kelas, turnamen | Apa yang paling sering diperdebatkan? | Skor atau absen diubah tanpa alasan; dua orang memesan jam yang sama |
-| Kantor dan administrasi | Data apa yang diketik ulang di beberapa tempat? | Angka di dua laporan berbeda, dan tidak ada yang tahu mana yang benar |
+| Restoran dan kafe | Bahan apa yang cepat habis tanpa jelas ke mana? | Stok bahan diubah tanpa alasan (`tanpa-jejak`); pesanan dapur dikirim dua kali (`berulang`) |
+| Servis di lapangan | Kapan Anda tahu pekerjaannya terlambat? | Dua teknisi di jam yang sama (`rebutan`); selesai tanpa foto (`urutan`) |
+| Sewa properti atau alat | Siapa yang boleh tahu nomor pelanggan? | Satu unit disewa dua orang (`rebutan`); uang jaminan kembali sebelum barang dicek (`urutan`) |
+| Klinik dan kesehatan | Siapa yang boleh membaca catatan pasien? | Pasien lain membaca hasil periksa (`salah-orang`); pengingat tidak terkirim (`gagal-diam`) |
+| Pabrik dan bengkel | Kapan Anda tahu biaya satu barang? | Bahan dipakai melebihi rencana (`batas`); barang dikirim sebelum diperiksa (`urutan`) |
+| Kelas, sekolah, turnamen | Apa yang paling sering diperdebatkan? | Nilai atau skor berubah tanpa alasan (`tanpa-jejak`); kelas melebihi kursi (`batas`) |
+| Kantor dan administrasi | Apa yang harus disetujui dulu? | Pengeluaran jalan sebelum disetujui (`urutan`); cuti melewati jatah (`batas`) |
+| Komunitas dan donasi | Kalau uangnya ditanya, apa buktinya? | Catatan donasi berubah (`tanpa-jejak`); data anggota terbuka (`salah-orang`) |
+| Alat untuk diri sendiri | Apa yang paling menyakitkan kalau hilang? | Catatan tidak tersimpan (`gagal-diam`); tersimpan dua kali (`berulang`) |
 
-Pola di baliknya hampir selalu salah satu dari lima ini, dan contohnya sudah ada di `assets/kejadian/`:
-1. **Rebutan**: dua orang mengambil satu hal. Lihat `stok-terakhir`.
-2. **Berulang**: satu hal dikerjakan dua kali. Lihat `bayar-dua-kali` dan `tugas-dobel`.
-3. **Tanpa jejak**: angkanya berubah dan tidak ada yang tahu sebabnya. Lihat `stok-diketik-ulang`.
-4. **Salah orang**: yang tidak berhak bisa melihat atau mengubah. Lihat `pesanan-orang-lain`.
-5. **Gagal diam-diam**: berhenti bekerja tanpa kabar. Lihat `laporan-tidak-datang`.
+## Bagian toko yang masih bisa dipakai
+`kode`, `infra`, `operasional`, dan `asisten` membahas hal yang ada di banyak usaha, tetapi halamannya bercerita tentang toko. Untuk aplikasi lain, pakai panduannya saja ([9-kode.md](9-kode.md), [10-infra.md](10-infra.md), [11-operasional.md](11-operasional.md), [12-asisten.md](12-asisten.md)), tanpa halamannya. [Uji desain dengan orang](uji-orang.md) punya cara tanpa halaman.
 
 ## Batasnya
-Pengecek memastikan setiap kejadian gagal tanpa aturan dan berhasil dengan aturan. Ia tidak tahu apakah kejadiannya mewakili usaha pengguna. Jadi bacakan ceritanya ke pengguna dulu dan tanya, "Seperti ini kejadiannya?"
+Pengecek memastikan setiap kejadian gagal tanpa aturan dan berhasil dengan aturan, dan setiap kejadian khas punya tempat di rancangan. Ia tidak tahu apakah kejadiannya mewakili usaha pengguna, dan tidak tahu apakah semua FR sesuai keinginannya. Jadi bacakan ceritanya dan daftar FR-nya ke pengguna, lalu tanya, "Seperti ini?"

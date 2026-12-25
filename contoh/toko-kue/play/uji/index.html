@@ -258,7 +258,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
   function halamanKenalan() {
     var k = KENALAN[posisi.ke];
     var isi = [el('p', 'tahap', 'Kenalan ' + (posisi.ke + 1) + ' dari ' + KENALAN.length), el('h1', '', k.judul),
-      el('p', 'cerita', 'Aturan tokonya: barang boleh ditukar paling lambat 7 hari setelah diterima.')];
+      el('p', 'cerita', (M.umum ? 'Contohnya aturan sebuah toko: ' : 'Aturan tokonya: ') + 'barang boleh ditukar paling lambat 7 hari setelah diterima.')];
     if (posisi.jawab === undefined) {
       var jawab = function (boleh) { return function () { pindah({ nama: 'kenalan', ke: posisi.ke, jawab: boleh }); }; };
       petunjuk(['Tebak saja. Tidak ada nilainya.'], null);
@@ -267,7 +267,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     var terakhir = posisi.ke === KENALAN.length - 1;
     isi.push(kabarBesar(posisi.jawab === k.boleh ? 'sukses' : 'bahaya', k.boleh ? 'Harus diterima' : 'Harus ditolak', k.sebab),
       el('p', 'sela', 'Namanya: ', tanda(k.jenis)));
-    petunjuk([terakhir ? 'Setiap kebutuhan toko diuji dengan tiga jenis kasus ini.' : 'Masih aturan yang sama, tetapi keadaannya berbeda.'], terakhir ? 'Lihat papan cakupan' : 'Lanjut', function () {
+    petunjuk([terakhir ? M.umum ? 'Setiap kebutuhan aplikasi Anda diuji dengan tiga jenis kasus ini.' : 'Setiap kebutuhan toko diuji dengan tiga jenis kasus ini.' : 'Masih aturan yang sama, tetapi keadaannya berbeda.'], terakhir ? 'Lihat papan cakupan' : 'Lanjut', function () {
       if (!terakhir) { pindah({ nama: 'kenalan', ke: posisi.ke + 1 }); return; }
       sudahKenal = true;
       simpanTeks(KUNCI + ':kenal', '1');
@@ -299,7 +299,7 @@ textarea { width: 100%; margin-top: 18px; padding: 14px 16px; border: 1px solid 
     return [el('p', 'tahap', 'Papan cakupan'), el('h1', '', KASUS.length + ' kasus untuk ' + M.kebutuhan.length + ' kebutuhan'),
       el('p', 'cerita', 'Setiap kebutuhan diuji tiga kali: saat semuanya lancar, saat harus ditolak, dan tepat di batasnya.'),
       KURANG.length ? kabarBesar('bahaya', 'Masih ada kasus yang belum ditulis', 'Minta Claude melengkapi: ' + KURANG.map(function (x) { return x.replace(':', ' '); }).join(', ')) : null,
-      lajur('Kebutuhan fungsional', 'Toko bisa apa?', 'FR'), lajur('Kebutuhan nonfungsional', 'Seberapa baik toko melakukannya?', 'NFR')];
+      lajur('Kebutuhan fungsional', M.umum ? 'Aplikasinya bisa apa?' : 'Toko bisa apa?', 'FR'), lajur('Kebutuhan nonfungsional', M.umum ? 'Seberapa baik melakukannya?' : 'Seberapa baik toko melakukannya?', 'NFR')];
   }
 
   // ---------- 3. Satu kasus ----------

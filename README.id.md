@@ -4,7 +4,7 @@
 
 **Mainkan dulu aplikasinya, baru dibangun.**
 
-Skill Claude Code untuk pemula. Dari ide toko online sampai rancangan yang siap dibangun.
+Skill Claude Code untuk pemula. Dari ide aplikasi sampai rancangan yang siap dibangun. Boleh toko online, booking, aplikasi kantor, atau alat untuk dirimu sendiri.
 
 [Coba dulu](#coba-dalam-satu-menit) · [Pasang](#pasang) · [Pakai](#pakai) · [Panduan lengkap](docs/id/panduan.md)
 
@@ -24,6 +24,8 @@ Tidak perlu akun, server, atau Claude Code.
 2. Buka file ZIP-nya.
 3. Buka `contoh/toko-baju-lengkap/play/cepat/index.html` di browser.
 
+Contoh yang bukan toko ada di `contoh/jadwal-servis/play/cepat/index.html`.
+
 ![Lima kejadian dalam satu halaman](docs/id/cepat.png)
 
 ## Pasang
@@ -42,8 +44,14 @@ npx skills add dhanis-alghifari/play-first --agent claude-code
    /play-first Saya mau bikin toko online baju. Saya masih pemula.
    ```
 
+   Tidak harus toko:
+
+   ```text
+   /play-first Saya mau aplikasi pengajuan cuti untuk kantor saya.
+   ```
+
 2. Jawab beberapa pertanyaan singkat, satu per satu. Kalau belum tahu, jawab saja "sarankan saja".
-3. Buka halaman yang disebut Claude. Mainkan lima kejadian yang paling berisiko, dan pilih aturannya satu per satu.
+3. Buka halaman yang disebut Claude. Mainkan lima kejadian yang paling berisiko di aplikasimu, dan pilih aturannya satu per satu.
 4. Tekan **Salin keputusan saya**, lalu tempel di chat.
 
 Setelah itu Claude melengkapi rancangannya, menandai mana yang berasal dari sarannya, dan memeriksa semuanya. Setiap saran boleh kamu ganti. Aplikasinya tidak dibangun sebelum kamu setuju.
@@ -77,14 +85,14 @@ Pembayaran dan email di aplikasi ini masih latihan.
 
 Bagian ini tidak perlu untuk mulai. Penjelasannya ada di [panduan lengkap](docs/id/panduan.md).
 
-- **Mendalami satu bagian.** Ada [dua belas tahap](docs/id/panduan.md#sepuluh-tahap) yang bisa dimainkan, misalnya `/play-first database`.
+- **Mendalami satu bagian.** Untuk toko ada [dua belas tahap](docs/id/panduan.md#sepuluh-tahap) yang bisa dimainkan. Untuk aplikasi lain, database dan backend-nya bisa dimainkan.
 - **Menguji desain dengan orang**, atau [memakai Figma](docs/id/panduan.md#tahap-desain).
 - **Membuat design system untuk aplikasi apa saja**, bukan hanya toko: [`/play-first design system`](docs/id/panduan.md#design-system-untuk-aplikasi-apa-saja).
 - **Merancang database untuk aplikasi apa saja dan menemukan query yang lambat**: [`/play-first database`](docs/id/panduan.md#database-dan-query-cepat-untuk-aplikasi-apa-saja).
 
 ## Batasannya
 
-- Permainan yang siap pakai bercerita tentang toko. Untuk usaha lain, Claude menulis kejadiannya dari ceritamu, dan bagian ini belum sematang yang untuk toko.
+- Permainan untuk toko paling lengkap. Untuk [aplikasi lain](docs/id/panduan.md#aplikasi-yang-bukan-toko), Claude memasukkan ceritamu ke tujuh jenis kejadian. Pengecek tidak tahu apakah ceritanya sesuai dengan usahamu, jadi baca baik-baik.
 - Yang diperiksa adalah rancangannya, bukan aplikasi jadinya.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 

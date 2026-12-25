@@ -1,25 +1,5 @@
   // Database untuk aplikasi apa saja: tiga kejadian supaya catatannya benar, empat supaya tetap cepat.
-  // APLIKASI berasal dari play/aplikasi.json. Kata-katanya mengikuti jenis aplikasi, dan bisa diganti lewat "kata".
-  var KATA = {
-    toko: { benda: 'pesanan', satu: 'Barang terakhir di rak', ambil: 'Beli sekarang', induk: 'Barang', namaInduk: 'Tas anyaman' },
-    jadwal: { benda: 'jadwal', satu: 'Sabtu pukul 10.00', ambil: 'Pesan jam ini', induk: 'Layanan', namaInduk: 'Cuci AC' },
-    kerja: { benda: 'tugas', satu: 'Mobil kantor hari Senin', ambil: 'Pakai mobil ini', induk: 'Proyek', namaInduk: 'Buka cabang baru' },
-    perkenalan: { benda: 'pesan masuk', satu: 'Konsultasi hari Sabtu', ambil: 'Pilih hari ini', induk: 'Layanan', namaInduk: 'Foto acara' },
-    kelas: { benda: 'jawaban', satu: 'Kursi terakhir di kelas Sabtu', ambil: 'Ikut kelas', induk: 'Kelas', namaInduk: 'Menggambar' },
-    lain: { benda: 'catatan', satu: 'Tempat terakhir', ambil: 'Ambil tempat', induk: 'Kelompok', namaInduk: 'Kelompok pertama' },
-  };
-  var W = Object.assign({}, KATA[APLIKASI.jenis], APLIKASI.kata);
-  var BANYAK = 100000;
-
-  function tabel(judul, kolom, baris) { return { judul: judul, kolom: kolom, baris: baris }; }
-  function awas(teks) { return { teks: teks, bahaya: true }; }
-  function sukses(teks) { return { jenis: 'sukses', teks: teks }; }
-  function bahaya(teks) { return { jenis: 'bahaya', teks: teks }; }
-  function info(teks) { return { jenis: '', teks: teks }; }
-  function titik(angka) { return String(angka).replace(/\B(?=(\d{3})+$)/g, '.'); }
-  // Batang yang memperlihatkan berapa baris yang dibaca. Batasnya sama untuk semua kejadian cepat.
-  function dibaca(baris) { return [{ nama: 'Baris yang dibaca', isi: baris, batas: 100 }]; }
-  function terbaca(baris) { return baris > 100 ? awas(titik(baris)) : titik(baris); }
+  // Kata dan alat bantunya ada di alat-umum.js.
 
   globalThis.PlayModel = {
     toko: { nama: APLIKASI.nama, warna: APLIKASI.warna },

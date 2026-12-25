@@ -1,9 +1,9 @@
 # play-first
 
-Skill yang membawa pemula dari ide toko online sampai rancangan yang siap dibangun. Pintu masuknya satu, yaitu jalur "Cepat jadi". Sepuluh tahap dan dua tahap tambahan hanya dibuka kalau dibutuhkan. Jangan menambah pilihan di awal. Rancangannya ada di IDE.md.
+Skill yang membawa pemula dari ide aplikasi apa saja sampai rancangan yang siap dibangun. Ikuti aplikasi yang diinginkan pengguna, jangan memaksanya menjadi toko. Pintu masuknya satu, yaitu jalur "Cepat jadi". Sepuluh tahap dan dua tahap tambahan hanya dibuka kalau dibutuhkan. Jangan menambah pilihan di awal. Rancangannya ada di IDE.md.
 
 - Jalankan tes: `node --test`
-- Periksa contoh: `node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap`
+- Periksa contoh: `node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap` (juga `contoh/toko-kue` dan `contoh/jadwal-servis`)
 - Jangan mengubah tes supaya lulus. Perbaiki kodenya.
 - Jangan commit tanpa izin pengguna.
 - README.md berbahasa Inggris dengan kalimat pendek gaya ASD-STE100. README.id.md versi Indonesianya; ubah keduanya bersamaan. README hanya berisi yang dibutuhkan untuk mulai. Penjelasan lain masuk ke docs/en/guide.md dan docs/id/panduan.md, juga bersamaan.
@@ -14,6 +14,7 @@ Skill yang membawa pemula dari ide toko online sampai rancangan yang siap dibang
 - Design system untuk aplikasi apa saja: permainannya assets/gaya.html, berkas awalnya scripts/gaya-awal.mjs dan assets/lembar. Setelah mengubah gaya.html atau bahasa.js, jalankan `siapkan.mjs contoh/jadwal-servis gaya`. Tabel Komponen di gaya-awal.mjs dan lembar komponen.html harus berisi daftar yang sama.
 - Bagian "Tampilan selalu dari design system" di assets/proyek/CLAUDE.md harus sama dengan assets/proyek/tampilan.md, dan CLAUDE.md di ketiga contoh ikut diperbarui.
 - Database dan query untuk aplikasi apa saja: kejadiannya assets/kejadian/data.js, pengeceknya scripts/query.mjs dan scripts/relasi.mjs. Setelah mengubah data.js, hapus `play/data/model.js` di contoh/jadwal-servis lalu jalankan `siapkan.mjs contoh/jadwal-servis data`. Setelah mengubah query atau schema.sql contoh, jalankan `query.mjs <contoh> ukur` (toko kue: tambahkan `--log contoh/toko-kue/backend/.latihan/query.log` setelah `npm run tes`).
+- Aplikasi yang bukan toko: ceritanya play/aplikasi.json, kejadiannya assets/kejadian/pola.js, aman.js, dan aplikasi.js, kata dan cirinya alat-umum.js. Setelah mengubahnya, hapus `play/data/model.js` di contoh/jadwal-servis lalu jalankan `siapkan.mjs contoh/jadwal-servis` dengan `data`, `cepat`, dan `uji`. Kejadian baru dicoba dengan semua aplikasi di tests/bantuan/aplikasi.mjs, dan ID-nya ditambahkan ke KEJADIAN_UMUM di model.mjs.
 - Bagian "Query selalu cepat" di assets/proyek/CLAUDE.md harus sama dengan assets/proyek/query.md, dan CLAUDE.md di ketiga contoh ikut diperbarui.
 - Toko yang membuat barang setelah dipesan (`pesanDulu` di toko.json) disesuaikan di assets/kejadian/pesan-dulu. Kalau kalimat tentang stok di kejadian asli diubah, sesuaikan juga kata.json di sana.
 - Semua teks untuk pengguna memakai bahasa sehari-hari, tanpa SQL. Tombol kedua selalu "Kembali".

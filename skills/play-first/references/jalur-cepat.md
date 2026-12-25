@@ -2,7 +2,7 @@
 
 Ini jalan utama `/play-first`. Langsung dipakai tanpa menawarkan pilihan jalur.
 
-Tujuan: rancangan yang siap dibangun dengan satu kali bermain dan satu kali menyalin. Yang dihemat adalah waktu pengguna, bukan keamanannya. Untuk toko barang, baik yang punya stok maupun yang membuat barangnya setelah dipesan; usaha lain ikuti [usaha-lain.md](usaha-lain.md).
+Tujuan: rancangan yang siap dibangun dengan satu kali bermain dan satu kali menyalin. Yang dihemat adalah waktu pengguna, bukan keamanannya. Halaman ini untuk toko barang, baik yang punya stok maupun yang membuat barangnya setelah dipesan. Aplikasi lain ikuti [jalur-aplikasi.md](jalur-aplikasi.md).
 
 ## 1. Cerita, paling banyak dua pertanyaan
 Tanya hanya yang belum terjawab, satu per giliran, dan selalu boleh dijawab "sarankan saja":

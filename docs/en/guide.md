@@ -6,6 +6,7 @@ You do not need this page to start. Read it when you want to know more about one
 
 - [Other ways to install and start](#other-ways-to-install-and-start)
 - [Two paths](#two-paths)
+- [Apps that are not shops](#apps-that-are-not-shops)
 - [How it works](#how-it-works)
 - [The stages](#the-stages)
 - [Design the database and the backend](#design-the-database-and-the-backend)
@@ -50,6 +51,32 @@ To see all the stages in one place, open `contoh/toko-baju-lengkap/play/peta.htm
 You can change the path at all times. Claude does not ask for the same decision again. The important rules are the same on the two paths. The stock never goes below zero, nobody pays two times, and the sixteen safeguards are necessary.
 
 ![Quick start: five incidents on one page](cepat.png)
+
+## Apps that are not shops
+
+You use the same command and the same path. The difference is the story. Claude asks who uses the app and which incident you fear the most. Your answer becomes the first incidents on the page.
+
+![A library app. A member takes 4 books, but the limit is 3](aplikasi.png)
+
+Claude selects one of these seven types for each story:
+
+| Type | Example |
+| --- | --- |
+| Two people take one thing | Two patients have the same time with one doctor |
+| One thing occurs two times | One book loan becomes two |
+| Too many | A staff member asks for more leave than they have |
+| A step is skipped | A technician marks the work as done without a photo |
+| A change has no history | A grade changes, and nobody knows why |
+| The wrong person can look | A student reads the report of another student |
+| A failure that nobody sees | A reminder is not sent |
+
+Claude writes only the sentences. The skill already contains the action of each type, and the checker plays it with and without the rule.
+
+The skill also does not ask about things that your app does not have. An app without payments has no payment incident. An app for one person has no password incident. If the design later contains payments, the checker rejects it until you correct the story.
+
+To learn more, ask for the database or the backend of your app. Then you play up to 16 incidents. The twelve stages below are only for shops.
+
+See the [AC service example](../../contoh/jadwal-servis): 12 requirements, 36 cases, and 12 measured queries. It is a design with one sample page. Nobody built the app yet.
 
 ## How it works
 
@@ -246,7 +273,9 @@ See these shop examples: a [clothes shop](../../contoh/toko-baju-lengkap) with a
 
 ## All the limits
 
-- The ready-made games are about shops, but the design system page and the database page are for all types of app. The shop can have stock, or it can make each product after the order. For a different business, Claude writes new incidents from your story. This function is less mature.
+- Shops have the most games: twelve stages, a page gallery, and a shop that people can click. The shop can have stock, or it can make each product after the order.
+- For other apps, Claude writes your story into seven types of incidents. The checker cannot know if the story and the requirements agree with your business. Read them before you agree to build.
+- Your own incidents are in one language only. The **ID** and **EN** buttons do not translate them.
 - The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app. The result script reads the names of the tests. It cannot know if a test is good.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 - The design test uses an example shop on one screen. It shows where people are confused. It does not measure the speed or the errors of the real app.

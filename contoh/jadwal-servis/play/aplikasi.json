@@ -1,5 +1,39 @@
 {
   "nama": "Servis Sejuk",
   "warna": "#17663f",
-  "jenis": "jadwal"
+  "jenis": "jadwal",
+  "ciri": { "akun": true, "pengelola": true, "uang": false, "rebutan": true },
+  "kata": { "aksiPengelola": "Pindahkan teknisi", "angka": "Rumah hari ini", "angkaAsli": "4 rumah", "angkaPalsu": "1 rumah" },
+  "khas": [
+    {
+      "pola": "urutan",
+      "id": "khas-selesai-tanpa-foto",
+      "judul": "Ditandai selesai tanpa foto",
+      "cerita": "Budi menekan selesai saat masih di jalan ke rumah Ani.",
+      "hal": "Servis AC di rumah Ani",
+      "gambar": "🔧",
+      "orang": ["Budi"],
+      "tombol": "Tandai selesai",
+      "syarat": "Foto hasil servis",
+      "aturan": "Servis baru bisa ditandai selesai setelah fotonya ada.",
+      "akibat": "Ani mengeluh belum ada yang datang, dan tidak ada bukti pekerjaannya.",
+      "wajib": true
+    },
+    {
+      "pola": "batas",
+      "id": "khas-teknisi-penuh",
+      "judul": "Teknisi mendapat terlalu banyak rumah",
+      "cerita": "Budi sudah punya 4 rumah hari Sabtu, lalu satu rumah lagi ditambahkan.",
+      "hal": "Rumah untuk Budi hari Sabtu",
+      "gambar": "🏠",
+      "orang": ["Admin"],
+      "tombol": "Tambah satu rumah",
+      "batas": 4,
+      "sudah": 4,
+      "minta": 1,
+      "satuan": "rumah",
+      "aturan": "Satu teknisi paling banyak 4 rumah sehari.",
+      "akibat": "Rumah terakhir baru didatangi malam hari, atau tidak didatangi sama sekali."
+    }
+  ]
 }

@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
-import { ASET, buatModel } from './model.mjs';
+import { ASET, buatModel, buatModelCepat } from './model.mjs';
 import { NAMA_LANJUTAN, TAHAP, folderTahap, idHalaman } from './tahap.mjs';
 
 const POLA = /^[-*]\s+([^\s:]+):\s*(?:dipilih pengguna|ikut saran|aturan wajib|chosen by the user|recommendation used|mandatory rule)(?!\w)(.*)$/gim;
@@ -79,16 +79,35 @@ function penerjemah(toko) {
   return konteks.Bahasa.T;
 }
 
-const bacaSpec = (folder) => (existsSync(join(folder, 'SPEC.md')) ? readFileSync(join(folder, 'SPEC.md'), 'utf8') : '');
-export function belumDicatat(folder, toko, spec = bacaSpec(folder)) {
-  const tercatat = keputusan(spec);
-  return semuaSaran(folder, toko, tercatat).filter((s) => !tercatat.has(s.id));
+// Aplikasi yang bukan toko: kejadian yang tidak dimainkan, mutu, dan awal design system. Semuanya dari play/aplikasi.json.
+const GAYA = [['huruf', 'Bersih'], ['sudut', 'Lembut'], ['jarak', 'Lega']];
+function saranAplikasi(aplikasi) {
+  const T = penerjemah(aplikasi);
+  const konteks = vm.createContext({});
+  vm.runInContext(buatModelCepat(aplikasi, true), konteks, { timeout: 5000 });
+  const { lainnya, mutu } = konteks.PlayModel;
+  const baris = (tahap, id, cara, kalimat) => ({ tahap: T(tahap), id, cara: T(cara), kalimat });
+  const kejadian = (awalan) => lainnya.filter((k) => k.id.startsWith('aman-') === awalan);
+  return [
+    ...mutu.map((m) => baris('Kebutuhan', m.id, m.wajib ? 'aturan wajib' : 'ikut saran', `${T(m.kalimat)}.`)),
+    baris('Design system', 'warna-utama', 'ikut saran', `${aplikasi.warna}.`),
+    ...GAYA.map(([id, isi]) => baris('Design system', id, 'ikut saran', `${T(isi)}.`)),
+    baris('Design system', 'gaya-kebiasaan', 'aturan wajib', T('Cari dulu di design system, tambahkan kalau belum ada, baru susun halamannya.')),
+    ...kejadian(false).map((k) => baris('Database', k.id, ...barisKejadian(k, T))),
+    ...kejadian(true).map((k) => baris('Backend', k.id, ...barisKejadian(k, T))),
+  ];
 }
 
-export function saranBelumDicatat(folder, toko) {
+const bacaSpec = (folder) => (existsSync(join(folder, 'SPEC.md')) ? readFileSync(join(folder, 'SPEC.md'), 'utf8') : '');
+export function belumDicatat(folder, toko, umum, spec = bacaSpec(folder)) {
+  const tercatat = keputusan(spec);
+  return (umum ? saranAplikasi(toko) : semuaSaran(folder, toko, tercatat)).filter((s) => !tercatat.has(s.id));
+}
+
+export function saranBelumDicatat(folder, toko, umum) {
   const baris = [];
   let tahap = '';
-  for (const s of belumDicatat(folder, toko)) {
+  for (const s of belumDicatat(folder, toko, umum)) {
     if (s.tahap !== tahap) baris.push(...(tahap ? [''] : []), `**${s.tahap}**`);
     tahap = s.tahap;
     baris.push(`- ${s.id}: ${s.cara}. ${s.kalimat}`);

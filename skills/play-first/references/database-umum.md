@@ -32,7 +32,7 @@ Minta pengguna membuka `play/data/index.html`. Isinya tujuh kejadian: tiga supay
 
 Setelah pengguna menempel keputusannya, catat di `## Keputusan` SPEC.md, lalu jalankan `check-play.mjs <folder proyek> data`.
 
-Kejadian khas usahanya ditambahkan setelah itu, paling banyak tiga, sesuai [usaha-lain.md](usaha-lain.md).
+Kejadian khas aplikasinya dimainkan di jalan utama, sesuai [jalur-aplikasi.md](jalur-aplikasi.md).
 
 ## 3. Dari cerita menjadi catatan
 Kerjakan bersama pengguna dengan bahasa sehari-hari. Satu pertanyaan setiap kali.
@@ -40,7 +40,7 @@ Kerjakan bersama pengguna dengan bahasa sehari-hari. Satu pertanyaan setiap kali
 2. **Satu catatan, satu hal.** Kalau satu kolom berisi daftar, misalnya "anggota: Ani, Budi", itu catatan sendiri.
 3. **Hubungannya.** "Satu pelanggan punya berapa jadwal? Satu jadwal milik berapa pelanggan?" Kalau dua-duanya bisa banyak, dibutuhkan catatan penghubung.
 4. **Yang berubah dan yang terkunci.** Harga, nama, atau aturan yang berlaku saat kejadian disalin ke catatannya, bukan dibaca dari data terbaru.
-5. **Lima pola** di [usaha-lain.md](usaha-lain.md). Untuk setiap pola, sebutkan di mana ia bisa terjadi di aplikasi ini, atau katakan tidak ada.
+5. **Tujuh pola** di [jalur-aplikasi.md](jalur-aplikasi.md#memilih-pola-untuk-khas). Untuk setiap pola, sebutkan di mana ia bisa terjadi di aplikasi ini, atau katakan tidak ada.
 
 Tulis tabel `Catatan | Isinya | Terhubung ke` di PLAN.md, lalu bacakan kembali.
 

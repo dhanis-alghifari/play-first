@@ -1,6 +1,6 @@
 # Keamanan
 
-Dipakai sejak tahap 1, ditulis lengkap di tahap 5, dan dicek lagi di tahap 9 dan 10. Pengaman ini wajib. Angkanya boleh disesuaikan, pengamannya tidak boleh dimatikan. Kalau pengguna meminta mematikannya, jelaskan akibatnya dalam satu kalimat dan tawarkan cara lain.
+Dipakai sejak tahap 1, ditulis lengkap di tahap 5, dan dicek lagi di tahap 9 dan 10. Pengaman ini wajib. Angkanya boleh disesuaikan, pengamannya tidak boleh dimatikan. Untuk aplikasi yang bukan toko, pengaman tanpa bahan boleh ditandai tidak berlaku sesuai [jalur-aplikasi.md](jalur-aplikasi.md#4-kamu-yang-melengkapi), dan kejadiannya dimainkan di `play/aman`. Kalau pengguna meminta mematikannya, jelaskan akibatnya dalam satu kalimat dan tawarkan cara lain.
 
 ## Enam belas pengaman
 Kolom terakhir menunjukkan permainan yang mengajarkannya.

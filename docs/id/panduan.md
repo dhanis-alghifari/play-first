@@ -6,6 +6,7 @@ Halaman ini tidak perlu dibaca untuk mulai. Buka kalau kamu ingin tahu lebih ban
 
 - [Cara lain memasang dan mulai](#cara-lain-memasang-dan-mulai)
 - [Dua jalur](#dua-jalur)
+- [Aplikasi yang bukan toko](#aplikasi-yang-bukan-toko)
 - [Cara kerjanya](#cara-kerjanya)
 - [Sepuluh tahap](#sepuluh-tahap)
 - [Merancang database dan backend](#merancang-database-dan-backend)
@@ -50,6 +51,32 @@ Untuk melihat semua tahap di satu tempat, buka `contoh/toko-baju-lengkap/play/pe
 Kamu bisa pindah kapan saja, dan yang sudah diputuskan tidak ditanyakan lagi. Aturan pentingnya sama di kedua jalur: stok tidak boleh minus, satu pesanan tidak bisa dibayar dua kali, dan enam belas pengaman harus ada.
 
 ![Lima kejadian dalam satu halaman di jalur Cepat jadi](cepat.png)
+
+## Aplikasi yang bukan toko
+
+Perintah dan jalurnya sama. Yang berbeda ceritanya. Claude bertanya siapa yang memakai aplikasimu, dan kejadian apa yang paling kamu takutkan. Jawabanmu menjadi kejadian pertama di halaman permainan.
+
+![Aplikasi servis AC. Teknisi mendapat 5 rumah, padahal batasnya 4](aplikasi.png)
+
+Claude memilih salah satu dari tujuh jenis ini untuk setiap cerita:
+
+| Jenis | Contohnya |
+| --- | --- |
+| Dua orang mengambil satu hal | Dua pasien di jam dokter yang sama |
+| Satu hal terjadi dua kali | Satu pinjaman buku tercatat dua kali |
+| Melewati batas | Cuti yang diajukan lebih banyak dari sisanya |
+| Langkahnya dilewati | Pekerjaan ditandai selesai tanpa foto |
+| Berubah tanpa riwayat | Nilai berubah, dan tidak ada yang tahu kenapa |
+| Dilihat orang yang salah | Rapor dibaca teman sekelas |
+| Gagal tanpa kabar | Pengingat tidak terkirim |
+
+Claude hanya menulis kalimatnya. Jalannya kejadian sudah ada di skill ini, dan pengecek memainkannya dengan dan tanpa aturan.
+
+Yang tidak ada di aplikasimu juga tidak ditanyakan. Aplikasi yang tidak menerima uang tidak punya kejadian pembayaran, dan aplikasi untuk satu orang tidak punya kejadian password. Kalau nanti rancangannya berisi pembayaran, pengecek menolaknya sampai ceritanya dibetulkan.
+
+Mau lebih dalam? Minta database atau backend untuk aplikasimu, dan kamu bisa memainkan sampai 16 kejadian. Dua belas tahap di bawah hanya untuk toko.
+
+Lihat [contoh servis AC](../../contoh/jadwal-servis): 12 kebutuhan, 36 kasus, dan 12 query yang sudah diukur. Isinya rancangan dan satu halaman contoh. Aplikasinya belum dibangun.
 
 ## Cara kerjanya
 
@@ -245,7 +272,9 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 
 ## Semua batasannya
 
-- Permainan yang siap pakai bercerita tentang toko, kecuali halaman design system dan database yang berlaku untuk aplikasi apa saja. Tokonya boleh punya stok, boleh juga membuat barangnya setelah dipesan. Untuk restoran, servis, sewa, atau aplikasi kerja lain, Claude menulis kejadiannya dari ceritamu dengan [panduan ini](../../skills/play-first/references/usaha-lain.md) dan pengecek yang sama. Jalur ini belum sematang yang untuk toko.
+- Permainan untuk toko paling lengkap: dua belas tahap, galeri halaman, dan toko yang bisa diklik orang lain. Tokonya boleh punya stok, boleh juga membuat barangnya setelah dipesan.
+- Untuk aplikasi lain, Claude memasukkan ceritamu ke tujuh jenis kejadian. Pengecek tidak tahu apakah cerita dan kebutuhannya sesuai dengan usahamu. Baca dulu sebelum setuju membangun.
+- Kejadian dari ceritamu hanya punya satu bahasa. Tombol **ID** dan **EN** tidak menerjemahkannya.
 - Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan. Skrip hasil uji membaca nama tesnya, jadi ia tidak tahu apakah isi tesnya bagus.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.

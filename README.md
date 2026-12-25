@@ -4,7 +4,7 @@
 
 **Play the app first. Then build it.**
 
-A Claude Code skill for beginners. It takes you from an online shop idea to a design that is ready to build.
+A Claude Code skill for beginners. It takes you from an app idea to a design that is ready to build. The app can be an online shop, a booking page, an office tool, or an app only for you.
 
 [Try the demo](#try-it-in-one-minute) · [Install](#install) · [Use](#use) · [Full guide](docs/en/guide.md) · [Bahasa Indonesia](README.id.md)
 
@@ -30,6 +30,8 @@ You do not need an account, a server, or Claude Code for the demo.
 3. Open `contoh/toko-baju-lengkap/play/cepat/index.html` in your browser.
 4. Click **EN** to use English.
 
+For an example that is not a shop, open `contoh/jadwal-servis/play/cepat/index.html`. Its story is in Indonesian.
+
 ![Quick start: five incidents on one page](docs/en/cepat.png)
 
 ## Install
@@ -48,8 +50,14 @@ npx skills add dhanis-alghifari/play-first --agent claude-code
    /play-first I want to make an online clothes shop. I am a beginner.
    ```
 
+   It does not have to be a shop:
+
+   ```text
+   /play-first I want an app where my staff ask for leave.
+   ```
+
 2. Answer a few short questions, one at a time. If you do not know the answer, ask for a suggestion.
-3. Open the page that Claude gives you. Play the five incidents with the most risk, and select a rule for each one.
+3. Open the page that Claude gives you. Play the five incidents with the most risk in your app, and select a rule for each one.
 4. Click **Copy my decisions**. Paste the text into the chat.
 
 Claude then completes the design, marks its own suggestions, and checks everything. You can change each suggestion. Claude does not build the app before you agree.
@@ -83,14 +91,14 @@ The payments and the email in this app are for practice only.
 
 You do not need these parts to start. The [full guide](docs/en/guide.md) explains them.
 
-- **Learn one part in detail.** There are [twelve stages](docs/en/guide.md#the-stages) that you can play, for example `/play-first database`.
+- **Learn one part in detail.** For a shop, there are [twelve stages](docs/en/guide.md#the-stages) that you can play. For other apps, you can play the database and the backend.
 - **Test the design with people**, or [use Figma](docs/en/guide.md#the-design-stages).
 - **Make a design system for any app**, not only a shop: [`/play-first design system`](docs/en/guide.md#design-system-for-any-app).
 - **Design a database for any app and find slow queries**: [`/play-first database`](docs/en/guide.md#database-and-fast-queries-for-any-app).
 
 ## Limits
 
-- The ready-made games are about shops. For a different business, Claude writes new incidents from your story. This function is less mature.
+- Shops have the most games. For [other apps](docs/en/guide.md#apps-that-are-not-shops), Claude puts your story into seven types of incidents. The checker cannot know if the story agrees with your business, so read it carefully.
 - The checker examines the design, not the completed app.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 
