@@ -1,6 +1,6 @@
 # Susunan kode untuk aplikasi apa saja
 
-Baca ini saat menulis `rancangan/struktur-kode.md`, dan sekali lagi sebelum kode pertama. Setelah itu buka **satu** lembar bahasa saja, yang disebut oleh perintah `kenali`.
+Baca ini saat menulis `rancangan/struktur-kode.md`, dan sekali lagi sebelum kode pertama. Setelah itu buka **satu** lembar bahasa saja, yang disebut oleh perintah `kenali` atau `mulai`.
 
 ## 1. Pilih, tanpa bertanya
 ```sh
@@ -8,7 +8,7 @@ node <folder skill>/scripts/susunan.mjs <folder proyek> kenali
 node <folder skill>/scripts/susunan.mjs <folder proyek> mulai --fitur akun,jadwal,laporan
 ```
 - **Sudah ada kode:** ikuti bahasa dan foldernya. Tulis folder yang sebenarnya di Peta folder. Yang sudah telanjur melanggar masuk Pengecualian, bukan dirombak tanpa diminta.
-- **Belum ada kode:** TypeScript, kecuali pengguna atau timnya memakai bahasa lain (`--bahasa`). Kalau `paket` di SPEC.md "Satu aplikasi", tambahkan `--kerangka next`.
+- **Belum ada kode:** TypeScript, kecuali pengguna atau timnya meminta bahasa lain (`--bahasa`). Bahasa apa pun boleh, ikuti permintaannya. Kalau `paket` di SPEC.md "Satu aplikasi", tambahkan `--kerangka next`.
 - Nama fitur diambil dari Peta kebutuhan PLAN.md, dengan kata milik pengguna. Bukan nama teknis seperti `service`.
 - Ukuran dipilih skrip dari jumlah fitur dan ada tidaknya uang. Sebutkan ke pengguna dalam satu kalimat, bukan sebagai pertanyaan.
 

@@ -1,6 +1,6 @@
 # play-first
 
-Skill yang membawa pemula dari ide aplikasi apa saja sampai rancangan yang siap dibangun. Ikuti aplikasi yang diinginkan pengguna, jangan memaksanya menjadi toko. Pintu masuknya satu, yaitu jalur "Cepat jadi". Sepuluh tahap dan dua tahap tambahan hanya dibuka kalau dibutuhkan. Jangan menambah pilihan di awal. Rancangannya ada di IDE.md.
+Skill yang membawa pemula dari ide aplikasi apa saja sampai aplikasinya dibangun satu langkah setiap kali. Ikuti aplikasi yang diinginkan pengguna, jangan memaksanya menjadi toko. Pintu masuknya satu, yaitu jalur "Cepat jadi". Sepuluh tahap dan dua tahap tambahan hanya dibuka kalau dibutuhkan. Jangan menambah pilihan di awal. Rancangannya ada di IDE.md.
 
 - Jalankan tes: `node --test`
 - Periksa contoh: `node skills/play-first/scripts/check-rancangan.mjs contoh/toko-baju-lengkap` (juga `contoh/toko-kue` dan `contoh/jadwal-servis`)
@@ -19,6 +19,7 @@ Skill yang membawa pemula dari ide aplikasi apa saja sampai rancangan yang siap 
 - Toko yang membuat barang setelah dipesan (`pesanDulu` di toko.json) disesuaikan di assets/kejadian/pesan-dulu. Kalau kalimat tentang stok di kejadian asli diubah, sesuaikan juga kata.json di sana.
 - Semua teks untuk pengguna memakai bahasa sehari-hari, tanpa SQL. Tombol kedua selalu "Kembali".
 - Teks permainan ditulis dalam bahasa Indonesia, lalu diterjemahkan saat tampil oleh assets/bahasa.js. Kalau menambah atau mengubah teks, tambahkan juga bahasa Inggrisnya di sana. Gambar README ada di docs/id dan docs/en.
-- Susunan kode untuk aplikasi apa saja: aturannya scripts/susunan.mjs, peta folder dan pembaca import per bahasa di scripts/susunan-bahasa.mjs. Bahasa atau kerangka baru ditambahkan juga ke references/kode-<bahasa>.md (paling besar 1,5 KB), tautannya di SKILL.md, dan contoh benar serta salahnya di tests/bantuan/susunan.mjs.
+- Susunan kode untuk aplikasi apa saja: aturannya scripts/susunan.mjs, peta folder dan pembaca import per bahasa di scripts/susunan-bahasa.mjs. Bahasa atau kerangka baru ditambahkan juga ke references/kode-<bahasa>.md (paling besar 1,5 KB), tautannya di SKILL.md, dan contoh benar serta salahnya di tests/bantuan/susunan.mjs. Bahasa tanpa lembar sendiri memakai kode-lain.md, dan `cek` tidak pernah menyebutnya LULUS.
 - Bagian "Susunan kode" di assets/proyek/CLAUDE.md harus sama dengan assets/proyek/kode.md, dan CLAUDE.md di ketiga contoh ikut diperbarui.
 - Kode aplikasi baru di contoh ditulis dengan TypeScript dan lulus `susunan.mjs <contoh> cek`. Skrip skill tetap .mjs supaya bisa dijalankan tanpa pemasangan.
+- Melanjutkan proyek: scripts/lanjut.mjs, panduannya references/langkah.md. Skrip baru yang dijalankan langsung ditutup dengan `jalankan` dari scripts/galat.mjs. Bagian "Pesan yang mudah dipahami" dan "Satu langkah setiap kali" di assets/proyek/CLAUDE.md harus sama di ketiga contoh.

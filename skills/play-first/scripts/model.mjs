@@ -29,7 +29,7 @@ const CONTOH_TOKO = {
   ],
 };
 
-export class Salah extends Error {}
+export class Salah extends Error { constructor(pesan, kode = 1) { super(pesan); this.kode = kode; } }
 
 function cekBarang(barang, tempat) {
   const salah = [];

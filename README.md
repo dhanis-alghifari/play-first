@@ -4,7 +4,7 @@
 
 **Play the app first. Then build it.**
 
-A Claude Code skill for beginners. It takes you from an app idea to a design that is ready to build. The app can be an online shop, a booking page, an office tool, or an app only for you.
+A Claude Code skill for beginners. It takes you from an app idea to a working app, one feature at a time. The app can be an online shop, a booking page, an office tool, or an app only for you.
 
 [Try the demo](#try-it-in-one-minute) · [Install](#install) · [Use](#use) · [Full guide](docs/en/guide.md) · [Bahasa Indonesia](README.id.md)
 
@@ -62,7 +62,23 @@ npx skills add dhanis-alghifari/play-first --agent claude-code
 
 Claude then completes the design, marks its own suggestions, and checks everything. You can change each suggestion. Claude does not build the app before you agree.
 
-To continue later, type `/play-first` again. To check your design, type `/play-first cek`.
+Then Claude builds one feature. You try it in your browser and tell Claude what you see. Only then does Claude build the next one.
+
+To continue at any time, type `/play-first`. You see what is complete and one next step. For example, translated from Indonesian:
+
+```text
+Servis Sejuk
+Complete: 2 of 6
+
+✓ See the free hours
+✓ Sign up and log in
+▶ Book one hour (ready to try)
+· Cancel a booking
+· Finish a job with a photo
+· Move a job to another technician
+
+Next: Book 10:00 on Saturday. Then try to book the same hour again.
+```
 
 ## What you get
 
@@ -99,7 +115,7 @@ You do not need these parts to start. The [full guide](docs/en/guide.md) explain
 ## Limits
 
 - Shops have the most games. For [other apps](docs/en/guide.md#apps-that-are-not-shops), Claude puts your story into seven types of incidents. The checker cannot know if the story agrees with your business, so read it carefully.
-- The checker examines the design, not the completed app.
+- A feature is complete only after its tests pass and you try it. The scripts read the names and the results of the tests. They cannot know if a test is good.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 
 See [all the limits](docs/en/guide.md#all-the-limits).

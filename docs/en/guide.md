@@ -233,6 +233,8 @@ Code without a structure can work on day one. Some months later, one rule is in 
 | Java | Spring Boot |
 | Rust | axum |
 
+You can also use other languages, for example C#, Kotlin, Ruby, or Elixir. Claude makes the structure from the official documentation of the language. The script then does only some of the checks: the place of each file, and queries in the wrong place. It reports the calls between features as not tested (`BELUM DIUJI`), and Claude suggests a different tool.
+
 The rules for the AI also include SOLID, YAGNI, KISS, and DRY. New JavaScript code is always TypeScript. To keep the context small, Claude reads one general guide and one language guide only.
 
 In the cake shop, this script found two queries in the list of backend doors, although all the tests passed. We [moved them](../../contoh/toko-kue/rancangan/struktur-kode.md). The cake shop and the sample page of the AC service are still JavaScript, because we made them before this rule.
@@ -254,6 +256,15 @@ The clothes shop example has 36 requirements and 108 cases. You can play all of 
 ## From design to a real app
 
 The design is not the end. When you agree to build, each case becomes a test for the real app. The test has the same number as the case. A script then compares the test results with your design. It shows what passed, what is only partly tested, and what has no test.
+
+Claude builds the app one step at a time:
+
+1. Claude divides the design into small steps. Each step has three requirements at most. The first step is always a page that you can open.
+2. Claude builds one step. The step is ready only when all its cases pass their tests.
+3. You try the step and tell Claude what you see. Only then is the step complete. Your words go into `rancangan/langkah.md`.
+4. If a new change breaks an old step, `/play-first` shows it. Claude repairs that step first.
+
+If something fails, you do not get a raw error message. Claude tells you what happened, if your data is safe, and one thing to do.
 
 The cake shop is now a [real app](../../contoh/toko-kue/backend) with pages, a backend, and a PostgreSQL database.
 
@@ -298,7 +309,7 @@ See these shop examples: a [clothes shop](../../contoh/toko-baju-lengkap) with a
 - Shops have the most games: twelve stages, a page gallery, and a shop that people can click. The shop can have stock, or it can make each product after the order.
 - For other apps, Claude writes your story into seven types of incidents. The checker cannot know if the story and the requirements agree with your business. Read them before you agree to build.
 - Your own incidents are in one language only. The **ID** and **EN** buttons do not translate them.
-- The checker and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app. The result script reads the names of the tests. It cannot know if a test is good.
+- The games and the 108 cases examine the design. They do not examine the completed app. Claude must write the same cases as tests for the real app. The result script reads the names of the tests. It cannot know if a test is good.
 - A complete design does not make an app secure. Before you accept real payments, ask a security expert to examine the app.
 - The design test uses an example shop on one screen. It shows where people are confused. It does not measure the speed or the errors of the real app.
 - The query script counts the rows that each query reads in false data. It does not measure many users at the same time. It supports only PostgreSQL.

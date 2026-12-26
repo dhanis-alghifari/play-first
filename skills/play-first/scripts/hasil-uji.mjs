@@ -5,8 +5,9 @@
 // Skrip ini tidak menjalankan tes. Ia hanya membaca hasilnya, lalu menulis rancangan/hasil-uji.md.
 
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { dijalankanLangsung, jalankan } from './galat.mjs';
+import { Salah } from './model.mjs';
 import { JENIS, bacaKasus, tabel } from './uji.mjs';
 
 const JENIS_INGGRIS = { positive: 'positif', negative: 'negatif', edge: 'batas' };
@@ -84,10 +85,9 @@ ${rinci('Kejadian yang dimainkan', h.kejadian)}
 ${rinci('Pengaman', h.pengaman)}`;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [folder, berkas] = process.argv.slice(2);
+function utama([folder, berkas]) {
   const baca = (nama) => (existsSync(join(folder, nama)) ? readFileSync(join(folder, nama), 'utf8') : '');
-  const berhenti = (pesan) => { console.error(pesan); process.exit(2); };
+  const berhenti = (pesan) => { throw new Salah(pesan, 2); };
   if (!folder || !berkas) berhenti('Pakai: node hasil-uji.mjs <folder proyek> <file hasil tes TAP atau JUnit XML>');
   if (!existsSync(berkas)) berhenti(`File hasil tes tidak ada: ${berkas}. Jalankan tesnya dulu.`);
   const hasil = bacaHasil(readFileSync(berkas, 'utf8'));
@@ -98,13 +98,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const waktu = new Date(statSync(berkas).mtimeMs + 7 * 3_600_000).toISOString().slice(0, 16).replace('T', ' pukul ').replace(':', '.');
   writeFileSync(join(folder, 'rancangan/hasil-uji.md'), tulis(h, { berkas: berkas.split(/[\\/]/).at(-1), waktu: `${waktu} WIB` }));
 
-  const sebut = (judul, daftar) => daftar.length && console.log(`\n${judul}\n${daftar.map((x) => `- ${x}`).join('\n')}`);
-  console.log(`${h.semua.length} hal yang harus dibuktikan: ${hitung(h.semua).map(([s, n]) => `${n} ${s}`).join(', ')}.`);
+  const laporan = [`${h.semua.length} hal yang harus dibuktikan: ${hitung(h.semua).map(([s, n]) => `${n} ${s}`).join(', ')}.`];
+  const sebut = (judul, daftar) => daftar.length && laporan.push(`\n${judul}\n${daftar.map((x) => `- ${x}`).join('\n')}`);
   for (const s of ['GAGAL', 'BELUM DIUJI', 'BARU SEBAGIAN']) sebut(`${s}:`, h.semua.filter((b) => b.status === s).map((b) => `${b.kunci}: ${b.isi}`));
   sebut('Tes lain yang gagal:', h.gagalLain);
   sebut('Nama tes ini tidak cocok dengan kasus mana pun di rancangan/uji.md:', h.salahNama);
   sebut('Tertulis LULUS di rancangan/keamanan.md, tetapi tesnya tidak membuktikannya:', h.mengaku);
-  console.log('\nTersimpan di rancangan/hasil-uji.md');
+  laporan.push('\nTersimpan di rancangan/hasil-uji.md');
   const buruk = h.semua.some((b) => b.status === 'GAGAL') || h.gagalLain.length || h.salahNama.length || h.mengaku.length;
-  process.exitCode = buruk ? 1 : 0;
+  return { kode: buruk ? 1 : 0, laporan };
 }
+
+if (dijalankanLangsung(import.meta.url)) jalankan(utama);

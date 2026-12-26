@@ -8,6 +8,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { jalankan } from './galat.mjs';
 import { bandingkan, cekBentukToken, daftarToken, untukFigma } from './token.mjs';
 
 class Salah extends Error {}
@@ -44,12 +45,4 @@ function utama([folder, perintah, berkas]) {
   return { kode: 2, laporan: [...laporan, `BEDA: ${laporan.length} hal. tokens.json belum diubah`] };
 }
 
-try {
-  const { kode, laporan } = utama(process.argv.slice(2));
-  console.log(laporan.join('\n'));
-  process.exitCode = kode;
-} catch (error) {
-  if (!(error instanceof Salah)) throw error;
-  console.error(error.message);
-  process.exitCode = 1;
-}
+jalankan(utama);

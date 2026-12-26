@@ -7,7 +7,7 @@ Contoh yang sudah jadi ada di folder `contoh/toko-kue/backend` dan `contoh/toko-
 ## Sebelum menulis kode
 1. Baca SPEC.md, PLAN.md, CLAUDE.md proyek, `rancangan/backend.md`, `rancangan/keamanan.md`, dan `rancangan/struktur-kode.md` dengan lembar bahasanya sesuai [kode-umum.md](kode-umum.md).
 2. Sebutkan paket yang dibutuhkan, gunanya, dan lisensinya. Pasang setelah pengguna setuju, dengan versi yang dikunci.
-3. Kerjakan sesuai "Urutan membangun" di PLAN.md. Berhenti sebentar di setiap langkah dan tunjukkan hasilnya.
+3. Kerjakan satu langkah setiap kali sesuai [langkah.md](langkah.md). Berhenti sampai pengguna mencobanya.
 
 ## Susunan yang aman untuk pemula
 - **Satu daftar pintu.** Semua pintu backend dan siapa yang boleh ditulis di satu tempat. Yang tidak ada di daftar tertutup. Satu tes membandingkannya dengan `rancangan/backend.md`.

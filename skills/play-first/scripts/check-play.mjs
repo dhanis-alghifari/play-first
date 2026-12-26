@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import { folderTahap } from './tahap.mjs';
+import { jelaskanGalat } from './galat.mjs';
 
 // model.js adalah skrip biasa (bukan modul), jadi dijalankan seperti di browser.
 function muatKejadian(folder, tahap) {
@@ -122,7 +123,7 @@ if (!folder) {
   try {
     laporan = periksa(folder, tahap);
   } catch (error) {
-    laporan = [`DITOLAK: proyek tidak bisa diperiksa: ${error?.message ?? error}`];
+    laporan = [`DITOLAK: proyek tidak bisa diperiksa. ${jelaskanGalat(error)}`];
   }
 }
 console.log(laporan.join('\n'));

@@ -17,6 +17,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jalankan } from './galat.mjs';
 import { komponenAwal, tokenAwal } from './gaya-awal.mjs';
 import { cekBentukToken, cekKontras, daftarToken, pasanganKontras } from './token.mjs';
 
@@ -232,12 +233,4 @@ function utama([folder, perintah, tujuan, pilihan]) {
   return { kode: 0, laporan: [...pengecualian, `COCOK: ${jumlah} file hanya memakai design system, dan ${pasanganKontras(token).length} pasangan warna mudah dibaca`] };
 }
 
-try {
-  const { kode, laporan } = utama(process.argv.slice(2));
-  console.log(laporan.join('\n'));
-  process.exitCode = kode;
-} catch (error) {
-  if (!(error instanceof Salah)) throw error;
-  console.error(error.message);
-  process.exitCode = 1;
-}
+jalankan(utama);

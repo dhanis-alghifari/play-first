@@ -14,9 +14,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { chownSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
+import { dijalankanLangsung, jalankan } from './galat.mjs';
+import { Salah } from './model.mjs';
 import { jelaskanRelasi, relasiTanpaIndex } from './relasi.mjs';
 
-class Salah extends Error { constructor(pesan, kode = 1) { super(pesan); this.kode = kode; } }
 const BARIS_BAWAAN = 100_000;
 // Membaca sampai 2.000 baris selalu terasa cepat. Di atas itu, yang dibaca paling banyak 20 kali yang dipakai.
 const BATAS_BACA = 2000;
@@ -425,14 +426,6 @@ function utama([folder, perintah, ...sisa]) {
   };
 }
 
-if (process.argv[1] && import.meta.filename === process.argv[1]) {
-  try {
-    const { kode, laporan: teks } = utama(process.argv.slice(2));
-    console.log(teks.join('\n'));
-    process.exitCode = kode;
-  } catch (error) {
-    if (!(error instanceof Salah)) throw error;
-    console.error(error.message);
-    process.exitCode = error.kode;
-  }
+if (dijalankanLangsung(import.meta.url)) {
+  jalankan(utama);
 }

@@ -4,7 +4,7 @@
 
 **Mainkan dulu aplikasinya, baru dibangun.**
 
-Skill Claude Code untuk pemula. Dari ide aplikasi sampai rancangan yang siap dibangun. Boleh toko online, booking, aplikasi kantor, atau alat untuk dirimu sendiri.
+Skill Claude Code untuk pemula. Dari ide sampai aplikasi yang bisa dipakai, satu fitur setiap kali. Boleh toko online, booking, aplikasi kantor, atau alat untuk dirimu sendiri.
 
 [Coba dulu](#coba-dalam-satu-menit) · [Pasang](#pasang) · [Pakai](#pakai) · [Panduan lengkap](docs/id/panduan.md)
 
@@ -56,7 +56,23 @@ npx skills add dhanis-alghifari/play-first --agent claude-code
 
 Setelah itu Claude melengkapi rancangannya, menandai mana yang berasal dari sarannya, dan memeriksa semuanya. Setiap saran boleh kamu ganti. Aplikasinya tidak dibangun sebelum kamu setuju.
 
-Untuk melanjutkan nanti, ketik `/play-first` lagi. Untuk memeriksa rancanganmu, ketik `/play-first cek`.
+Lalu Claude membuat satu fitur. Kamu mencobanya di browser dan menceritakan hasilnya. Setelah itu baru fitur berikutnya dibuat.
+
+Untuk melanjutkan kapan saja, cukup ketik `/play-first`. Kamu melihat apa yang sudah jadi dan satu langkah berikutnya, contohnya:
+
+```text
+Servis Sejuk
+Sudah jadi: 2 dari 6
+
+✓ Melihat jam yang kosong
+✓ Daftar dan masuk
+▶ Memesan satu jam (siap kamu coba)
+· Membatalkan jadwal
+· Menandai pekerjaan selesai dengan foto
+· Memindahkan jadwal ke teknisi lain
+
+Berikutnya: Pesan jam 10 hari Sabtu, lalu coba pesan jam yang sama sekali lagi.
+```
 
 ## Yang kamu dapat
 
@@ -93,7 +109,7 @@ Bagian ini tidak perlu untuk mulai. Penjelasannya ada di [panduan lengkap](docs/
 ## Batasannya
 
 - Permainan untuk toko paling lengkap. Untuk [aplikasi lain](docs/id/panduan.md#aplikasi-yang-bukan-toko), Claude memasukkan ceritamu ke tujuh jenis kejadian. Pengecek tidak tahu apakah ceritanya sesuai dengan usahamu, jadi baca baik-baik.
-- Yang diperiksa adalah rancangannya, bukan aplikasi jadinya.
+- Sebuah fitur baru disebut jadi setelah tesnya lulus dan kamu mencobanya. Skrip membaca nama dan hasil tesnya, jadi ia tidak tahu apakah isi tesnya bagus.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 
 Lihat [semua batasannya](docs/id/panduan.md#semua-batasannya).

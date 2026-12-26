@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 
-const ISI = {
+export const ISI = {
   mulai: 'Menyalakan aplikasi dan menyambungkan semuanya',
   pintu: 'Menerima permintaan, memeriksa isian dan siapa yang boleh, lalu memanggil aturan',
   halaman: 'Yang dilihat orang',
@@ -30,7 +30,7 @@ export const BAHASA = {
   typescript: {
     nama: 'TypeScript', panduan: 'kode-typescript.md', penanda: ['package.json'], ekor: /\.(?:[cm]?tsx?|[cm]?jsx?)$/, tes: /\.(?:test|spec)\.\w+$/,
     kerangka: ['fastify', 'next', 'nest'], alat: 'dependency-cruiser',
-    kenali: (isi) => (/"next"\s*:/.test(isi) ? 'next' : /"@nestjs\/core"\s*:/.test(isi) ? 'nest' : null),
+    kenali: (isi) => (/"next"\s*:/.test(isi) ? 'next' : /"@nestjs\/core"\s*:/.test(isi) ? 'nest' : /"fastify"\s*:/.test(isi) ? 'fastify' : null),
     database: /^(?:pg|postgres|mysql2?|better-sqlite3|sqlite3|node:sqlite|mongodb|mongoose|@prisma\/client|drizzle-orm|knex|kysely|typeorm|sequelize|@supabase\/supabase-js)(?:\/|$)/,
     web: /^(?:express|fastify|hono|koa|(?:node:)?http|next\/(?:server|headers|navigation)|@nestjs\/platform-\w+)(?:\/|$)/,
     peta: {
@@ -46,7 +46,7 @@ export const BAHASA = {
   python: {
     nama: 'Python', panduan: 'kode-python.md', penanda: ['pyproject.toml', 'requirements.txt', 'manage.py'], ekor: /\.py$/, tes: /(?:^|\/)(?:test_[^/]*|[^/]*_test|conftest)\.py$/,
     kerangka: ['fastapi', 'django'], alat: 'import-linter',
-    kenali: (isi) => (/django/i.test(isi) ? 'django' : null),
+    kenali: (isi) => (/django/i.test(isi) ? 'django' : /fastapi/i.test(isi) ? 'fastapi' : null),
     database: /^(?:psycopg2?|asyncpg|sqlalchemy|sqlmodel|sqlite3|aiosqlite|pymongo|motor|MySQLdb|pymysql|peewee|django\.db\.connection)(?:\.|$)/,
     web: /^(?:fastapi|starlette|flask|rest_framework|django\.(?:http|shortcuts|urls|views))(?:\.|$)/,
     peta: {
@@ -58,7 +58,7 @@ export const BAHASA = {
   },
   go: {
     nama: 'Go', panduan: 'kode-go.md', penanda: ['go.mod'], ekor: /\.go$/, tes: /_test\.go$/,
-    kerangka: ['net/http'], alat: 'bawaan bahasa, lewat folder internal/', kenali: () => null,
+    kerangka: ['net/http'], alat: 'bawaan bahasa, lewat folder internal/', kenali: (isi) => /(?:gin-gonic\/gin|labstack\/echo|gofiber\/fiber|go-chi\/chi)/.exec(isi)?.[0].split('/')[1] ?? 'net/http',
     database: /^(?:database\/sql|github\.com\/(?:jackc\/pgx|lib\/pq|jmoiron\/sqlx|go-sql-driver|mattn\/go-sqlite3)|gorm\.io|modernc\.org\/sqlite|go\.mongodb\.org)(?:\/|$)/,
     web: /^(?:net\/http|github\.com\/(?:gin-gonic\/gin|labstack\/echo|gofiber\/fiber|go-chi\/chi))(?:\/|$)/,
     peta: {
@@ -70,7 +70,7 @@ export const BAHASA = {
   },
   php: {
     nama: 'PHP', panduan: 'kode-laravel.md', penanda: ['composer.json'], ekor: /\.php$/, tes: /Test\.php$/,
-    kerangka: ['laravel'], alat: 'deptrac', kenali: () => null,
+    kerangka: ['laravel'], alat: 'deptrac', kenali: (isi) => (/laravel\/framework/.test(isi) ? 'laravel' : null),
     database: /^(?:Illuminate\\Support\\Facades\\DB|Illuminate\\Database\\(?:Connection|DatabaseManager)|Doctrine\\(?:DBAL|ORM)|PDO)\b/,
     web: /^(?:Illuminate\\Http|Illuminate\\Routing|Illuminate\\Support\\Facades\\(?:Route|Request|Response)|Symfony\\Component\\HttpFoundation)\b/,
     // Laravel menemukan berkasnya dari folder bawaannya, jadi ketiga ukuran memakai folder yang sama.
@@ -81,7 +81,7 @@ export const BAHASA = {
   },
   java: {
     nama: 'Java', panduan: 'kode-java.md', penanda: ['pom.xml', 'build.gradle', 'build.gradle.kts'], ekor: /\.java$/, tes: /(?:^|\/)src\/test\//,
-    kerangka: ['spring'], alat: 'Spring Modulith', kenali: () => null,
+    kerangka: ['spring'], alat: 'Spring Modulith', kenali: (isi) => (/spring-?boot|springframework\.boot/i.test(isi) ? 'spring' : null),
     database: /^(?:java\.sql|javax\.sql|jakarta\.persistence|org\.springframework\.(?:jdbc|data(?!\.domain))|org\.hibernate|org\.jooq)\b/,
     web: /^(?:org\.springframework\.(?:web|http)|jakarta\.servlet)\b/,
     peta: {
@@ -96,7 +96,7 @@ export const BAHASA = {
   },
   rust: {
     nama: 'Rust', panduan: 'kode-rust.md', penanda: ['Cargo.toml'], ekor: /\.rs$/, tes: /(?:^|\/)tests\//,
-    kerangka: ['axum'], alat: 'bawaan bahasa, lewat modul yang tidak diberi pub', kenali: () => null,
+    kerangka: ['axum'], alat: 'bawaan bahasa, lewat modul yang tidak diberi pub', kenali: (isi) => /^(?:axum|actix-web|rocket|warp)\b/m.exec(isi)?.[0] ?? null,
     database: /^(?:sqlx|diesel|sea_orm|tokio_postgres|deadpool_postgres|rusqlite|mongodb)$/,
     web: /^(?:axum|actix_web|rocket|warp|hyper)$/,
     peta: {
@@ -107,6 +107,35 @@ export const BAHASA = {
   },
 };
 
+// Bahasa tanpa lembar sendiri tetap dilayani. Petanya ditulis dari dokumentasi resminya, dan import-nya belum bisa dibaca skrip ini.
+// pagar: komentarnya memakai #. alat: penjaga batas yang sudah dicek ada di sumber resminya.
+const LAIN = {
+  csharp: { nama: 'C#', ekor: 'cs', alat: 'ArchUnitNET' },
+  kotlin: { nama: 'Kotlin', ekor: 'kt', alat: 'Konsist' },
+  ruby: { nama: 'Ruby', ekor: 'rb', alat: 'packwerk', pagar: true },
+  elixir: { nama: 'Elixir', ekor: 'ex', alat: 'boundary', pagar: true },
+  dart: { nama: 'Dart', ekor: 'dart' },
+  swift: { nama: 'Swift', ekor: 'swift' },
+  scala: { nama: 'Scala', ekor: 'scala' },
+};
+const SEBUTAN = {
+  javascript: 'typescript', js: 'typescript', ts: 'typescript', node: 'typescript', 'node.js': 'typescript', nodejs: 'typescript',
+  py: 'python', golang: 'go', laravel: 'php', rs: 'rust', 'c#': 'csharp', cs: 'csharp', '.net': 'csharp', dotnet: 'csharp', kt: 'kotlin', rb: 'ruby', rails: 'ruby',
+};
+export const namaBaku = (bahasa) => SEBUTAN[bahasa] ?? bahasa;
+export const BAHASA_LAIN = Object.keys(LAIN);
+// Bahasa yang sama sekali baru cukup menyebut ekor filenya. Hasilnya null kalau ekornya belum diketahui.
+export function infoBahasa(bahasa, ekor) {
+  if (BAHASA[bahasa]) return BAHASA[bahasa];
+  const kenal = LAIN[bahasa];
+  const akhir = (ekor ?? kenal?.ekor)?.replace(/^\./, '');
+  if (!bahasa || !akhir) return null;
+  return {
+    nama: kenal?.nama ?? bahasa, panduan: 'kode-lain.md', alat: kenal?.alat, lain: true, pagar: kenal?.pagar, akhir: `.${akhir}`,
+    ekor: new RegExp(`\\.${akhir.replace(/[^\w]/g, '\\$&')}$`), tes: /(?:Tests?|_test|_spec|Spec)\.\w+$|(?:^|\/)(?:src\/test|spec|[\w.]*\.\w*Tests?)\//,
+  };
+}
+
 // ---------- Membaca kode ----------
 // Komentar dibuang supaya kalimat di dalamnya tidak dikira kode. Tulisan di dalam tanda petik tetap ada.
 const PETIK = String.raw`"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|\`(?:\\.|[^\`\\])*\``;
@@ -115,6 +144,9 @@ const PISAH = {
   python: /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|#.*/g,
   go: /(`[^`]*`|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+')|\/\/.*|\/\*[\s\S]*?\*\//g,
   php: /("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')|\/\/.*|\/\*[\s\S]*?\*\/|#(?!\[).*/g,
+  // Tulisan beberapa baris di C# (@"...") dan Ruby (<<~SQL) juga bisa berisi query.
+  umum: new RegExp(`(\\$?@\\$?"(?:[^"]|"")*"|${PETIK}|'(?:\\\\.|[^'\\\\\\n])*')|\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/`, 'g'),
+  pagar: /(<<[~-]?['"]?([A-Z]\w*)['"]?[\s\S]*?\n[ \t]*\2\b|"""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|#.*/g,
   lain: new RegExp(`(${PETIK}|'(?:\\\\.|[^'\\\\\\n])*')|\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/`, 'g'),
 };
 export function pisahkan(teks, bahasa) {
@@ -123,7 +155,7 @@ export function pisahkan(teks, bahasa) {
   const baris = (x) => x.replace(/[^\n]/g, '');
   const kode = teks.replace(pola, (semua, isi) => {
     if (isi === undefined) return ` ${baris(semua)}`;
-    petik.push(isi.replace(/^(?:r#+|"""|'''|["'`])\s*/, ''));
+    petik.push(isi.replace(/^(?:<<[~-]?['"]?\w+['"]?.*\n|\$?@\$?"|r#+|"""|'''|["'`])\s*/, ''));
     return isi;
   });
   return { kode, petik, tanpaPetik: kode.replace(pola, (semua, isi) => (isi === undefined ? semua : `''${baris(isi)}`)) };

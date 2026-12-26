@@ -19,6 +19,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { jalankan } from './galat.mjs';
 import { ASET, Salah, bacaAplikasi, bacaModel, bacaToko, buatModel, buatModelCepat, daftarId, punyaToko } from './model.mjs';
 import { saranBelumDicatat } from './saran.mjs';
 import { NAMA_LANJUTAN, TAHAP, folderTahap } from './tahap.mjs';
@@ -245,10 +246,4 @@ function utama([folder, tujuan, ...sisa]) {
   return [...laporan, 'play/peta.html diperbarui'];
 }
 
-try {
-  console.log(utama(process.argv.slice(2)).join('\n'));
-} catch (error) {
-  if (!(error instanceof Salah)) throw error;
-  console.error(error.message);
-  process.exitCode = 1;
-}
+jalankan((isi) => ({ kode: 0, laporan: utama(isi) }));

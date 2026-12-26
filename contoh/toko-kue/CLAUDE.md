@@ -9,6 +9,9 @@ Proyek toko online yang dirancang dengan play-first. Pemiliknya bukan programmer
 
 Kalau kode dan SPEC.md berbeda, tanyakan. Jangan mengubah SPEC.md diam-diam supaya cocok dengan kode.
 
+## Satu langkah setiap kali
+Kalau ada `rancangan/langkah.md`, kerjakan hanya langkah yang sedang terbuka. Setelah tesnya LULUS, berhenti dan minta pemilik mencobanya. Langkah baru selesai setelah pemilik mencoba sendiri, dengan kata-katanya dicatat. Untuk tahu sudah sampai mana, pemilik cukup mengetik `/play-first`.
+
 ## Rencana dulu
 Nilai ukuran setiap ubahan sebelum menulis kode. Kalau ragu, pilih yang lebih besar.
 
@@ -72,6 +75,16 @@ Berlaku untuk setiap file kode, baru maupun yang diubah.
 Kalau bertabrakan, dahulukan KISS dan YAGNI, tetapi jangan pernah mengurangi pengaman. Perubahan bentuk database ditulis sebagai file migrasi, bisa diulang, dan tidak membuang data lama.
 
 Sebelum bilang selesai, jalankan `susunan.mjs cek` dari skill play-first dan sebutkan hasilnya. Kalau GAGAL, pindahkan kodenya. Jangan melonggarkan petanya atau menambah pengecualian tanpa bertanya.
+
+## Pesan yang mudah dipahami
+Kalau ada yang gagal, jangan menempelkan pesan error mentah ke pemilik. Tulis tiga hal, masing-masing satu kalimat:
+1. **Apa yang terjadi**, dengan kata sehari-hari.
+2. **Apa akibatnya**, terutama apakah datanya aman. Kalau belum tahu, katakan belum tahu.
+3. **Satu hal yang harus dilakukan**, lengkap dengan apa yang ditekan atau diketik. Kalau kamu bisa memperbaikinya sendiri, perbaiki, lalu cukup ceritakan hasilnya.
+
+Contoh: "Aplikasinya belum bisa menyala karena database-nya mati. Datamu tidak berubah. Buka Postgres.app, tekan Start, lalu bilang sudah."
+
+Pesan di dalam aplikasi mengikuti aturan yang sama. Katakan apa yang harus dilakukan pengguna, jangan menghapus isian mereka, dan jangan menampilkan kode error atau nama tabel. Rinciannya masuk catatan server, tanpa data pribadi.
 
 ## Sambil mengajar
 - Jelaskan istilah baru sekali, dalam satu kalimat, lalu tambahkan ke `BELAJAR.md`.

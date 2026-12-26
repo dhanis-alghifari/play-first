@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BAHASA, uraiKurung } from '../skills/play-first/scripts/susunan-bahasa.mjs';
+import { BAHASA, namaBaku, pisahkan, uraiKurung } from '../skills/play-first/scripts/susunan-bahasa.mjs';
 import { bacaSusunan, cekSusunan } from '../skills/play-first/scripts/susunan.mjs';
 import { CONTOH } from './bantuan/susunan.mjs';
 
@@ -92,6 +92,71 @@ test('setiap bahasa, kerangka, dan ukuran menghasilkan rancangan yang sah', (t) 
     }
   }
 });
+const isiPeta = (folder, tempat) => ubah(folder, DOK, (s) => s.replace(/^\| (\w+) \| \(isi\)/gm, (semua, peran) => (tempat[peran] ? `| ${peran} | \`${tempat[peran]}\`` : semua)));
+test('bahasa di luar enam lembar tetap dilayani, dan yang tidak bisa diperiksa disebut', (t) => {
+  const folder = proyek(t, {
+    'Servis.sln': '', 'src/Program.cs': 'Console.WriteLine(1);\n', 'src/obj/Buatan.cs': 'class Buatan {}\n', 'Servis.Tests/JadwalTests.cs': 'class JadwalTests {}\n',
+    'src/Pintu/JadwalPintu.cs': '// "SELECT id FROM jadwal"\nclass JadwalPintu {}\n', 'src/Jadwal/Aturan.cs': 'class Aturan { string s = $"halo"; }\n',
+    'src/Data/Db.cs': 'class Db { string q = @"\n  SELECT id\n  FROM jadwal"; }\n',
+  });
+  assert.match(jalankan(folder, 'kenali').keluaran, /Bahasa: C#[\s\S]*kode-lain\.md/);
+  assert.match(jalankan(folder, 'mulai', '--fitur', 'jadwal', '--bahasa', 'C#').keluaran, /Pilih kerangka C# dari dokumentasi resminya/);
+  const mulai = jalankan(folder, 'mulai', '--fitur', 'jadwal', '--bahasa', 'C#', '--kerangka', 'ASP.NET Core');
+  assert.equal(mulai.kode, 0, mulai.keluaran);
+  assert.match(baca(folder), /- bahasa: csharp\n- ekor: \.cs\n- kerangka: asp\.net-core/);
+  assert.match(cekSusunan(baca(folder)).join('\n'), /peran "pintu" belum punya tempat/, 'peta yang belum diisi ditolak');
+  assert.equal(jalankan(folder, 'cek').kode, 1);
+  isiPeta(folder, { mulai: 'src/*.cs', pintu: 'src/Pintu/', data: 'src/Data/', umum: 'src/Umum/', fitur: 'src/{fitur}/' });
+  const benar = jalankan(folder, 'cek');
+  assert.equal(benar.kode, 2, benar.keluaran);
+  assert.match(benar.keluaran, /BELUM DIUJI arah panggilan antarfitur.*ArchUnitNET[\s\S]*BARU SEBAGIAN: tempat 4 file cocok/);
+  assert.doesNotMatch(benar.keluaran, /LULUS/);
+  ubah(folder, 'src/Pintu/JadwalPintu.cs', () => 'class P { string q = @"\n  SELECT id\n  FROM jadwal"; }\n');
+  const salah = jalankan(folder, 'cek');
+  assert.equal(salah.kode, 1);
+  assert.match(salah.keluaran, /JadwalPintu\.cs: peran pintu berisi query/);
+});
+test('bahasa yang sama sekali baru cukup menyebut ekor filenya', (t) => {
+  const folder = proyek(t, { 'src/pintu.gleam': 'pub fn main() { 1 }\n' });
+  const isi = ['mulai', '--fitur', 'jadwal', '--bahasa', 'gleam', '--kerangka', 'wisp'];
+  assert.match(jalankan(folder, ...isi).keluaran, /tambahkan --ekor/);
+  assert.equal(jalankan(folder, ...isi, '--ekor', '.gleam').kode, 0);
+  isiPeta(folder, { mulai: 'src/mulai.gleam', pintu: 'src/pintu.gleam', data: 'src/data.gleam', umum: 'src/umum/', fitur: 'src/{fitur}.gleam' });
+  assert.match(jalankan(folder, 'cek').keluaran, /belum bisa membaca import gleam\. Cari alat/);
+});
+test('Rails boleh menaruh aturan di model, dan migrasi tidak dianggap kode kembar', (t) => {
+  const model = (n) => `class ${n}\n${Array.from({ length: 9 }, (_, i) => `  validates :kolom${i}, presence: true`).join('\n')}\nend\n`;
+  const folder = proyek(t, {
+    'Gemfile': "gem 'rails'\n", 'config/routes.rb': 'x = 1\n', 'app/controllers/jadwal_controller.rb': 'class JadwalController\nend\n',
+    'db/migrate/1_a.rb': model('A'), 'db/migrate/2_b.rb': model('B'),
+    ...Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`app/models/m${i}.rb`, model(`M${i}`)])),
+  });
+  jalankan(folder, 'mulai', '--fitur', 'jadwal', '--bahasa', 'ruby', '--kerangka', 'rails');
+  isiPeta(folder, { mulai: 'config/', pintu: 'app/controllers/', data: 'db/', umum: 'lib/' });
+  ubah(folder, DOK, (s) => s.replace(/^\| fitur \|.*$/m, '| model | `app/models/` | Data dan aturannya |'));
+  const { kode, keluaran } = jalankan(folder, 'cek');
+  assert.equal(kode, 2, keluaran);
+  assert.doesNotMatch(keluaran, /db\/migrate.*isinya sama/);
+  assert.equal(keluaran.match(/isinya sama/g).length, 5);
+  assert.match(keluaran, /2 pasangan file lain/);
+});
+test('query di tulisan beberapa baris Ruby ditemukan, dan komentarnya tidak', () => {
+  const ada = (teks) => pisahkan(teks, 'pagar').petik.some((p) => p.startsWith('SELECT'));
+  assert.ok(ada('x = <<~SQL\n  SELECT id\n  FROM jadwal\nSQL\n'));
+  assert.ok(!ada('# "SELECT id FROM jadwal"\n'));
+});
+test('sebutan sehari-hari dikenali, dan kerangka tanpa peta tidak ditolak', (t) => {
+  assert.deepEqual(['node.js', 'golang', 'laravel', 'rails', 'c#', 'kotlin'].map(namaBaku), ['typescript', 'go', 'php', 'ruby', 'csharp', 'kotlin']);
+  const folder = proyek(t);
+  const { kode, keluaran } = jalankan(folder, 'mulai', '--fitur', 'a', '--bahasa', 'python', '--kerangka', 'Flask');
+  assert.equal(kode, 0, keluaran);
+  assert.match(keluaran, /memakai bentuk fastapi, karena flask belum punya peta sendiri/);
+  assert.equal(bacaSusunan(baca(folder)).kerangka, 'flask');
+  const lama = proyek(t, { 'package.json': '{"dependencies":{"express":"5"}}' });
+  assert.match(jalankan(lama, 'kenali').keluaran, /kerangka: belum dikenali/);
+  jalankan(lama, 'mulai', '--fitur', 'a');
+  assert.equal(bacaSusunan(baca(lama)).kerangka, 'belum-dikenali', 'jangan menulis kerangka yang tidak dipakai');
+});
 test('rancangan yang sudah ada tidak ditimpa, dan nama fitur harus jelas', (t) => {
   const folder = proyek(t);
   assert.match(jalankan(folder, 'mulai').keluaran, /Sebutkan fiturnya/);
@@ -145,7 +210,7 @@ test('daftar impor Rust dan PHP yang bertingkat diurai', () => {
 test('hanya satu lembar bahasa yang dibaca, dan ukurannya tetap kecil', () => {
   const ukuran = (nama) => Buffer.byteLength(baca(jalur('skills/play-first/references'), nama));
   const lembar = readdirSync(jalur('skills/play-first/references')).filter((n) => /^kode-(?!umum)/.test(n));
-  assert.deepEqual(lembar.sort(), Object.values(BAHASA).map((b) => b.panduan).sort());
+  assert.deepEqual(lembar.sort(), [...Object.values(BAHASA).map((b) => b.panduan), 'kode-lain.md'].sort());
   assert.ok(ukuran('kode-umum.md') <= 3072, `kode-umum.md ${ukuran('kode-umum.md')}`);
   for (const n of lembar) assert.ok(ukuran(n) <= 1536, `${n} ${ukuran(n)}`);
   const skill = baca(jalur('skills/play-first'), 'SKILL.md');

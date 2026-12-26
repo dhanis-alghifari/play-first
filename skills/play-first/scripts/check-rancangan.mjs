@@ -23,6 +23,7 @@ import { COBA_DULU, NAMA_UTAMA, TAHAP, folderTahap, idHalaman } from './tahap.mj
 import { bacaKasus, belumDimainkan, cekKasus, daftarKebutuhan, kosong, tabel } from './uji.mjs';
 import { jelaskanRelasi, relasiTanpaIndex } from './relasi.mjs';
 import { cekSusunan } from './susunan.mjs';
+import { jelaskanGalat } from './galat.mjs';
 
 const CHECK_PLAY = fileURLToPath(new URL('./check-play.mjs', import.meta.url));
 
@@ -522,7 +523,7 @@ let hasil;
 try {
   hasil = utama(process.argv.slice(2));
 } catch (error) {
-  hasil = { kode: 1, laporan: [`DITOLAK: rancangan tidak bisa diperiksa: ${error?.message ?? error}`] };
+  hasil = { kode: 1, laporan: [`DITOLAK: rancangan tidak bisa diperiksa. ${jelaskanGalat(error)}`] };
 }
 console.log(hasil.laporan.join('\n'));
 process.exitCode = hasil.kode;

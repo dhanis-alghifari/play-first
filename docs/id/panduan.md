@@ -224,6 +224,8 @@ Kode yang ditaruh asal tetap jalan di hari pertama. Beberapa bulan kemudian, sat
 | Java | Spring Boot |
 | Rust | axum |
 
+Bahasa lain juga bisa, misalnya C#, Kotlin, Ruby, atau Elixir. Claude menyusun foldernya dari dokumentasi resmi bahasanya. Skripnya hanya bisa memeriksa sebagian: tempat file dan query yang salah tempat. Panggilan antarfitur ditulis BELUM DIUJI, dan Claude menyarankan alat lain untuk itu.
+
 Aturan untuk AI juga memuat SOLID, YAGNI, KISS, dan DRY, dan JavaScript selalu ditulis dengan TypeScript. Supaya hemat, Claude hanya membaca satu panduan inti dan satu lembar bahasa.
 
 Di toko kue, skrip ini menemukan dua query yang ditulis langsung di daftar pintunya, padahal semua tesnya lulus. Keduanya [sudah dipindahkan](../../contoh/toko-kue/rancangan/struktur-kode.md). Toko kue dan halaman contoh servis AC masih JavaScript, karena dibuat sebelum aturan ini.
@@ -249,6 +251,15 @@ Contoh toko baju punya 36 kebutuhan dan 108 kasus, semuanya bisa dimainkan. Ranc
 ## Dari rancangan ke aplikasi asli
 
 Rancangan bukan akhirnya. Setelah kamu setuju membangun, setiap kasus menjadi tes di aplikasi asli dengan nomor yang sama. Sebuah skrip lalu mencocokkan hasil tesnya dengan rancanganmu: mana yang lulus, mana yang baru sebagian, dan mana yang belum ada tesnya.
+
+Aplikasinya dibuat satu langkah setiap kali:
+
+1. Claude membagi rancangan menjadi langkah kecil, paling banyak tiga kebutuhan per langkah. Langkah pertama selalu halaman yang bisa kamu buka.
+2. Claude membuat satu langkah. Langkah itu baru boleh disebut siap kalau semua kasusnya lulus tes.
+3. Kamu mencobanya, lalu menceritakan hasilnya. Langkahnya baru selesai setelah itu, dan kata-katamu dicatat di `rancangan/langkah.md`.
+4. Kalau perubahan baru merusak langkah lama, `/play-first` menunjukkannya dan memperbaikinya dulu.
+
+Kalau ada yang gagal, kamu tidak mendapat pesan error mentah. Claude menyebutkan apa yang terjadi, apakah datamu aman, dan satu hal yang perlu kamu lakukan.
 
 Contoh toko kue sekarang menjadi [aplikasi sungguhan](../../contoh/toko-kue/backend), lengkap dengan halaman, backend, dan database PostgreSQL.
 
@@ -297,7 +308,7 @@ Banyak skill yang bertanya dulu atau membuat contoh tampilan, dan itu berguna. D
 - Permainan untuk toko paling lengkap: dua belas tahap, galeri halaman, dan toko yang bisa diklik orang lain. Tokonya boleh punya stok, boleh juga membuat barangnya setelah dipesan.
 - Untuk aplikasi lain, Claude memasukkan ceritamu ke tujuh jenis kejadian. Pengecek tidak tahu apakah cerita dan kebutuhannya sesuai dengan usahamu. Baca dulu sebelum setuju membangun.
 - Kejadian dari ceritamu hanya punya satu bahasa. Tombol **ID** dan **EN** tidak menerjemahkannya.
-- Yang diperiksa adalah rancangannya, bukan aplikasi jadinya. Itu juga berlaku untuk 108 kasus tadi: Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan. Skrip hasil uji membaca nama tesnya, jadi ia tidak tahu apakah isi tesnya bagus.
+- Permainan dan 108 kasus tadi memeriksa rancangannya. Untuk aplikasi jadinya, Claude harus menuliskannya lagi sebagai tes di aplikasi asli, dengan database sungguhan. Skrip hasil uji membaca nama tesnya, jadi ia tidak tahu apakah isi tesnya bagus.
 - Rancangan yang lengkap belum berarti aplikasinya aman. Sebelum menerima uang sungguhan, minta orang yang paham keamanan ikut memeriksa.
 - Pengaturan untuk AI mengurangi kecelakaan, tetapi bukan tembok. Jangan menaruh kunci asli di laptop.
 - Uji desain memakai toko contoh di satu layar. Gunanya menunjukkan di mana orang bingung, bukan mengukur kecepatan atau kesalahan aplikasi asli.
